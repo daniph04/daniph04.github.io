@@ -2,417 +2,696 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DANI · ask about Daniel Peña Hartwig</title>
-<meta name="description" content="Talk to DANI, the assistant on Daniel Peña Hartwig's site. IT + AI at Carroll University ’27, InvestCircles, Tenerife Next Academy, open to work.">
-<meta property="og:title" content="DANI · ask about Daniel Peña Hartwig">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>DANI · ask me about Daniel Peña Hartwig</title>
+<meta name="description" content="Chat with DANI about Daniel Peña Hartwig: IT + AI at Carroll University ’27, InvestCircles, Tenerife Next Academy, open to work.">
+<meta property="og:title" content="DANI · ask me about Daniel Peña Hartwig">
 <meta property="og:description" content="IT + AI @ Carroll ’27 · InvestCircles · Tenerife Next Academy · open to work.">
-<meta name="theme-color" content="#04070c">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2304070c'/><circle cx='32' cy='32' r='17' fill='none' stroke='%2346e6ff' stroke-width='3'/><circle cx='32' cy='32' r='7' fill='%2346e6ff'/></svg>">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='38%25' cy='32%25' r='70%25'><stop offset='0' stop-color='%23ffffff'/><stop offset='.25' stop-color='%23a5f3ff'/><stop offset='.6' stop-color='%233b82f6'/><stop offset='1' stop-color='%236d28d9'/></radialGradient></defs><circle cx='32' cy='32' r='28' fill='url(%23g)'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#04070c;--c:#46e6ff;--c2:#1aa3c4;--dim:rgba(70,230,255,.14);--line:rgba(70,230,255,.22);--ink:#dff7ff;--mute:#6f8fa0;--warm:#ffb347}
+  :root{
+    --bg:#0b0c10;--panel:#14161c;--panel2:#1a1d24;--line:#252932;--line2:#333844;
+    --ink:#ececf1;--soft:#c5c8d0;--mute:#8a909c;--acc:#7dd3fc;--acc2:#a78bfa;
+    --col:760px;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  body{background:var(--bg);color:var(--ink);font:15.5px/1.6 "IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
-  a{color:var(--c)}
-  .mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-  #bg{position:fixed;inset:0;z-index:0;background:
-      radial-gradient(900px 600px at 30% 45%,rgba(70,230,255,.07),transparent 60%),
-      linear-gradient(rgba(70,230,255,.035) 1px,transparent 1px) 0 0/44px 44px,
-      linear-gradient(90deg,rgba(70,230,255,.035) 1px,transparent 1px) 0 0/44px 44px}
-  .app{position:relative;z-index:1;height:100dvh;display:grid;grid-template-columns:minmax(320px,44%) 1fr;grid-template-rows:auto 1fr;gap:0}
-  header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--line);font:500 12px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-  header b{color:var(--c);font-weight:600}
-  header nav{display:flex;gap:18px}
-  header nav a{color:var(--mute);text-decoration:none;transition:color .3s}
-  header nav a:hover{color:var(--c)}
-  .left{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--line);overflow:hidden}
-  #orb{width:min(42vw,520px);height:min(42vw,520px);max-height:62vh;max-width:62vh}
-  .status{margin-top:8px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--c);display:flex;align-items:center;gap:10px}
-  .status i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:pulse 2s ease-in-out infinite}
-  @keyframes pulse{50%{opacity:.25}}
-  .readout{position:absolute;font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;line-height:1.9}
-  .readout b{color:var(--ink);font-weight:500}
-  .ro1{left:22px;top:20px}.ro2{right:22px;top:20px;text-align:right}.ro3{left:22px;bottom:20px}.ro4{right:22px;bottom:20px;text-align:right}
-  .corner{position:absolute;width:22px;height:22px;border-color:var(--c);opacity:.6}
-  .k1{left:10px;top:10px;border-left:1px solid;border-top:1px solid}.k2{right:10px;top:10px;border-right:1px solid;border-top:1px solid}
-  .k3{left:10px;bottom:10px;border-left:1px solid;border-bottom:1px solid}.k4{right:10px;bottom:10px;border-right:1px solid;border-bottom:1px solid}
-  .right{display:flex;flex-direction:column;min-height:0}
-  #log{flex:1;overflow-y:auto;padding:28px clamp(18px,4vw,48px) 10px;scroll-behavior:smooth}
-  #log::-webkit-scrollbar{width:6px}#log::-webkit-scrollbar-thumb{background:var(--dim);border-radius:3px}
-  .msg{max-width:680px;margin:0 0 22px;animation:in .45s cubic-bezier(.2,.7,.2,1)}
-  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .who{font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;color:var(--c)}
-  .msg.user{margin-left:auto;text-align:right}
-  .msg.user .who{color:var(--mute)}
-  .msg.user .bubble{display:inline-block;text-align:left;background:rgba(70,230,255,.08);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:10px 14px}
-  .msg.bot .bubble{border-left:2px solid var(--c);padding:2px 0 2px 14px}
-  .bubble p+p{margin-top:8px}
-  .bubble ul{margin:6px 0 0 18px}
-  .caret{display:inline-block;width:8px;height:1.05em;vertical-align:-2px;background:var(--c);margin-left:2px;animation:blink .9s steps(1) infinite}
+  body{background:var(--bg);color:var(--ink);font:15.5px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+  a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(125,211,252,.35);transition:border-color .2s}
+  a:hover{border-color:var(--acc)}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .glow{position:fixed;inset:-20% -10% auto;height:70vh;z-index:0;pointer-events:none;
+    background:radial-gradient(600px 300px at 50% 0%,rgba(125,211,252,.10),transparent 70%),radial-gradient(500px 260px at 70% 10%,rgba(167,139,250,.08),transparent 70%)}
+  .app{position:relative;z-index:1;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em}
+  .top nav{display:flex;align-items:center;gap:6px}
+  .ghost{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:9px;color:var(--soft);font-size:13.5px;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s}
+  .ghost:hover{background:var(--panel);border-color:var(--line);color:var(--ink)}
+  .ghost svg{width:16px;height:16px}
+  a.ghost{border-bottom:1px solid transparent}
+  .lang{font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em}
+  .lang b{color:var(--ink)} .lang span{color:var(--mute)}
+
+  /* orb logo */
+  .orb{flex:none;width:24px;height:24px;border-radius:50%;position:relative;
+    background:radial-gradient(circle at 36% 30%,#fff 0 6%,#bdf4ff 16%,#60a5fa 48%,#6d28d9 100%);
+    box-shadow:0 0 14px rgba(125,211,252,.35)}
+  .orb::after{content:"";position:absolute;inset:-3px;border-radius:50%;
+    background:conic-gradient(from 0deg,transparent 0 60%,rgba(125,211,252,.85) 80%,transparent 100%);
+    -webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%);
+    animation:spin 6s linear infinite;opacity:.7}
+  .orb.big{width:64px;height:64px;box-shadow:0 0 50px rgba(125,211,252,.28),0 0 120px rgba(167,139,250,.18);animation:breathe 5s ease-in-out infinite}
+  .orb.busy::after{animation-duration:.9s;opacity:1}
+  .orb.busy{animation:breathe 1.2s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes breathe{50%{transform:scale(1.06);filter:brightness(1.15)}}
+
+  /* scroll area */
+  main{overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
+  main::-webkit-scrollbar{width:8px}main::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .col{width:100%;max-width:var(--col);margin:0 auto;padding:0 20px}
+
+  /* empty state */
+  #hero{min-height:calc(100dvh - 220px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 0 20px;transition:opacity .35s,transform .35s}
+  #hero.gone{display:none}
+  #hero h1{margin-top:22px;font-size:clamp(26px,4.4vw,34px);font-weight:600;letter-spacing:-.02em}
+  #hero p{margin-top:8px;color:var(--mute);max-width:520px}
+  .cards{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .card{text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(20,22,28,.6);transition:border-color .25s,background .25s,transform .25s}
+  .card:hover{border-color:var(--line2);background:var(--panel);transform:translateY(-2px)}
+  .card b{display:block;font-weight:500;font-size:14.5px}
+  .card span{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+
+  /* messages */
+  #log{padding:12px 0 24px}
+  .row{display:flex;gap:14px;margin:22px 0;animation:rise .4s cubic-bezier(.2,.7,.2,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .row.user{justify-content:flex-end}
+  .row.user .bubble{max-width:82%;background:var(--panel2);border:1px solid var(--line);padding:10px 15px;border-radius:18px 18px 6px 18px;white-space:pre-wrap;word-wrap:break-word}
+  .row.bot .orb{margin-top:3px}
+  .body{flex:1;min-width:0}
+  .name{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:2px}
+  .text p{margin:0 0 10px}
+  .text p:last-child{margin-bottom:0}
+  .text ul{margin:2px 0 10px 20px}
+  .text li{margin:4px 0}
+  .text li::marker{color:var(--mute)}
+  .text b{font-weight:600;color:#fff}
+  .caret{display:inline-block;width:7px;height:16px;vertical-align:-2px;margin-left:2px;border-radius:2px;background:var(--acc);animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px clamp(18px,4vw,48px) 12px}
-  .chip{font:500 12.5px "IBM Plex Mono",monospace;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
-  .chip:hover{border-color:var(--c);color:var(--c);background:rgba(70,230,255,.06)}
-  form{display:flex;gap:10px;align-items:center;margin:0 clamp(18px,4vw,48px) 22px;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(6,14,22,.8);transition:border-color .3s,box-shadow .3s}
-  form:focus-within{border-color:var(--c);box-shadow:0 0 0 4px rgba(70,230,255,.08)}
-  #q{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:16px;min-width:0}
-  #q::placeholder{color:var(--mute)}
-  .btn{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--c);display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s}
-  .btn:hover{background:rgba(70,230,255,.08);border-color:var(--c)}
-  .btn.on{background:var(--c);color:#04070c;border-color:var(--c)}
-  .btn svg{width:18px;height:18px}
-  .note{padding:0 clamp(18px,4vw,48px) 16px;font:400 11px "IBM Plex Mono",monospace;color:var(--mute)}
-  @media (max-width:860px){
-    body{overflow:auto}
-    .app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;height:auto;min-height:100dvh}
-    .left{border-right:0;border-bottom:1px solid var(--line);padding:14px 0 18px}
-    #orb{width:min(62vw,300px);height:min(62vw,300px)}
-    .readout{display:none}
-    #log{max-height:none;overflow:visible}
+  .thinking{display:inline-block;font-size:14.5px;background:linear-gradient(90deg,var(--mute) 0%,var(--mute) 40%,#fff 50%,var(--mute) 60%,var(--mute) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 1.6s linear infinite}
+  @keyframes shimmer{from{background-position:100% 0}to{background-position:-150% 0}}
+  .tools{display:flex;gap:4px;margin-top:6px;opacity:0;transition:opacity .25s}
+  .row.bot:hover .tools,.row.bot:focus-within .tools{opacity:1}
+  .tool{height:28px;padding:0 8px;border-radius:7px;color:var(--mute);font-size:12.5px;display:inline-flex;align-items:center;gap:5px}
+  .tool:hover{background:var(--panel);color:var(--ink)}
+  .tool svg{width:14px;height:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:13.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:transparent;transition:border-color .2s,color .2s,background .2s;animation:rise .35s both}
+  .chip:hover{border-color:var(--acc);color:var(--ink);background:rgba(125,211,252,.06)}
+
+  /* composer */
+  .composer{padding:8px 0 14px;background:linear-gradient(transparent,var(--bg) 30%)}
+  form{display:flex;align-items:flex-end;gap:8px;padding:10px 10px 10px 18px;border:1px solid var(--line2);border-radius:22px;background:var(--panel);box-shadow:0 10px 40px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s}
+  form:focus-within{border-color:#4b5262;box-shadow:0 10px 40px rgba(0,0,0,.35),0 0 0 4px rgba(125,211,252,.07)}
+  textarea{flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;max-height:180px;padding:7px 0;min-width:0}
+  textarea::placeholder{color:var(--mute)}
+  .ibtn{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--soft);transition:background .2s,color .2s,opacity .2s}
+  .ibtn:hover{background:var(--panel2);color:var(--ink)}
+  .ibtn svg{width:18px;height:18px}
+  .ibtn.rec{color:#fb7185}
+  #send{background:var(--ink);color:#0b0c10}
+  #send:hover{background:#fff}
+  #send:disabled{opacity:.3;cursor:default}
+  .fine{margin-top:9px;text-align:center;color:var(--mute);font-size:12px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  @media (max-width:640px){
+    .top{padding:10px 12px}
     .hide-sm{display:none}
-    header{padding:14px 18px;letter-spacing:.1em}
-    header nav{gap:14px}
+    .cards{grid-template-columns:1fr}
+    .card:nth-child(n+3){display:none}
+    #hero{min-height:calc(100dvh - 200px)}
+    .row.user .bubble{max-width:90%}
   }
-  @media (prefers-reduced-motion:reduce){.msg{animation:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="bg"></div>
+<div class="glow"></div>
 <div class="app">
-  <header>
-    <div><b>DANI</b><span class="hide-sm"> &nbsp;/&nbsp; Daniel Peña Hartwig</span></div>
+  <header class="top">
+    <button class="brand" id="home" aria-label="New chat"><span class="orb"></span>DANI</button>
     <nav>
-      <a href="terminal/">terminal mode</a>
-      <a class="hide-sm" href="https://github.com/daniph04">github</a>
-      <a href="https://www.linkedin.com/in/daniel-pena-hartwig/">linkedin</a>
+      <button class="ghost lang" id="lang" aria-label="Switch language"><b>EN</b><span>/ES</span></button>
+      <a class="ghost hide-sm" href="terminal/" id="nav-term">Terminal</a>
+      <a class="ghost hide-sm" href="https://www.linkedin.com/in/daniel-pena-hartwig/" target="_blank" rel="noopener">LinkedIn</a>
+      <button class="ghost" id="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="new-label">New chat</span></button>
     </nav>
   </header>
 
-  <div class="left">
-    <span class="corner k1"></span><span class="corner k2"></span><span class="corner k3"></span><span class="corner k4"></span>
-    <div class="readout ro1">subject<br><b>Daniel Peña Hartwig</b><br>IT + AI · Carroll ’27</div>
-    <div class="readout ro2">location<br><b>Waukesha, WI</b><br>from Madrid</div>
-    <div class="readout ro3">status<br><b id="ro-status">open to work</b></div>
-    <div class="readout ro4">local time<br><b id="clock">--:--:--</b></div>
-    <canvas id="orb" aria-hidden="true"></canvas>
-    <div class="status"><i></i><span id="state">online</span></div>
-  </div>
+  <main id="scroll">
+    <div class="col">
+      <section id="hero">
+        <span class="orb big"></span>
+        <h1 id="hero-h"></h1>
+        <p id="hero-p"></p>
+        <div class="cards" id="cards"></div>
+      </section>
+      <div id="log" aria-live="polite"></div>
+    </div>
+  </main>
 
-  <div class="right">
-    <div id="log" aria-live="polite"></div>
-    <div class="chips" id="chips"></div>
-    <form id="f" autocomplete="off">
-      <input id="q" placeholder="Ask about Daniel…" aria-label="Ask a question about Daniel">
-      <button type="button" class="btn" id="mic" title="Speak" aria-label="Speak your question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-      <button type="button" class="btn" id="voice" title="Voice replies" aria-label="Toggle voice replies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
-      <button type="submit" class="btn" title="Send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
-    </form>
-    <div class="note">DANI runs entirely in your browser and only answers from what Daniel wrote about himself. Nothing you type is sent anywhere.</div>
-  </div>
+  <footer class="composer">
+    <div class="col">
+      <form id="f" autocomplete="off">
+        <label class="sr" for="q">Message</label>
+        <textarea id="q" rows="1"></textarea>
+        <button type="button" class="ibtn" id="mic" aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button type="submit" class="ibtn" id="send" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </form>
+      <p class="fine" id="fine"></p>
+    </div>
+  </footer>
 </div>
 
 <script>
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let speaking = 0, thinking = 0; // 0..1 targets driven by the chat
-
-/* ---------------- orb ---------------- */
-(() => {
-  const cv = document.getElementById('orb'), x = cv.getContext('2d');
-  let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2), amp = 0, think = 0;
-  const parts = Array.from({ length: 70 }, () => ({ a: Math.random() * Math.PI * 2, r: .62 + Math.random() * .3, s: (.05 + Math.random() * .15) * (Math.random() < .5 ? -1 : 1), z: Math.random() }));
-  function size() { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  new ResizeObserver(size).observe(cv); size();
-  const C = '70,230,255';
-  function ring(r, w, a, dash, rot) {
-    x.save(); x.rotate(rot); x.beginPath(); x.setLineDash(dash || []); x.lineWidth = w; x.strokeStyle = `rgba(${C},${a})`; x.arc(0, 0, r, 0, Math.PI * 2); x.stroke(); x.restore();
-  }
-  function arcs(r, w, a, segs, rot) {
-    x.save(); x.rotate(rot); x.lineWidth = w; x.strokeStyle = `rgba(${C},${a})`; x.lineCap = 'butt';
-    for (const [s, e] of segs) { x.beginPath(); x.arc(0, 0, r, s, e); x.stroke(); }
-    x.restore();
-  }
-  let t0 = performance.now();
-  function draw(now) {
-    const t = reduce ? 0 : (now - t0) / 1000;
-    amp += (speaking - amp) * .12; think += (thinking - think) * .08;
-    x.clearRect(0, 0, W, H);
-    const R = Math.min(W, H) / 2 * .92;
-    x.save(); x.translate(W / 2, H / 2);
-    // glow
-    const g = x.createRadialGradient(0, 0, 0, 0, 0, R);
-    g.addColorStop(0, `rgba(${C},${.20 + amp * .25})`); g.addColorStop(.35, `rgba(${C},.05)`); g.addColorStop(1, 'rgba(0,0,0,0)');
-    x.fillStyle = g; x.beginPath(); x.arc(0, 0, R, 0, Math.PI * 2); x.fill();
-    // outer ticks
-    x.save(); x.rotate(t * .05);
-    for (let i = 0; i < 120; i++) {
-      const a = i / 120 * Math.PI * 2, long = i % 10 === 0;
-      x.strokeStyle = `rgba(${C},${long ? .7 : .25})`; x.lineWidth = 1;
-      x.beginPath(); x.moveTo(Math.cos(a) * R * .97, Math.sin(a) * R * .97); x.lineTo(Math.cos(a) * R * (long ? .9 : .94), Math.sin(a) * R * (long ? .9 : .94)); x.stroke();
-    }
-    x.restore();
-    ring(R * .86, 1, .35, [2, 6], -t * .12);
-    arcs(R * .8, 3, .75, [[0, .9], [1.3, 2.1], [2.6, 4.4], [4.9, 5.6]], t * (.25 + think * 1.6));
-    arcs(R * .72, 1.5, .45, [[.4, 1.9], [2.4, 3.1], [3.6, 5.9]], -t * (.4 + think * 2));
-    ring(R * .64, 1, .25, [], 0);
-    // waveform ring
-    x.beginPath();
-    const base = R * .5, N = 180;
-    for (let i = 0; i <= N; i++) {
-      const a = i / N * Math.PI * 2;
-      const n = Math.sin(a * 6 + t * 3.1) * .5 + Math.sin(a * 11 - t * 4.3) * .3 + Math.sin(a * 17 + t * 6.7) * .2;
-      const r = base + n * (2 + amp * R * .09) + Math.sin(t * 1.3) * 1.5;
-      const px = Math.cos(a) * r, py = Math.sin(a) * r;
-      i ? x.lineTo(px, py) : x.moveTo(px, py);
-    }
-    x.closePath(); x.lineWidth = 1.6; x.strokeStyle = `rgba(${C},${.55 + amp * .4})`; x.shadowColor = `rgba(${C},.9)`; x.shadowBlur = 12 + amp * 18; x.stroke(); x.shadowBlur = 0;
-    // inner rings + core
-    arcs(R * .38, 2, .6, [[0, 1.2], [2.1, 3.3], [4.2, 5.4]], t * .9);
-    ring(R * .3, 1, .4, [1, 4], -t * .5);
-    const core = R * (.18 + amp * .03 + Math.sin(t * 2) * .005);
-    const cg = x.createRadialGradient(0, 0, 0, 0, 0, core);
-    cg.addColorStop(0, 'rgba(235,252,255,.95)'); cg.addColorStop(.45, `rgba(${C},.85)`); cg.addColorStop(1, `rgba(${C},0)`);
-    x.fillStyle = cg; x.beginPath(); x.arc(0, 0, core, 0, Math.PI * 2); x.fill();
-    // particles
-    for (const p of parts) {
-      p.a += p.s * .016 * (1 + think * 3 + amp * 2);
-      const r = R * p.r, px = Math.cos(p.a) * r, py = Math.sin(p.a) * r * (.96);
-      x.fillStyle = `rgba(${C},${.25 + p.z * .5})`; x.fillRect(px, py, 1.6, 1.6);
-    }
-    x.restore();
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-})();
-
-/* clock */
-setInterval(() => { document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'America/Chicago' }) + ' CT'; }, 1000);
-
-/* ---------------- knowledge ---------------- */
+/* ================================================================== links */
 const L = {
-  gh: 'https://github.com/daniph04', li: 'https://www.linkedin.com/in/daniel-pena-hartwig/',
+  li: 'https://www.linkedin.com/in/daniel-pena-hartwig/', gh: 'https://github.com/daniph04',
   ic: 'https://investcircles.com', icCase: 'https://github.com/daniph04/investcircles-case-study',
   tn: 'https://tenerifenextacademy.com', tnCase: 'https://github.com/daniph04/tenerife-next-academy-case-study',
   cisco: 'https://github.com/daniph04/cisco-campus-network-case-study', imc: 'https://github.com/daniph04/imc-prosperity-4-case-study',
   pf: 'https://github.com/daniph04/prosperity-fidelity', prs: 'https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04',
 };
-const a = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
-const KB = [
-  { id: 'greet', k: ['hi', 'hello', 'hey', 'hola', 'buenas', 'yo', 'sup', 'morning'],
-    en: ['Hi. Ask me anything about Daniel: what he has built, what he studies, or whether he is looking for a job.'],
-    es: ['Hola. Pregúntame lo que quieras sobre Daniel: lo que ha hecho, lo que estudia o si busca trabajo.'] },
-  { id: 'about', k: ['who', 'about', 'daniel', 'tell', 'yourself', 'him', 'summary', 'quien', 'sobre', 'cuentame', 'resume', 'cv'],
-    en: [`Daniel Peña Hartwig is an IT + AI student at Carroll University in Wisconsin, graduating in May 2027. He grew up in Madrid.`,
-         `He likes coming up with a product, writing down how it should behave, and then building it with AI coding tools. That is how he made ${a(L.ic, 'InvestCircles')}, a portfolio app with private investing circles, and the website of ${a(L.tn, 'Tenerife Next Academy')}, a football academy he still supports.`,
-         `Outside of that: skiing, swimming and triathlon.`],
-    es: [`Daniel Peña Hartwig estudia IT + AI en Carroll University (Wisconsin) y se gradúa en mayo de 2027. Es de Madrid.`,
-         `Le gusta pensar un producto, escribir cómo tiene que funcionar y construirlo con herramientas de programación con IA. Así hizo ${a(L.ic, 'InvestCircles')}, una app de cartera con círculos privados para hablar de inversiones, y la web de ${a(L.tn, 'Tenerife Next Academy')}, una academia de fútbol a la que sigue dando soporte.`,
-         `Fuera de la pantalla: esquí, natación y triatlón.`] },
-  { id: 'projects', k: ['projects', 'project', 'built', 'build', 'made', 'portfolio', 'shipped', 'proyectos', 'hecho', 'trabajos', 'what has he', 'que ha hecho'],
-    en: [`The main ones:`,
-         `<ul><li>${a(L.icCase, 'InvestCircles')}: track your portfolio and discuss it in private circles, choosing what others can see. Web and iOS. Live at ${a(L.ic, 'investcircles.com')}.</li><li>${a(L.tnCase, 'Tenerife Next Academy')}: the website of a football academy in Tenerife, in English and Spanish. Live at ${a(L.tn, 'tenerifenextacademy.com')}.</li><li>${a(L.cisco, 'Campus network')}: a Cisco Packet Tracer design for a four-building campus with nine VLANs.</li><li>${a(L.imc, 'IMC Prosperity 4')}: trading algorithms for a global competition, finishing #750 of 18,803 teams.</li><li>${a(L.pf, 'prosperity-fidelity')}: an open-source tool that checks how far a local backtest is from the official result.</li></ul>`,
-         `Ask me about any of them.`],
-    es: [`Los principales:`,
-         `<ul><li>${a(L.icCase, 'InvestCircles')}: sigues tu cartera y hablas de ella en círculos privados, eligiendo qué ven los demás. Web e iOS. En ${a(L.ic, 'investcircles.com')}.</li><li>${a(L.tnCase, 'Tenerife Next Academy')}: la web de una academia de fútbol en Tenerife, en inglés y español. En ${a(L.tn, 'tenerifenextacademy.com')}.</li><li>${a(L.cisco, 'Red de campus')}: un diseño en Cisco Packet Tracer para un campus de cuatro edificios con nueve VLAN.</li><li>${a(L.imc, 'IMC Prosperity 4')}: algoritmos de trading para una competición mundial, puesto 750 de 18.803 equipos.</li><li>${a(L.pf, 'prosperity-fidelity')}: una herramienta open source que mide cuánto se aleja un backtest del resultado oficial.</li></ul>`,
-         `Pregúntame por cualquiera.`] },
-  { id: 'investcircles', k: ['investcircles', 'circles', 'invest', 'investing', 'portfolio app', 'fintech', 'ios', 'app'],
-    en: [`${a(L.ic, 'InvestCircles')} was Daniel's idea. Broker apps record trades but don't help you understand them, and social investing apps make you show everything to everyone.`,
-         `So InvestCircles puts holdings, transactions and market context in one place, and lets you discuss them with friends in private circles, with separate switches for showing holdings, percentages or money.`,
-         `He defined the product rules, flows and privacy limits, and built it in Next.js, TypeScript and Supabase with AI coding tools, plus an iOS build. ${a(L.icCase, 'Case study')}.`],
-    es: [`${a(L.ic, 'InvestCircles')} fue idea de Daniel. Las apps de bróker guardan las operaciones pero no te ayudan a entenderlas, y las de inversión social te obligan a enseñarlo todo.`,
-         `InvestCircles junta posiciones, operaciones y contexto de mercado, y te deja comentarlas con amigos en círculos privados, con interruptores distintos para enseñar posiciones, porcentajes o dinero.`,
-         `Él definió las reglas, los flujos y los límites de privacidad, y lo construyó en Next.js, TypeScript y Supabase con herramientas de IA, con versión para iOS. ${a(L.icCase, 'Estudio de caso')}.`] },
-  { id: 'tenerife', k: ['tenerife', 'football', 'soccer', 'academy', 'website', 'web', 'client', 'futbol', 'academia'],
-    en: [`${a(L.tn, 'Tenerife Next Academy')} organises football training stays in Tenerife for teams, academies and university programs.`,
-         `Daniel built their website: the visitor journey from the destination to facilities, accommodation, past experiences and a contact form, in English and Spanish, with news, analytics and the legal pages. He still looks after it. ${a(L.tnCase, 'Case study')}.`],
-    es: [`${a(L.tn, 'Tenerife Next Academy')} organiza estancias de entrenamiento de fútbol en Tenerife para equipos, academias y universidades.`,
-         `Daniel hizo su web: el recorrido del visitante desde el destino a las instalaciones, el alojamiento, experiencias anteriores y un formulario de contacto, en inglés y español, con noticias, analítica y páginas legales. Sigue encargándose de ella. ${a(L.tnCase, 'Estudio de caso')}.`] },
-  { id: 'cisco', k: ['cisco', 'network', 'networking', 'vlan', 'vlans', 'packet', 'tracer', 'ip', 'red', 'redes'],
-    en: [`For a networking course (December 2025) Daniel designed a network for a four-building university campus in Cisco Packet Tracer.`,
-         `About 520 wired connections, the 10.20.0.0/20 block split into nine VLANs (admin, academic, students, library, dorms, servers, management, guests, voice), trunks, DHCP and routing between VLANs, all checked with IOS output and ping tests. ${a(L.cisco, 'Case study')}.`],
-    es: [`Para una asignatura de redes (diciembre de 2025) Daniel diseñó la red de un campus de cuatro edificios en Cisco Packet Tracer.`,
-         `Unas 520 conexiones, el bloque 10.20.0.0/20 dividido en nueve VLAN (administración, docencia, estudiantes, biblioteca, residencia, servidores, gestión, invitados y voz), troncales, DHCP y enrutamiento entre VLAN, todo comprobado. ${a(L.cisco, 'Estudio de caso')}.`] },
-  { id: 'imc', k: ['imc', 'prosperity', 'trading', 'algorithm', 'algorithms', 'quant', 'competition', 'rank', 'ranking', 'finance', 'competicion'],
-    en: [`IMC Prosperity is a global trading competition run by IMC. In Prosperity 4 (2026) Daniel wrote Python trading algorithms over five rounds and reached the final: #750 of 18,803 teams (top 4%) and #9 in Spain.`,
-         `What he took from it: a backtest that looks great is not proof. That's why he later built ${a(L.pf, 'prosperity-fidelity')}. ${a(L.imc, 'Case study')}.`],
-    es: [`IMC Prosperity es una competición mundial de trading organizada por IMC. En Prosperity 4 (2026) Daniel escribió algoritmos en Python durante cinco rondas y llegó a la final: puesto 750 de 18.803 equipos (top 4 %) y 9.º de España.`,
-         `Lo que aprendió: un backtest bonito no demuestra nada. Por eso hizo después ${a(L.pf, 'prosperity-fidelity')}. ${a(L.imc, 'Estudio de caso')}.`] },
-  { id: 'oss', k: ['open source', 'opensource', 'open-source', 'fidelity', 'prosperity-fidelity', 'pull', 'pr', 'prs', 'contribution', 'contributions', 'backtester'],
-    en: [`${a(L.pf, 'prosperity-fidelity')} takes an official IMC Prosperity result, replays the same algorithm in the community backtester and shows where they disagree. On his own runs it lands within 0.4% of the official result in three of four rounds.`,
-         `While building it he found three bugs in that backtester and sent ${a(L.prs, 'three pull requests')}: lost position limits, a broken command and an importer that couldn't read the new log format.`],
-    es: [`${a(L.pf, 'prosperity-fidelity')} coge un resultado oficial de IMC Prosperity, repite el mismo algoritmo en el backtester de la comunidad y enseña dónde no coinciden. Con sus rondas se queda a menos del 0,4 % en tres de cuatro.`,
-         `Haciéndolo encontró tres fallos en ese backtester y mandó ${a(L.prs, 'tres pull requests')}: límites de posición perdidos, un comando roto y un importador que no leía el nuevo formato.`] },
-  { id: 'skills', k: ['skills', 'stack', 'tech', 'technologies', 'python', 'typescript', 'sql', 'react', 'next', 'nextjs', 'supabase', 'tools', 'code', 'coding', 'program', 'habilidades', 'tecnologias', 'sabe'],
-    en: [`Code: Python, TypeScript and SQL. Web: Next.js, React, Supabase and Vercel. Networking: Cisco IOS basics from the campus project.`,
-         `The part he's strongest at is before the code: turning a vague idea into clear rules, flows and acceptance criteria, then testing what gets built against them.`],
-    es: [`Código: Python, TypeScript y SQL. Web: Next.js, React, Supabase y Vercel. Redes: lo básico de Cisco IOS del proyecto de campus.`,
-         `En lo que más destaca es antes del código: convertir una idea difusa en reglas, flujos y criterios claros, y luego probar lo construido contra ellos.`] },
-  { id: 'ai', k: ['ai', 'ia', 'claude', 'chatgpt', 'gpt', 'llm', 'artificial', 'intelligence', 'inteligencia', 'copilot', 'agents'],
-    en: [`A lot. Daniel builds most of his projects with AI coding tools like Claude Code: he decides what to build, sets the constraints, reviews what the tool writes, tests it and decides when it's good enough.`,
-         `His case studies say exactly which parts were AI-assisted. He's studying IT + AI, so this is also what he wants to do for a living.`],
-    es: [`Mucho. Daniel construye casi todos sus proyectos con herramientas de IA como Claude Code: decide qué construir, pone los límites, revisa lo que escribe la herramienta, lo prueba y decide cuándo está bien.`,
-         `En sus estudios de caso dice exactamente qué partes se hicieron con IA. Estudia IT + AI, así que también es a lo que se quiere dedicar.`] },
-  { id: 'education', k: ['study', 'studies', 'university', 'college', 'carroll', 'degree', 'major', 'graduate', 'graduation', 'school', 'gpa', 'estudia', 'universidad', 'carrera'],
-    en: [`He's doing a double major in Information Technology and Artificial Intelligence at Carroll University in Waukesha, Wisconsin, and graduates in May 2027.`],
-    es: [`Hace una doble titulación en Tecnologías de la Información e Inteligencia Artificial en Carroll University (Waukesha, Wisconsin) y se gradúa en mayo de 2027.`] },
-  { id: 'languages', k: ['speak', 'languages', 'language', 'spanish', 'english', 'german', 'idiomas', 'habla', 'aleman', 'ingles'],
-    en: [`Spanish is his first language, he works in English every day, and his German is B2.`],
-    es: [`Su idioma es el español, trabaja en inglés todos los días y tiene alemán B2.`] },
-  { id: 'hobbies', k: ['hobbies', 'hobby', 'fun', 'free', 'sport', 'sports', 'ski', 'skiing', 'swim', 'swimming', 'triathlon', 'run', 'running', 'deporte', 'deportes', 'esqui', 'natacion', 'triatlon', 'aficiones'],
-    en: [`Skiing, swimming and triathlon. He likes training for something with a date on it.`],
-    es: [`Esquí, natación y triatlón. Le gusta entrenar para algo que tiene fecha.`] },
-  { id: 'work', k: ['hire', 'hiring', 'job', 'jobs', 'internship', 'intern', 'available', 'role', 'roles', 'opportunity', 'recruit', 'recruiter', 'open to work', 'looking', 'trabajo', 'contratar', 'practicas', 'busca', 'disponible'],
-    en: [`Yes, he's open to work. He's looking at roles in product, solutions and applied AI, and graduates in May 2027.`,
-         `The quickest way to reach him is ${a(L.li, 'LinkedIn')}.`],
-    es: [`Sí, busca trabajo. Le interesan puestos de producto, soluciones e IA aplicada, y se gradúa en mayo de 2027.`,
-         `Lo más rápido es escribirle por ${a(L.li, 'LinkedIn')}.`] },
-  { id: 'contact', k: ['contact', 'email', 'mail', 'linkedin', 'github', 'reach', 'message', 'talk', 'contacto', 'escribir', 'correo'],
-    en: [`${a(L.li, 'LinkedIn')} is the best way. His code and case studies are on ${a(L.gh, 'GitHub')}.`],
-    es: [`Lo mejor es ${a(L.li, 'LinkedIn')}. Su código y sus estudios de caso están en ${a(L.gh, 'GitHub')}.`] },
-  { id: 'location', k: ['where', 'live', 'lives', 'based', 'from', 'location', 'madrid', 'wisconsin', 'waukesha', 'spain', 'donde', 'vive'],
-    en: [`He lives in Waukesha, Wisconsin, where he studies, and he's from Madrid.`],
-    es: [`Vive en Waukesha (Wisconsin), donde estudia, y es de Madrid.`] },
-  { id: 'why', k: ['why', 'should i hire', 'why him', 'strength', 'strengths', 'good', 'best', 'different', 'value', 'porque', 'fuerte', 'destaca'],
-    en: [`Two things stand out in his work. He finishes things: InvestCircles and the Tenerife site are live. And he is honest about evidence: his case studies say what was verified, what wasn't and what AI did.`],
-    es: [`Dos cosas destacan en su trabajo. Termina lo que empieza: InvestCircles y la web de Tenerife están publicadas. Y es honesto con las pruebas: sus estudios de caso dicen qué se comprobó, qué no y qué hizo la IA.`] },
-  { id: 'bot', k: ['who are you', 'are you', 'bot', 'dani', 'jarvis', 'eres', 'quien eres'],
-    en: [`I'm DANI, a small assistant Daniel built for this page. I'm not connected to a language model: I match your question against what he wrote about himself and answer from that, right here in your browser.`],
-    es: [`Soy DANI, un asistente pequeño que Daniel hizo para esta página. No estoy conectado a ningún modelo de lenguaje: comparo tu pregunta con lo que él escribió sobre sí mismo y respondo con eso, aquí en tu navegador.`] },
-  { id: 'thanks', k: ['thanks', 'thank', 'thx', 'gracias', 'cool', 'nice', 'great', 'genial'],
-    en: [`Anytime. If you want to talk to the real Daniel, he's on ${a(L.li, 'LinkedIn')}.`],
-    es: [`De nada. Si quieres hablar con el Daniel de verdad, está en ${a(L.li, 'LinkedIn')}.`] },
-];
-const ES_HINT = ['que', 'quien', 'quién', 'qué', 'cómo', 'como', 'dónde', 'donde', 'hola', 'proyectos', 'trabajo', 'estudia', 'cuéntame', 'cuentame', 'sus', 'es', 'el', 'la', 'de', 'tiene', 'hace', 'por', 'gracias', 'busca', 'deporte', 'eres'];
-const LOW = new Set(['tell', 'about', 'him', 'daniel', 'sobre', 'cuentame', 'yourself', 'resume', 'from', 'good', 'best', 'free', 'fun', 'app', 'web', 'website', 'code', 'ip', 'run', 'talk', 'message', 'open', 'available', 'role', 'value', 'tools']);
-const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9.\s-]/g, ' ');
-function answer(q) {
-  const nq = ' ' + norm(q).replace(/\s+/g, ' ').trim() + ' ';
-  const words = nq.split(' ').filter(Boolean);
-  const es = words.filter(w => ES_HINT.includes(w)).length >= 1 && !/\b(the|what|who|is|does|he|his)\b/.test(norm(q));
-  let best = null, score = 0;
-  for (const it of KB) {
-    let s = 0;
-    for (const k of it.k) {
-      if (/[\s-]/.test(k)) { if (nq.includes(' ' + k + ' ')) s += 3; }
-      else if (words.includes(k)) s += LOW.has(k) ? .5 : k.length > 4 ? 2 : 1.5;
-    }
-    if (it.id === 'bot' && !/\b(you|eres|dani|bot|jarvis)\b/.test(nq)) s = 0;
-    if (s > score) { score = s; best = it; }
-  }
-  if (!best || score === 0) return { es, html: es
-      ? [`Eso no lo sé. Solo sé cosas de Daniel: sus proyectos, lo que estudia, sus deportes o si busca trabajo.`]
-      : [`I don't know that one. I only know about Daniel: his projects, his studies, his sports and whether he's open to work.`], id: 'none' };
-  return { es, html: es ? best.es : best.en, id: best.id };
-}
-const FOLLOW = {
-  greet: ['Who is Daniel?', 'What has he built?', 'Is he open to work?'],
-  about: ['What has he built?', 'How does he use AI?', 'Is he open to work?'],
-  projects: ['Tell me about InvestCircles', 'Tenerife Next Academy?', 'What about IMC Prosperity?'],
-  investcircles: ['What else has he built?', 'How does he use AI?', 'Is he open to work?'],
-  tenerife: ['Tell me about InvestCircles', 'What is his stack?', 'How can I contact him?'],
-  cisco: ['What else has he built?', 'What does he study?'],
-  imc: ['What is prosperity-fidelity?', 'What else has he built?'],
-  oss: ['What else has he built?', 'Is he open to work?'],
-  skills: ['How does he use AI?', 'What has he built?'],
-  ai: ['What has he built?', 'Are you a real AI?'],
-  education: ['What has he built?', 'What languages does he speak?'],
-  languages: ['Where does he live?', 'What does he do for fun?'],
-  hobbies: ['Who is Daniel?', 'Is he open to work?'],
-  work: ['How can I contact him?', 'Why him?'],
-  contact: ['What has he built?'],
-  location: ['What does he study?', 'What does he do for fun?'],
-  why: ['Is he open to work?', 'How can I contact him?'],
-  bot: ['Who is Daniel?', 'What has he built?'],
-  thanks: ['What does he do for fun?', 'How can I contact him?'],
-  none: ['Who is Daniel?', 'What has he built?', 'Is he open to work?'],
+const a = (h, t) => `<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+
+/* ================================================================== interface text */
+const UI = {
+  en: { h: "Hi, I'm DANI.", p: "Ask me anything about Daniel: what he's built, how he works and the job he's after.",
+        ph: 'Message DANI…', fine: "DANI runs in your browser and only knows what Daniel wrote about himself. Nothing you type is sent anywhere.",
+        neu: 'New chat', copy: 'Copy', copied: 'Copied', think: 'Thinking',
+        cards: [['What has he built?', 'Two of his projects are live right now'], ['Is he looking for a job?', 'The roles he wants and when'],
+                ['How does he use AI?', 'How he builds with AI tools'], ['What does he do for fun?', 'Life away from the screen']] },
+  es: { h: 'Hola, soy DANI.', p: 'Pregúntame lo que quieras de Daniel: lo que ha hecho, cómo trabaja y qué trabajo busca.',
+        ph: 'Escribe a DANI…', fine: 'DANI funciona en tu navegador y solo sabe lo que Daniel ha escrito sobre sí mismo. Lo que escribes no se envía a ningún sitio.',
+        neu: 'Nuevo chat', copy: 'Copiar', copied: 'Copiado', think: 'Pensando',
+        cards: [['¿Qué ha hecho?', 'Dos de sus proyectos están en marcha'], ['¿Busca trabajo?', 'Qué puestos quiere y cuándo'],
+                ['¿Cómo usa la IA?', 'Cómo construye con herramientas de IA'], ['¿Qué hace en su tiempo libre?', 'Lo que hace lejos de la pantalla']] },
 };
 
-/* ---------------- chat ---------------- */
-const log = document.getElementById('log'), chips = document.getElementById('chips'), form = document.getElementById('f'), q = document.getElementById('q');
-const stateEl = document.getElementById('state');
-let busy = false, voiceOn = false;
-const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+/* ================================================================== what DANI knows
+   Every reply has an English and a Spanish version. A version is a list of variants,
+   and a variant is a list of paragraphs. DANI avoids repeating a variant in a row. */
+const R = {
+  greet: {
+    en: [[`Hey! I'm DANI. I know Daniel's projects, how he works and what kind of job he's after. What would you like to know?`],
+         [`Hi there. Ask me anything about Daniel and I'll tell you what I know.`]],
+    es: [[`¡Hola! Soy DANI. Me sé los proyectos de Daniel, cómo trabaja y qué trabajo busca. ¿Qué quieres saber?`],
+         [`Buenas. Pregúntame lo que quieras de Daniel y te cuento lo que sé.`]] },
+  howareyou: {
+    en: [[`All good, thanks for asking. I only ever talk about Daniel, so it's a pretty relaxed job. What do you want to know about him?`]],
+    es: [[`Muy bien, gracias. Solo hablo de Daniel, así que es un trabajo tranquilo. ¿Qué quieres saber de él?`]] },
+  about: {
+    en: [[`Daniel Peña Hartwig is studying IT + AI at Carroll University and graduates in May 2027.`,
+          `What he enjoys most is taking an idea, deciding exactly how it should work, and then building it. He uses AI coding tools for a lot of the building, and he's open about which parts they did.`,
+          `Two of his projects are live right now: ${a(L.ic, 'InvestCircles')}, an app for talking about investments with friends, and the website of ${a(L.tn, 'Tenerife Next Academy')}, a football academy.`],
+         [`Short version: Daniel is an IT + AI student at Carroll University, class of 2027, who'd rather build real things than just pass exams.`,
+          `So far that's an investing app, a website a football academy uses every day, a full campus network design and trading algorithms for a worldwide competition. He's now looking for his first full-time job.`]],
+    es: [[`Daniel Peña Hartwig estudia IT + AI en Carroll University y se gradúa en mayo de 2027.`,
+          `Lo que más le gusta es coger una idea, decidir exactamente cómo tiene que funcionar y construirla. Usa herramientas de IA para programar buena parte, y siempre dice qué partes hicieron ellas.`,
+          `Ahora mismo tiene dos proyectos publicados: ${a(L.ic, 'InvestCircles')}, una app para hablar de inversiones con amigos, y la web de ${a(L.tn, 'Tenerife Next Academy')}, una academia de fútbol.`],
+         [`En corto: Daniel estudia IT + AI en Carroll University, promoción de 2027, y prefiere construir cosas reales a solo aprobar exámenes.`,
+          `Hasta ahora: una app de inversión, una web que una academia de fútbol usa cada día, el diseño de la red de un campus entero y algoritmos de trading para una competición mundial. Ahora busca su primer trabajo a tiempo completo.`]] },
+  projects: {
+    en: [[`He's built quite a few things. The ones worth a look:`,
+          `<ul><li><b>InvestCircles</b>: track your investments and talk about them with friends in private groups. It's live.</li><li><b>Tenerife Next Academy</b>: the website of a football academy. Live, and he still runs it.</li><li><b>Campus network</b>: a full network for a four-building university, designed in Cisco Packet Tracer.</li><li><b>IMC Prosperity 4</b>: trading algorithms for a worldwide competition. He made the final.</li><li><b>prosperity-fidelity</b>: a small open-source tool that came out of that competition.</li></ul>`,
+          `Which one do you want to hear about?`]],
+    es: [[`Ha hecho bastantes cosas. Las que merecen la pena:`,
+          `<ul><li><b>InvestCircles</b>: sigues tus inversiones y las comentas con amigos en grupos privados. Está publicada.</li><li><b>Tenerife Next Academy</b>: la web de una academia de fútbol. Publicada, y la sigue llevando él.</li><li><b>Red de campus</b>: la red completa de una universidad de cuatro edificios, diseñada en Cisco Packet Tracer.</li><li><b>IMC Prosperity 4</b>: algoritmos de trading para una competición mundial. Llegó a la final.</li><li><b>prosperity-fidelity</b>: una herramienta open source pequeña que salió de esa competición.</li></ul>`,
+          `¿De cuál quieres que te cuente?`]] },
+  work: {
+    en: [[`Yes, he's open to work. He graduates in May 2027 and is looking at product, solutions and applied AI roles: jobs where you work out what should be built and make sure it actually works.`,
+          `The quickest way to reach him is ${a(L.li, 'LinkedIn')}.`]],
+    es: [[`Sí, busca trabajo. Se gradúa en mayo de 2027 y le interesan puestos de producto, soluciones e IA aplicada: trabajos en los que decides qué hay que construir y te aseguras de que funcione.`,
+          `Lo más rápido es escribirle por ${a(L.li, 'LinkedIn')}.`]] },
+  contact: {
+    en: [[`${a(L.li, 'LinkedIn')} is the easiest way to reach him. His code and the write-ups of his projects are on ${a(L.gh, 'GitHub')}.`]],
+    es: [[`Lo más fácil es ${a(L.li, 'LinkedIn')}. Su código y la explicación de sus proyectos están en ${a(L.gh, 'GitHub')}.`]] },
+  ai: {
+    en: [[`A lot. He builds most of his projects with AI coding tools like Claude Code. He decides what to build, explains the rules, reviews what the tool writes, tests it, and sends it back when it isn't right.`,
+          `Every one of his write-ups says which parts were AI-assisted. He's studying IT + AI, so it's also the field he wants to work in.`]],
+    es: [[`Mucho. Construye casi todos sus proyectos con herramientas de IA como Claude Code. Él decide qué construir, explica las reglas, revisa lo que escribe la herramienta, lo prueba y lo devuelve cuando no está bien.`,
+          `En todos sus proyectos explica qué partes se hicieron con IA. Estudia IT + AI, así que también es a lo que se quiere dedicar.`]] },
+  skills: {
+    en: [[`Code: Python, TypeScript and SQL. Web: Next.js, React, Supabase and Vercel. Networking: the basics of Cisco IOS from his campus project.`,
+          `Where he's strongest is before the code: turning a fuzzy idea into clear rules, then checking what gets built against them.`]],
+    es: [[`Código: Python, TypeScript y SQL. Web: Next.js, React, Supabase y Vercel. Redes: lo básico de Cisco IOS de su proyecto de campus.`,
+          `Donde más destaca es antes del código: convertir una idea difusa en reglas claras y luego comprobar lo construido contra ellas.`]] },
+  education: {
+    en: [[`He's doing a double major in Information Technology and Artificial Intelligence at Carroll University, and graduates in May 2027.`]],
+    es: [[`Hace una doble titulación en Tecnologías de la Información e Inteligencia Artificial en Carroll University, y se gradúa en mayo de 2027.`]] },
+  languages: {
+    en: [[`Spanish, English and German. His German is at B2.`]],
+    es: [[`Español, inglés y alemán. El alemán lo tiene en B2.`]] },
+  hobbies: {
+    en: [[`Skiing, swimming and triathlon. Triathlon is a swim, a bike ride and a run back to back, so the swimming comes in handy.`]],
+    es: [[`Esquí, natación y triatlón. El triatlón es nadar, bici y correr seguidos, así que la natación le viene bien.`]] },
+  why: {
+    en: [[`Two things show up in everything he does. He finishes: InvestCircles and the Tenerife site are live, not just demos.`,
+          `And he's straight about what's proven. His write-ups say what was tested, what wasn't, and what the AI did.`]],
+    es: [[`Hay dos cosas que se ven en todo lo que hace. Termina lo que empieza: InvestCircles y la web de Tenerife están publicadas, no son solo demos.`,
+          `Y es claro con lo que está demostrado. En sus proyectos explica qué se probó, qué no y qué hizo la IA.`]] },
+  bot: {
+    en: [[`I'm DANI, a small assistant Daniel made for this site. I'm not ChatGPT or Claude: I run right here in your browser and only know what Daniel wrote about himself, so I can't help much outside that.`]],
+    es: [[`Soy DANI, un asistente pequeño que Daniel hizo para esta web. No soy ChatGPT ni Claude: funciono aquí, en tu navegador, y solo sé lo que Daniel ha escrito sobre sí mismo, así que fuera de eso no te puedo ayudar mucho.`]] },
+  capabilities: {
+    en: [[`I can tell you about Daniel's projects, what he studies, how he works with AI, the job he's looking for and what he does for fun. Asking about one of his projects is a good place to start.`]],
+    es: [[`Te puedo contar sus proyectos, qué estudia, cómo trabaja con IA, qué trabajo busca y qué hace en su tiempo libre. Preguntar por uno de sus proyectos es buen sitio para empezar.`]] },
+  thanks: {
+    en: [[`Anytime! If you'd like to talk to Daniel himself, he's on ${a(L.li, 'LinkedIn')}.`], [`Glad it helped. Anything else?`]],
+    es: [[`¡De nada! Si quieres hablar con Daniel, está en ${a(L.li, 'LinkedIn')}.`], [`Me alegro de que te sirva. ¿Algo más?`]] },
+  bye: {
+    en: [[`Bye! Thanks for stopping by.`]],
+    es: [[`¡Hasta luego! Gracias por pasarte.`]] },
+  private: {
+    en: [[`That's something Daniel keeps off this site. If you need it for a job, just ask him on ${a(L.li, 'LinkedIn')}.`]],
+    es: [[`Eso Daniel prefiere no ponerlo aquí. Si lo necesitas para algo de trabajo, pregúntale por ${a(L.li, 'LinkedIn')}.`]] },
+  liveall: {
+    en: [[`Two of his projects are live: ${a(L.ic, 'investcircles.com')} and ${a(L.tn, 'tenerifenextacademy.com')}. The rest have full write-ups on ${a(L.gh, 'GitHub')}.`]],
+    es: [[`Dos de sus proyectos están publicados: ${a(L.ic, 'investcircles.com')} y ${a(L.tn, 'tenerifenextacademy.com')}. Del resto tienes la explicación completa en ${a(L.gh, 'GitHub')}.`]] },
+  learnall: {
+    en: [[`The lesson that keeps coming back in his projects: something that looks great in a test isn't proof. He writes down what "working" means before building, and checks against it after.`]],
+    es: [[`La lección que se repite en sus proyectos: que algo quede genial en una prueba no demuestra nada. Antes de construir apunta qué significa "que funcione", y después lo comprueba.`]] },
+  unknown: {
+    en: [[`Hmm, I don't know that one. I only know about Daniel: his projects, his studies, the job he's after and his sports. Want to try one of those?`],
+         [`Not sure about that, sorry. Ask me about his projects or what he's looking for and I'll do better.`]],
+    es: [[`Mmm, eso no lo sé. Solo sé cosas de Daniel: sus proyectos, sus estudios, el trabajo que busca y sus deportes. ¿Pruebas con algo de eso?`],
+         [`Eso no lo sé, perdona. Pregúntame por sus proyectos o por lo que busca y lo haré mejor.`]] },
+};
 
-function addMsg(who) {
-  const m = document.createElement('div'); m.className = 'msg ' + who;
-  m.innerHTML = `<div class="who">${who === 'user' ? 'you' : 'dani'}</div><div class="bubble"></div>`;
-  log.appendChild(m); log.scrollTop = log.scrollHeight; return m.querySelector('.bubble');
+const P = {
+  investcircles: {
+    name: 'InvestCircles',
+    overview: {
+      en: [`InvestCircles is Daniel's own idea. It's an app where you keep track of your investments and talk about them with friends in small private groups.`,
+           `The twist is privacy: you choose what each group sees. Maybe they can see which stocks you hold, but not how much money is in them.`,
+           `It works on the web and on iPhone, and it's live at ${a(L.ic, 'investcircles.com')}.`],
+      es: [`InvestCircles es idea de Daniel. Es una app en la que sigues tus inversiones y las comentas con amigos en grupos privados pequeños.`,
+           `Lo especial es la privacidad: tú eliges qué ve cada grupo. Por ejemplo, que vean en qué acciones estás pero no cuánto dinero tienes.`,
+           `Funciona en web y en iPhone, y está publicada en ${a(L.ic, 'investcircles.com')}.`] },
+    stack: { en: [`Next.js and TypeScript, with Supabase for the database and logins, plus an iOS version. AI coding tools wrote a good part of the code; the product decisions, reviews and testing were his.`],
+             es: [`Next.js y TypeScript, con Supabase para la base de datos y los inicios de sesión, y una versión para iOS. Las herramientas de IA escribieron buena parte del código; las decisiones de producto, las revisiones y las pruebas fueron suyas.`] },
+    live: { en: [`Yes, it's live at ${a(L.ic, 'investcircles.com')}. The full story with screenshots and a demo video is in ${a(L.icCase, 'the case study')}.`],
+            es: [`Sí, está en ${a(L.ic, 'investcircles.com')}. La historia completa, con capturas y un vídeo, está en ${a(L.icCase, 'el estudio de caso')}.`] },
+    role: { en: [`Pretty much everything except typing every line. The idea, the rules for how it behaves, what stays private, deciding when something was good enough to ship, and the testing. AI tools wrote much of the code under his direction.`],
+            es: [`Casi todo menos escribir cada línea. La idea, las reglas de cómo se comporta, qué queda privado, decidir cuándo algo estaba listo para publicarse y las pruebas. Las herramientas de IA escribieron buena parte del código siguiendo sus indicaciones.`] },
+    why: { en: [`Broker apps show your trades but don't help you understand them, and social investing apps push you to show everything to everyone. He wanted something in between: talk about investing with people you trust, and keep the numbers private if you want.`],
+           es: [`Las apps de bróker enseñan tus operaciones pero no te ayudan a entenderlas, y las de inversión social te empujan a enseñarlo todo a todo el mundo. Él quería algo intermedio: hablar de inversiones con gente de confianza y guardarte los números si quieres.`] },
+    learn: { en: [`That privacy rules get tricky fast. Every screen has to respect what each person chose to share, and that's easy to get wrong. So he wrote the rules down before building anything, and tested against them.`],
+             es: [`Que las reglas de privacidad se complican rápido. Cada pantalla tiene que respetar lo que cada persona eligió compartir, y es fácil equivocarse. Por eso escribió las reglas antes de construir nada y lo probó todo contra ellas.`] },
+  },
+  tenerife: {
+    name: 'Tenerife Next Academy',
+    overview: {
+      en: [`Tenerife Next Academy organises football training trips to Tenerife for teams, academies and university programs.`,
+           `Daniel built their website, in English and Spanish, and he still looks after it. It's live at ${a(L.tn, 'tenerifenextacademy.com')}.`],
+      es: [`Tenerife Next Academy organiza estancias de entrenamiento de fútbol en Tenerife para equipos, academias y universidades.`,
+           `Daniel hizo su web, en inglés y español, y la sigue llevando él. Está en ${a(L.tn, 'tenerifenextacademy.com')}.`] },
+    stack: { en: [`Next.js and TypeScript, news written in MDX, a contact form that sends email through Resend, and Vercel for hosting and analytics.`],
+             es: [`Next.js y TypeScript, noticias escritas en MDX, un formulario de contacto que envía correos con Resend y Vercel para el alojamiento y la analítica.`] },
+    live: { en: [`Yes: ${a(L.tn, 'tenerifenextacademy.com')}. There's also ${a(L.tnCase, 'a case study')} on how it was made.`],
+            es: [`Sí: ${a(L.tn, 'tenerifenextacademy.com')}. También hay ${a(L.tnCase, 'un estudio de caso')} de cómo se hizo.`] },
+    role: { en: [`He took what the academy wanted to say and turned it into a site people can actually use: facilities, accommodation, past trips and a contact form, in two languages. He built it with AI coding tools and still handles the updates and fixes.`],
+            es: [`Cogió lo que la academia quería contar y lo convirtió en una web que la gente usa de verdad: instalaciones, alojamiento, viajes anteriores y un formulario de contacto, en dos idiomas. La construyó con herramientas de IA y sigue encargándose de los cambios y arreglos.`] },
+    why: { en: [`They needed more than a one-page flyer. Coaches, players and parents all want different things, so the site takes each of them from "what is this?" to sending an enquiry.`],
+           es: [`Necesitaban algo más que un folleto de una página. Entrenadores, jugadores y padres buscan cosas distintas, así que la web lleva a cada uno desde "¿esto qué es?" hasta mandar una consulta.`] },
+    learn: { en: [`Working for a real client is different from a class project. The content changes, people want things yesterday, and the site has to keep working long after launch.`],
+             es: [`Trabajar para un cliente real no se parece a un trabajo de clase. El contenido cambia, todo corre prisa y la web tiene que seguir funcionando mucho después de publicarla.`] },
+  },
+  cisco: {
+    name: 'Campus network',
+    overview: {
+      en: [`This one was for a networking course in December 2025. Daniel designed the full network for a made-up university with four buildings, in Cisco Packet Tracer.`,
+           `About 520 connections, split into nine separate networks (VLANs) for staff, teachers, students, the library, dorms, servers, management, guests and phones. Then he tested that everything could reach what it should, and nothing more.`],
+      es: [`Este fue para una asignatura de redes, en diciembre de 2025. Daniel diseñó la red completa de una universidad inventada con cuatro edificios, en Cisco Packet Tracer.`,
+           `Unas 520 conexiones, separadas en nueve redes (VLAN): administración, profesores, estudiantes, biblioteca, residencia, servidores, gestión, invitados y teléfonos. Después comprobó que cada uno llegaba a lo que tenía que llegar, y a nada más.`] },
+    stack: { en: [`Cisco Packet Tracer and Cisco IOS: VLANs, trunk links, DHCP and routing between the networks, all on a 10.20.0.0/20 address plan.`],
+             es: [`Cisco Packet Tracer y Cisco IOS: VLAN, enlaces troncales, DHCP y enrutamiento entre redes, todo sobre un plan de direcciones 10.20.0.0/20.`] },
+    live: { en: [`It's a simulation, so there's nothing to visit, but ${a(L.cisco, 'the case study')} has the diagrams, the address plan and the test results.`],
+            es: [`Es una simulación, así que no hay nada que visitar, pero en ${a(L.cisco, 'el estudio de caso')} están los diagramas, el plan de direcciones y las pruebas.`] },
+    role: { en: [`It was a solo project, so all of it: the plan, the configuration and the testing.`],
+            es: [`Era individual, así que todo: el plan, la configuración y las pruebas.`] },
+    why: { en: [`The brief was one network that keeps very different groups apart, like students and admin staff, while still letting them share what they need.`],
+           es: [`El encargo era una sola red que separe grupos muy distintos, como estudiantes y administración, y que aun así puedan compartir lo que necesitan.`] },
+    learn: { en: [`Plan the addresses before touching a single device. Students got a bigger block than everyone else because there are far more of them.`],
+             es: [`Que hay que planear las direcciones antes de tocar ningún equipo. Los estudiantes se llevaron un bloque más grande porque son muchos más.`] },
+  },
+  imc: {
+    name: 'IMC Prosperity 4',
+    overview: {
+      en: [`IMC Prosperity is a worldwide trading competition run by IMC. In the 2026 edition, Prosperity 4, Daniel wrote trading algorithms in Python across five rounds.`,
+           `He made the final and finished #750 out of 18,803 teams, which is the top 4%.`],
+      es: [`IMC Prosperity es una competición mundial de trading organizada por IMC. En la edición de 2026, Prosperity 4, Daniel escribió algoritmos de trading en Python durante cinco rondas.`,
+           `Llegó a la final y quedó 750 de 18.803 equipos, es decir, en el 4 % mejor.`] },
+    stack: { en: [`Python for the algorithms, plus a lot of backtesting: replaying past market data to see how a strategy would have done.`],
+             es: [`Python para los algoritmos y muchísimo backtesting: repetir datos de mercado pasados para ver cómo le habría ido a una estrategia.`] },
+    live: { en: [`It was a competition, so there's nothing to visit, but ${a(L.imc, 'the case study')} goes through every round.`],
+            es: [`Era una competición, así que no hay nada que visitar, pero ${a(L.imc, 'el estudio de caso')} repasa cada ronda.`] },
+    role: { en: [`He researched strategies, coded them, tested them and decided which ones were safe enough to submit. The write-up is clear that AI tools helped a lot with the code.`],
+            es: [`Investigó estrategias, las programó, las probó y decidió cuáles eran lo bastante fiables para enviarlas. En su explicación deja claro que las herramientas de IA ayudaron mucho con el código.`] },
+    why: { en: [`He wanted to see how he'd do against people from all over the world, on something hard where the score doesn't lie.`],
+           es: [`Quería ver qué tal le iba contra gente de todo el mundo, en algo difícil donde la puntuación no engaña.`] },
+    learn: { en: [`The big one: a backtest that looks amazing doesn't mean much. His local tests often promised far more than the real results, and that's what led to ${a(L.pf, 'prosperity-fidelity')}.`],
+             es: [`La más importante: un backtest espectacular no significa gran cosa. Sus pruebas en local prometían mucho más que los resultados reales, y de ahí salió ${a(L.pf, 'prosperity-fidelity')}.`] },
+  },
+  fidelity: {
+    name: 'prosperity-fidelity',
+    overview: {
+      en: [`${a(L.pf, 'prosperity-fidelity')} is a small open-source tool. You give it an official IMC Prosperity result, it replays the same algorithm in the community backtester, and it shows you where the two disagree.`,
+           `On his own rounds it landed within 0.4% of the official result in three out of four.`],
+      es: [`${a(L.pf, 'prosperity-fidelity')} es una herramienta open source pequeña. Le das un resultado oficial de IMC Prosperity, repite el mismo algoritmo en el backtester de la comunidad y te enseña dónde no coinciden.`,
+           `Con sus propias rondas se quedó a menos del 0,4 % del resultado oficial en tres de cuatro.`] },
+    stack: { en: [`Python, under the MIT license.`], es: [`Python, con licencia MIT.`] },
+    live: { en: [`The code is on GitHub: ${a(L.pf, 'prosperity-fidelity')}. He also sent ${a(L.prs, 'three fixes')} to the backtester most teams use.`],
+            es: [`El código está en GitHub: ${a(L.pf, 'prosperity-fidelity')}. También mandó ${a(L.prs, 'tres arreglos')} al backtester que usan casi todos los equipos.`] },
+    role: { en: [`He wrote it, and along the way found three bugs in the community backtester and sent pull requests to fix them.`],
+            es: [`La escribió él, y por el camino encontró tres fallos en el backtester de la comunidad y mandó pull requests para arreglarlos.`] },
+    why: { en: [`During the competition his local tests kept promising more than the real results. He wanted to measure that gap instead of guessing.`],
+           es: [`Durante la competición sus pruebas en local siempre prometían más que los resultados reales. Quería medir esa diferencia en vez de adivinarla.`] },
+    learn: { en: [`That fixing your own problem in the open can help other people too. The bugs he found affected every team using that backtester.`],
+             es: [`Que arreglar tu propio problema en abierto también ayuda a otros. Los fallos que encontró afectaban a todos los equipos que usaban ese backtester.`] },
+  },
+};
+
+/* ================================================================== understanding */
+const TOPICS = {
+  investcircles: ['investcircles', 'invest circles', 'investcircle', 'circles', 'circle', 'portfolio app', 'investing app', 'investment app', 'fintech', 'app'],
+  tenerife: ['tenerife', 'tenerife next academy', 'next academy', 'academy', 'football', 'soccer', 'futbol', 'academia', 'tna'],
+  cisco: ['cisco', 'network', 'networking', 'vlan', 'packet tracer', 'packet', 'campus', 'red', 'redes', 'router', 'subnet', 'dhcp'],
+  imc: ['imc', 'prosperity', 'prosperity 4', 'trading', 'competition', 'competicion', 'algorithm', 'algoritmo', 'quant', 'ranking', 'finalist', 'finalista'],
+  fidelity: ['prosperity-fidelity', 'fidelity', 'open source', 'open-source', 'opensource', 'pull request', 'pull', 'pr', 'prs', 'contribution', 'backtester'],
+};
+const ATTRS = {
+  stack: ['stack', 'tech', 'technology', 'built with', 'made with', 'built in', 'written in', 'framework', 'tools did he use', 'con que', 'hecho con', 'tecnologia', 'lenguaje', 'herramientas', 'que usa', 'que uso', 'did he use', 'what did he use', 'que utilizo'],
+  live: ['live', 'link', 'url', 'see it', 'try it', 'visit', 'online', 'is it up', 'demo', 'enlace', 'verlo', 'ver', 'probar', 'publicado', 'publicada', 'se puede ver', 'esta online'],
+  role: ['his part', 'his role', 'what did he do', 'responsible', 'alone', 'team', 'su papel', 'que hizo', 'hizo el', 'en equipo', 'su parte'],
+  why: ['why', 'why build', 'why did he', 'purpose', 'problem', 'idea', 'reason', 'motivation', 'por que', 'para que', 'problema', 'motivo'],
+  learn: ['learn', 'learned', 'learnt', 'lesson', 'hard', 'hardest', 'difficult', 'challenge', 'mistake', 'aprendio', 'aprender', 'dificil', 'reto', 'leccion'],
+  more: ['more', 'tell me more', 'details', 'detail', 'explain', 'go on', 'elaborate', 'mas', 'cuentame mas', 'detalles', 'sigue', 'explica'],
+};
+const INTENTS = {   // order matters on ties: earlier wins
+  private: ['where does he live', 'where does daniel live', 'where is he from', 'where is daniel from', 'where was he born', 'where he lives', 'where is he based',
+            'how old', 'his age', 'date of birth', 'birthday', 'home address', 'phone number', 'girlfriend', 'boyfriend', 'married', 'salary', 'religion',
+            'age', 'born', 'address', 'phone', 'nationality', 'hometown', 'country', 'spain', 'madrid', 'wisconsin', 'waukesha', 'live in',
+            'donde vive', 'de donde es', 'donde nacio', 'cuantos anos', 'que edad', 'su edad', 'fecha de nacimiento', 'cumpleanos', 'direccion', 'telefono',
+            'novia', 'novio', 'casado', 'sueldo', 'salario', 'nacionalidad', 'de que pais', 'edad', 'nacio', 'pais', 'espana', 'vive en'],
+  greet: ['hi', 'hello', 'hey', 'hola', 'buenas', 'sup', 'hiya', 'good morning', 'buenos dias', 'buenas tardes'],
+  howareyou: ['how are you', 'how r u', 'hows it going', 'how is it going', 'que tal', 'como estas', 'como va'],
+  bot: ['who are you', 'what are you', 'are you', 'are u', 'your name', 'who made you', 'who built you', 'quien eres', 'que eres', 'eres', 'te llamas', 'quien te hizo', 'eres real', 'de verdad', 'jarvis', 'chatgpt'],
+  capabilities: ['what can you do', 'what can i ask', 'what do you know', 'help', 'que puedes hacer', 'que se puede preguntar', 'que sabes', 'ayuda'],
+  about: ['who is', 'who is daniel', 'about daniel', 'about him', 'tell me about him', 'what does he do', 'background', 'summary', 'introduce', 'profile', 'who',
+          'quien es', 'quien', 'sobre daniel', 'sobre el', 'resumen', 'perfil', 'a que se dedica', 'que hace daniel', 'que hace el', 'daniel', 'about', 'tell', 'sobre'],
+  projects: ['projects', 'project', 'built', 'build', 'made', 'portfolio', 'shipped', 'worked on', 'other projects', 'what has he built', 'what has he made',
+             'proyectos', 'proyecto', 'hecho', 'construido', 'que ha hecho', 'otros proyectos', 'trabajos'],
+  work: ['open to work', 'looking for', 'job', 'jobs', 'hire', 'hiring', 'internship', 'intern', 'available', 'availability', 'role', 'roles', 'position',
+         'opportunity', 'recruiter', 'employment', 'full time', 'full-time', 'trabajo', 'busca trabajo', 'contratar', 'practicas', 'disponible', 'empleo', 'puesto'],
+  contact: ['contact', 'reach', 'email', 'mail', 'linkedin', 'message him', 'get in touch', 'talk to him', 'talk to daniel', 'github',
+            'contacto', 'contactar', 'contacto', 'escribirle', 'correo', 'hablar con el'],
+  ai: ['ai', 'artificial intelligence', 'claude', 'gpt', 'llm', 'copilot', 'cursor', 'use ai', 'uses ai', 'ia', 'inteligencia artificial', 'con ia', 'usa la ia'],
+  skills: ['skills', 'skill', 'stack', 'tech', 'technologies', 'tools', 'python', 'typescript', 'javascript', 'sql', 'react', 'next.js', 'nextjs', 'supabase', 'vercel',
+           'code', 'coding', 'programming', 'habilidades', 'tecnologias', 'programa', 'programar', 'lenguajes de programacion'],
+  education: ['study', 'studies', 'studying', 'university', 'college', 'carroll', 'degree', 'major', 'graduate', 'graduation', 'class of', 'school', 'student',
+              'estudia', 'estudios', 'universidad', 'carrera', 'grado', 'se gradua', 'graduacion'],
+  languages: ['languages', 'language', 'speak', 'speaks', 'spanish', 'english', 'german', 'idiomas', 'idioma', 'habla', 'aleman', 'ingles', 'espanol'],
+  hobbies: ['for fun', 'do for fun', 'hobbies', 'hobby', 'fun', 'free time', 'spare time', 'sport', 'sports', 'ski', 'skiing', 'swim', 'swimming', 'triathlon', 'running', 'outside of work',
+            'weekend', 'deporte', 'deportes', 'esqui', 'natacion', 'nadar', 'triatlon', 'aficiones', 'tiempo libre'],
+  why: ['why should', 'why him', 'why daniel', 'why hire', 'should i hire', 'strengths', 'stand out', 'good at', 'best at', 'por que el', 'por que contratarle',
+        'por que contratarlo', 'contratarle', 'contratarlo', 'destaca', 'puntos fuertes'],
+  thanks: ['thanks', 'thank you', 'thx', 'ty', 'cheers', 'gracias', 'genial', 'perfect', 'perfecto', 'great', 'cool', 'nice', 'awesome'],
+  bye: ['bye', 'goodbye', 'see you', 'adios', 'chao', 'hasta luego', 'nos vemos'],
+};
+const LOW = new Set(['daniel', 'about', 'tell', 'sobre', 'who', 'quien', 'app', 'team', 'ver']);
+
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9.\-\s]/g, ' ').replace(/\s+/g, ' ').trim();
+const stem = w => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss')) ? w.slice(0, -1) : w;
+function lev(x, y) {
+  const m = x.length, n = y.length, d = Array.from({ length: m + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+  return d[m][n];
 }
-async function streamHTML(el, html) {
-  // reveal word by word while keeping tags intact
+const prep = list => { const seen = new Set(), out = [];
+  for (const k of list) { const n = norm(k), e = /[\s-]/.test(n) ? { p: n } : { w: stem(n), raw: n }, id = e.p || e.w;
+    if (!seen.has(id)) { seen.add(id); out.push(e); } }
+  return out; };
+for (const g of [TOPICS, ATTRS, INTENTS]) for (const k in g) g[k] = prep(g[k]);
+
+function score(nq, words, keys) {
+  let s = 0;
+  const padded = ' ' + nq + ' ', hit = new Set(), rest = [];
+  for (const k of keys) {
+    if (k.p) { if (padded.includes(' ' + k.p + ' ')) s += 3; continue; }
+    if (words.has(k.w)) { s += LOW.has(k.raw) ? .5 : k.w.length > 4 ? 2 : 1.5; hit.add(k.w); continue; }
+    if (k.w.length >= 5) rest.push(k);
+  }
+  for (const w of words) {
+    if (hit.has(w) || w.length < 5) continue;
+    const k = rest.find(k => Math.abs(w.length - k.w.length) <= 2 && lev(w, k.w) <= (k.w.length >= 8 ? 2 : 1));
+    if (k) { s += 1.2; hit.add(w); }
+  }
+  return s;
+}
+function best(nq, words, group) {
+  let id = null, s = 0;
+  for (const k in group) { const v = score(nq, words, group[k]); if (v > s) { s = v; id = k; } }
+  return [id, s];
+}
+
+const ES_W = new Set('que quien como donde cual cuales cuando por para con sus su el la los las del una uno es son esta hace hizo tiene sabe busca hola gracias cuentame dime sobre trabajo proyectos y pero mas eso esto ha hecho puedo ver deportes eres tu te le lo yo hay usa uso aprendio otros habla estudia'.split(' '));
+const EN_W = new Set('the what who is does did he his him it are you how can i about tell and with has have built work of to for an any was were your where why which do there this that'.split(' '));
+
+/* ================================================================== conversation memory */
+const ctx = { lang: null, topic: null, told: {}, last: {}, misses: 0 };
+let uiLang = (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+
+function detectLang(q) {
+  if (/[ñ¿¡áéíóú]/i.test(q)) return 'es';
+  let e = 0, s = 0;
+  for (const w of norm(q).split(' ')) { if (ES_W.has(w)) s++; if (EN_W.has(w)) e++; }
+  if (s > e) return 'es';
+  if (e > s) return 'en';
+  return ctx.lang || uiLang;
+}
+function pick(id, lang) {
+  const vs = R[id][lang];
+  let i = 0;
+  if (vs.length > 1) { i = Math.floor(Math.random() * vs.length); if (i === ctx.last[id]) i = (i + 1) % vs.length; }
+  ctx.last[id] = i;
+  return vs[i];
+}
+
+const ATTR_ORDER = ['why', 'role', 'stack', 'learn', 'live'];
+const CHIP = {
+  en: { stack: "What's it built with?", live: 'Can I see it?', role: 'What was his part?', why: 'Why build it?', learn: 'What did he learn?', other: 'Other projects' },
+  es: { stack: '¿Con qué está hecho?', live: '¿Se puede ver?', role: '¿Qué hizo él?', why: '¿Por qué lo hizo?', learn: '¿Qué aprendió?', other: 'Otros proyectos' },
+};
+const FOLLOW = {
+  en: {
+    start: ['What has he built?', 'Is he looking for a job?', 'How does he use AI?'],
+    about: ['What has he built?', 'How does he use AI?', 'Is he looking for a job?'],
+    projects: ['Tell me about InvestCircles', 'What about Tenerife Next Academy?', 'What was IMC Prosperity?'],
+    work: ['How can I reach him?', 'Why should I hire him?', 'What has he built?'],
+    contact: ['What has he built?', 'What does he do for fun?'],
+    ai: ['What has he built?', 'Are you a real AI?'],
+    skills: ['How does he use AI?', 'What has he built?'],
+    education: ['What has he built?', 'What languages does he speak?'],
+    languages: ['What does he study?', 'What does he do for fun?'],
+    hobbies: ['Who is Daniel?', 'Is he looking for a job?'],
+    why: ['Is he looking for a job?', 'How can I reach him?'],
+    bot: ['Who is Daniel?', 'What can you do?'],
+    end: ['What does he do for fun?', 'How can I reach him?'],
+    liveall: ['Tell me about InvestCircles', 'What about Tenerife Next Academy?'],
+  },
+  es: {
+    start: ['¿Qué ha hecho?', '¿Busca trabajo?', '¿Cómo usa la IA?'],
+    about: ['¿Qué ha hecho?', '¿Cómo usa la IA?', '¿Busca trabajo?'],
+    projects: ['Háblame de InvestCircles', '¿Y Tenerife Next Academy?', '¿Qué fue IMC Prosperity?'],
+    work: ['¿Cómo le contacto?', '¿Por qué contratarle?', '¿Qué ha hecho?'],
+    contact: ['¿Qué ha hecho?', '¿Qué hace en su tiempo libre?'],
+    ai: ['¿Qué ha hecho?', '¿Eres una IA de verdad?'],
+    skills: ['¿Cómo usa la IA?', '¿Qué ha hecho?'],
+    education: ['¿Qué ha hecho?', '¿Qué idiomas habla?'],
+    languages: ['¿Qué estudia?', '¿Qué hace en su tiempo libre?'],
+    hobbies: ['¿Quién es Daniel?', '¿Busca trabajo?'],
+    why: ['¿Busca trabajo?', '¿Cómo le contacto?'],
+    bot: ['¿Quién es Daniel?', '¿Qué puedes hacer?'],
+    end: ['¿Qué hace en su tiempo libre?', '¿Cómo le contacto?'],
+    liveall: ['Háblame de InvestCircles', '¿Y Tenerife Next Academy?'],
+  },
+};
+const FOLLOW_OF = { greet: 'start', howareyou: 'start', capabilities: 'start', unknown: 'start', private: 'start', thanks: 'end', bye: 'end', learnall: 'projects' };
+
+function projectReply(id, attr, lang) {
+  const p = P[id];
+  ctx.topic = id;
+  const told = ctx.told[id] || (ctx.told[id] = new Set());
+  if (!attr || attr === 'more') {
+    if (!told.has('overview')) attr = 'overview';
+    else attr = ATTR_ORDER.find(k => !told.has(k));
+    if (!attr) {
+      const done = lang === 'es' ? `Eso es todo lo que sé de ${p.name}. ¿Te cuento otro de sus proyectos?` : `That's everything I know about ${p.name}. Want to hear about one of his other projects?`;
+      return { lang, paras: [done], chips: FOLLOW[lang].projects.filter(c => !c.includes(p.name)).concat(CHIP[lang].other).slice(0, 3) };
+    }
+  }
+  told.add(attr);
+  const left = ATTR_ORDER.filter(k => !told.has(k)).slice(0, 2).map(k => CHIP[lang][k]);
+  return { lang, paras: p[attr][lang], chips: [...left, CHIP[lang].other] };
+}
+function generalReply(id, lang) {
+  if (id !== 'unknown') ctx.misses = 0;
+  if (!['thanks', 'bye', 'greet', 'howareyou', 'bot', 'capabilities', 'unknown', 'private'].includes(id)) ctx.topic = id;
+  const f = FOLLOW[lang][FOLLOW_OF[id] || id] || FOLLOW[lang].start;
+  return { lang, paras: pick(id, lang), chips: f };
+}
+
+function reply(text) {
+  const lang = detectLang(text); ctx.lang = lang;
+  const nq = norm(text);
+  const words = new Set(nq.split(' ').filter(Boolean).map(stem));
+  const [gen, gs] = best(nq, words, INTENTS);
+  if (gen === 'private' && gs >= 1.5) return generalReply('private', lang);
+  const [topic, ts] = best(nq, words, TOPICS);
+  const [attr, as] = best(nq, words, ATTRS);
+  const inProject = ctx.topic && P[ctx.topic];
+
+  const generic = ['projects', 'about', 'skills', 'contact'].includes(gen);
+  if (topic && ts >= 1.2 && (generic || !(gs > ts + 1.5))) return projectReply(topic, attr, lang);
+  if (attr && inProject && (generic || as + 1.5 >= gs)) return projectReply(ctx.topic, attr, lang);
+  const short = nq.split(' ').length <= 5;
+  if (!gen && inProject && short && /\b(it|that|this|those|them|eso|esto|ese|esa|lo|y)\b/.test(nq)) return projectReply(ctx.topic, 'more', lang);
+  if (gen && gs >= 1) {
+    if (gen === 'projects' && inProject && /\b(other|otros|otro|else)\b/.test(nq)) ctx.topic = null;
+    return generalReply(gen, lang);
+  }
+  if (attr === 'more' && ctx.topic && R[ctx.topic]) return generalReply(ctx.topic === 'about' ? 'projects' : 'about', lang);
+  if (attr) return generalReply({ stack: 'skills', live: 'liveall', role: 'about', why: 'why', learn: 'learnall', more: 'about' }[attr], lang);
+  ctx.misses++;
+  return generalReply('unknown', lang);
+}
+
+/* ================================================================== chat interface */
+const $ = s => document.querySelector(s);
+const log = $('#log'), scroller = $('#scroll'), form = $('#f'), q = $('#q'), send = $('#send'), hero = $('#hero');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+let busy = false, stick = true;
+
+scroller.addEventListener('scroll', () => { stick = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 80; });
+const toBottom = () => { if (stick) scroller.scrollTop = scroller.scrollHeight; };
+
+function paintUI() {
+  const t = UI[uiLang];
+  document.documentElement.lang = uiLang;
+  $('#hero-h').textContent = t.h; $('#hero-p').textContent = t.p;
+  q.placeholder = t.ph; $('#fine').textContent = t.fine; $('#new-label').textContent = t.neu;
+  $('#lang').innerHTML = uiLang === 'en' ? '<b>EN</b><span>/ES</span>' : '<span>EN/</span><b>ES</b>';
+  const cards = $('#cards'); cards.innerHTML = '';
+  t.cards.forEach(([title, sub], i) => {
+    const b = document.createElement('button'); b.className = 'card';
+    b.innerHTML = `<b></b><span></span>`; b.querySelector('b').textContent = title; b.querySelector('span').textContent = sub;
+    b.style.animation = `rise .45s ${80 + i * 70}ms both`;
+    b.onclick = () => ask(title); cards.appendChild(b);
+  });
+}
+$('#lang').onclick = () => { uiLang = uiLang === 'en' ? 'es' : 'en'; ctx.lang = uiLang; paintUI(); };
+
+function userRow(text) {
+  const r = document.createElement('div'); r.className = 'row user';
+  const b = document.createElement('div'); b.className = 'bubble'; b.textContent = text;
+  r.appendChild(b); log.appendChild(r); toBottom();
+}
+function botRow() {
+  const r = document.createElement('div'); r.className = 'row bot';
+  r.innerHTML = `<span class="orb busy"></span><div class="body"><div class="name">DANI</div><div class="text"></div></div>`;
+  log.appendChild(r); toBottom();
+  return r;
+}
+async function stream(target, html) {
   const tmp = document.createElement('div'); tmp.innerHTML = html;
-  const target = document.createElement(tmp.querySelector('ul') ? 'div' : 'p'); el.appendChild(target);
+  const el = document.createElement(tmp.firstElementChild && tmp.firstElementChild.tagName === 'UL' ? 'div' : 'p');
+  target.appendChild(el);
   const caret = document.createElement('span'); caret.className = 'caret';
   async function walk(src, dst) {
     for (const node of [...src.childNodes]) {
       if (node.nodeType === 3) {
-        const parts = node.textContent.split(/(\s+)/);
         const tn = document.createTextNode(''); dst.appendChild(tn); dst.appendChild(caret);
-        for (const p of parts) { tn.textContent += p; if (p.trim()) { speaking = 1; await sleep(18 + Math.random() * 26); log.scrollTop = log.scrollHeight; } }
+        const parts = node.textContent.split(/(\s+)/);
+        for (let i = 0; i < parts.length; i++) {
+          tn.textContent += parts[i];
+          const w = parts[i];
+          if (!w.trim()) continue;
+          let d = 16 + Math.random() * 22;
+          if (/[.!?]$/.test(w)) d += 140; else if (/[,:;]$/.test(w)) d += 60;
+          await sleep(d); toBottom();
+        }
       } else {
         const c = node.cloneNode(false); dst.appendChild(c); await walk(node, c);
       }
     }
   }
-  await walk(tmp, target); caret.remove();
+  await walk(tmp, el); caret.remove();
 }
-function speak(paras) {
-  if (!voiceOn || !('speechSynthesis' in window)) return;
-  const tmp = document.createElement('div'); tmp.innerHTML = paras.join(' ');
-  const u = new SpeechSynthesisUtterance(tmp.textContent.replace(/\s+/g, ' '));
-  const es = /[áéíóúñ¿¡]/i.test(u.text);
-  u.lang = es ? 'es-ES' : 'en-GB'; u.rate = 1.02; u.pitch = .9;
-  const vs = speechSynthesis.getVoices();
-  const v = vs.find(v => v.lang === u.lang && /daniel|male|google uk english male|arthur/i.test(v.name)) || vs.find(v => v.lang === u.lang);
-  if (v) u.voice = v;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
+function tools(row, lang) {
+  const t = document.createElement('div'); t.className = 'tools';
+  const b = document.createElement('button'); b.className = 'tool';
+  const label = () => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>${UI[lang].copy}`;
+  b.innerHTML = label();
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(row.querySelector('.text').innerText); b.innerHTML = '✓ ' + UI[lang].copied; setTimeout(() => b.innerHTML = label(), 1400); } catch (e) {}
+  };
+  t.appendChild(b); row.querySelector('.body').appendChild(t);
 }
-function setChips(list) {
-  chips.innerHTML = '';
-  list.forEach((t, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = t; b.style.animation = `in .4s ${i * 60}ms both`; b.onclick = () => ask(t); chips.appendChild(b); });
+function chips(row, list) {
+  document.querySelectorAll('.chips').forEach(c => c.remove());
+  const c = document.createElement('div'); c.className = 'chips';
+  list.forEach((txt, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = txt; b.style.animationDelay = `${i * 60}ms`; b.onclick = () => ask(txt); c.appendChild(b); });
+  row.querySelector('.body').appendChild(c); toBottom();
 }
-async function ask(text) {
-  text = text.trim(); if (!text || busy) return; busy = true; q.value = '';
-  addMsg('user').textContent = text; chips.innerHTML = '';
-  stateEl.textContent = 'thinking'; thinking = 1;
-  await sleep(450 + Math.random() * 350);
-  thinking = 0; stateEl.textContent = 'speaking';
-  const r = answer(text), el = addMsg('bot');
-  speak(r.html);
-  for (const p of r.html) await streamHTML(el, p);
-  speaking = 0; stateEl.textContent = 'online';
-  setChips(FOLLOW[r.id] || FOLLOW.none);
-  busy = false; if (matchMedia('(pointer:fine)').matches) q.focus();
-}
-form.addEventListener('submit', e => { e.preventDefault(); ask(q.value); });
 
-/* voice out */
-const vbtn = document.getElementById('voice');
-if (!('speechSynthesis' in window)) vbtn.style.display = 'none';
-vbtn.onclick = () => { voiceOn = !voiceOn; vbtn.classList.toggle('on', voiceOn); if (!voiceOn) speechSynthesis.cancel(); };
-/* voice in */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition, mbtn = document.getElementById('mic');
-if (!SR) mbtn.style.display = 'none';
-else mbtn.onclick = () => {
-  const r = new SR(); r.lang = navigator.language.startsWith('es') ? 'es-ES' : 'en-US'; r.interimResults = true;
-  mbtn.classList.add('on'); stateEl.textContent = 'listening'; thinking = .5;
-  r.onresult = e => { q.value = [...e.results].map(x => x[0].transcript).join(''); if (e.results[e.results.length - 1].isFinal) { r.stop(); ask(q.value); } };
-  r.onend = () => { mbtn.classList.remove('on'); thinking = 0; if (!busy) stateEl.textContent = 'online'; };
-  r.start();
+async function ask(text) {
+  text = text.trim();
+  if (!text || busy) return;
+  busy = true; q.value = ''; autosize(); send.disabled = true; stick = true;
+  hero.classList.add('gone');
+  document.querySelectorAll('.chips').forEach(c => c.remove());
+  userRow(text);
+  const r = reply(text);
+  const row = botRow(), body = row.querySelector('.text');
+  body.innerHTML = `<span class="thinking">${UI[r.lang].think}…</span>`;
+  await sleep(450 + Math.min(700, r.paras.join(' ').length * 1.2) + Math.random() * 250);
+  body.innerHTML = '';
+  for (const p of r.paras) await stream(body, p);
+  row.querySelector('.orb').classList.remove('busy');
+  tools(row, r.lang);
+  chips(row, r.chips);
+  busy = false;
+  if (matchMedia('(pointer:fine)').matches) q.focus();
+}
+
+function autosize() { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 180) + 'px'; send.disabled = !q.value.trim() || busy; }
+q.addEventListener('input', autosize);
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(q.value); } });
+form.addEventListener('submit', e => { e.preventDefault(); ask(q.value); });
+document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+
+function reset() {
+  if (busy) return;
+  log.innerHTML = ''; hero.classList.remove('gone');
+  Object.assign(ctx, { topic: null, told: {}, last: {}, misses: 0 });
+  paintUI(); q.focus();
+}
+$('#new').onclick = reset; $('#home').onclick = reset;
+
+/* voice input, where the browser supports it */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = $('#mic');
+if (!SR) mic.style.display = 'none';
+else mic.onclick = () => {
+  const rec = new SR(); rec.lang = uiLang === 'es' ? 'es-ES' : 'en-US'; rec.interimResults = true;
+  mic.classList.add('rec');
+  rec.onresult = e => { q.value = [...e.results].map(x => x[0].transcript).join(''); autosize(); if (e.results[e.results.length - 1].isFinal) { rec.stop(); ask(q.value); } };
+  rec.onend = () => mic.classList.remove('rec');
+  rec.start();
 };
 
-/* boot */
-(async () => {
-  busy = true; stateEl.textContent = 'starting'; thinking = 1;
-  await sleep(900); thinking = 0; stateEl.textContent = 'speaking';
-  const el = addMsg('bot');
-  await streamHTML(el, `Hi, I'm DANI. I know everything Daniel has written about himself: what he's built, what he studies and whether he's looking for work.`);
-  await streamHTML(el, `Ask me something, or tap one of the questions below.`);
-  speaking = 0; stateEl.textContent = 'online'; busy = false;
-  setChips(['Who is Daniel?', 'What has he built?', 'Is he open to work?', 'How does he use AI?', 'What does he do for fun?']);
-})();
+paintUI();
 </script>
 </body>
 </html>
