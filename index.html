@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Peña Hartwig · IT + AI · Product · Trading</title>
+<meta name="description" content="Daniel Peña Hartwig: IT + AI at Carroll University ’27. Top 4% in IMC Prosperity 4, builder of prosperity-fidelity, InvestCircles and more.">
+<meta property="og:title" content="Daniel Peña Hartwig">
+<meta property="og:description" content="IT + AI @ Carroll ’27 · Top 4% IMC Prosperity 4 · Product, applied AI and trading.">
+<meta property="og:image" content="https://daniph04.github.io/assets/preview.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1020'/><path d='M12 44 L24 34 L32 38 L44 22 L52 18' stroke='%2334d399' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+  :root{--bg:#070b16;--ink:#f8fafc;--mute:#94a3b8;--line:rgba(255,255,255,.09);--glass:rgba(15,23,42,.55);--a:#38bdf8;--b:#34d399;--c:#818cf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;overflow-x:hidden}
+  a{color:inherit}
+  #scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;cursor:grab}
+  #scene:active{cursor:grabbing}
+  .vignette{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(7,11,22,.85) 100%)}
+  main{position:relative;z-index:2;pointer-events:none}
+  main a,main button,.card,.pill,.stat{pointer-events:auto}
+  nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px);backdrop-filter:blur(10px);background:linear-gradient(to bottom,rgba(7,11,22,.75),rgba(7,11,22,0))}
+  nav .logo{font-weight:800;letter-spacing:-.5px;text-decoration:none}
+  nav .logo span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:14px}
+  nav ul a{text-decoration:none;color:var(--mute);transition:color .2s}
+  nav ul a:hover{color:var(--ink)}
+  section{min-height:100vh;padding:120px clamp(18px,6vw,96px) 80px;display:flex;flex-direction:column;justify-content:center}
+  .hero h1{font-size:clamp(44px,8vw,112px);line-height:.95;letter-spacing:-3px;font-weight:850;max-width:12ch}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin-top:22px;max-width:560px;color:#cbd5e1;font-size:clamp(17px,1.6vw,20px)}
+  .kicker{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px;text-transform:uppercase;color:var(--b);margin-bottom:18px}
+  .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);text-decoration:none;font-weight:600;font-size:14px;transition:transform .2s,border-color .2s,background .2s}
+  .pill:hover{transform:translateY(-2px);border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.12)}
+  .pill.primary{background:linear-gradient(90deg,var(--a),var(--b));color:#04111a;border:0}
+  .hint{margin-top:44px;color:var(--mute);font-size:13px;display:flex;align-items:center;gap:10px}
+  .hint i{display:inline-block;width:22px;height:34px;border:2px solid var(--mute);border-radius:12px;position:relative}
+  .hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--mute);animation:wheel 1.6s infinite}
+  @keyframes wheel{50%{transform:translateY(9px);opacity:.3}}
+  h2{font-size:clamp(32px,4.5vw,58px);letter-spacing:-1.5px;line-height:1.05;margin-bottom:34px;max-width:18ch}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:1100px}
+  .stat{padding:28px;border-radius:22px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);transform-style:preserve-3d;transition:transform .15s ease-out}
+  .stat b{display:block;white-space:nowrap;font-size:clamp(38px,4vw,56px);line-height:1;letter-spacing:-2px;font-weight:850;background:linear-gradient(90deg,var(--x),var(--y));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{display:block;margin-top:12px;font-weight:650}
+  .stat small{color:var(--mute);font-size:13.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;max-width:1040px;perspective:1200px}
+  .card{position:relative;display:block;text-decoration:none;border-radius:24px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);overflow:hidden;transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s,box-shadow .3s}
+  .card:hover{border-color:rgba(56,189,248,.45);box-shadow:0 30px 80px -30px rgba(56,189,248,.45)}
+  .card .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.10),transparent 40%);opacity:0;transition:opacity .3s}
+  .card:hover .shine{opacity:1}
+  .card .media{height:170px;display:grid;place-items:center;background:linear-gradient(160deg,#0f172a,#0b1325);border-bottom:1px solid var(--line);overflow:hidden}
+  .card .media img{max-width:100%;max-height:100%;object-fit:cover;transform:translateZ(40px)}
+  .card .media img.logo{max-height:110px;object-fit:contain}
+  .card .body{padding:22px 24px 26px;transform:translateZ(30px)}
+  .card h3{font-size:22px;letter-spacing:-.5px}
+  .card .tags{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--b);margin:6px 0 12px}
+  .card p{color:#cbd5e1;font-size:15px}
+  .card .go{margin-top:14px;font-weight:650;font-size:14px;color:var(--a)}
+  .os{max-width:900px;display:grid;gap:16px}
+  .os .card{padding:26px 28px}
+  .tool{display:flex;flex-wrap:wrap;gap:10px;max-width:900px}
+  .tool .pill{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace}
+  .langs{margin-top:22px;color:#cbd5e1}
+  footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size:13px;padding:40px 20px 60px}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  #tip{position:fixed;z-index:6;pointer-events:none;padding:6px 10px;border-radius:8px;background:rgba(2,6,23,.85);border:1px solid var(--line);font:600 12px ui-monospace,Menlo,monospace;color:var(--b);opacity:0;transition:opacity .15s}
+  @media (max-width:700px){nav ul{display:none}.hero h1{letter-spacing:-2px}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D market landscape. Drag to rotate."></canvas>
+<div class="vignette"></div>
+<div id="tip"></div>
+
+<nav>
+  <a class="logo" href="#top">daniel<span>.dev</span></a>
+  <ul>
+    <li><a href="#numbers">Numbers</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#open-source">Open source</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="hero" id="top">
+    <div class="kicker">IT + AI @ Carroll University ’27</div>
+    <h1>Daniel <span class="grad">Peña Hartwig</span></h1>
+    <p>I build products end to end, from the first requirement to the shipped app, and I like problems where the numbers have to be right. Product · applied AI · trading.</p>
+    <div class="row">
+      <a class="pill primary" href="#work">See my work ↓</a>
+      <a class="pill" href="https://github.com/daniph04">GitHub</a>
+      <a class="pill" href="https://www.linkedin.com/in/daniel-pena-hartwig/">LinkedIn</a>
+    </div>
+    <div class="hint"><i></i>Drag the market to rotate it · hover a bar</div>
+  </section>
+
+  <section id="numbers">
+    <div class="kicker reveal">The numbers</div>
+    <h2 class="reveal">Where the numbers had to be right.</h2>
+    <div class="stats">
+      <div class="stat reveal" style="--x:#38bdf8;--y:#818cf8"><b data-count="4" data-prefix="Top " data-suffix="%">Top 4%</b><span>IMC Prosperity 4 · worldwide</span><small>#750 of 18,803 teams, solo entry</small></div>
+      <div class="stat reveal" style="--x:#f59e0b;--y:#ef4444"><b data-count="9" data-prefix="#">#9</b><span>IMC Prosperity 4 · Spain</span><small>five rounds, algorithmic + manual</small></div>
+      <div class="stat reveal" style="--x:#34d399;--y:#22d3ee"><b data-count="0.4" data-prefix="≤ " data-suffix="%" data-dec="1">≤ 0.4%</b><span>backtest vs official PnL</span><small>prosperity-fidelity, 3 of 4 rounds</small></div>
+      <div class="stat reveal" style="--x:#e879f9;--y:#818cf8"><b data-count="3">3</b><span>languages</span><small>Spanish · English · German B2</small></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="kicker reveal">Selected work</div>
+    <h2 class="reveal">Things I shipped.</h2>
+    <div class="grid">
+      <a class="card reveal" href="https://github.com/daniph04/imc-prosperity-4-case-study">
+        <div class="shine"></div>
+        <div class="media"><img src="assets/imc.jpg" alt="IMC Prosperity 4 finals badge"></div>
+        <div class="body"><h3>IMC Prosperity 4</h3><div class="tags">Python · backtesting · microstructure</div>
+          <p>Independent five-round entry: strategy research, backtesting, manual decisions and transaction-cost analysis. #750 of 18,803 worldwide, #9 in Spain.</p><div class="go">Read the case study →</div></div>
+      </a>
+      <a class="card reveal" href="https://github.com/daniph04/investcircles-case-study">
+        <div class="shine"></div>
+        <div class="media"><img class="logo" src="assets/investcircles.png" alt="InvestCircles logo"></div>
+        <div class="body"><h3>InvestCircles</h3><div class="tags">Next.js · TypeScript · Supabase · iOS</div>
+          <p>Product decisions, privacy design, technical architecture and test-backed web and iOS development. Live at investcircles.com.</p><div class="go">Read the case study →</div></div>
+      </a>
+      <a class="card reveal" href="https://github.com/daniph04/tenerife-next-academy-case-study">
+        <div class="shine"></div>
+        <div class="media"><img src="assets/tenerife.jpg" alt="Tenerife Next Academy"></div>
+        <div class="body"><h3>Tenerife Next Academy</h3><div class="tags">Next.js · TypeScript · Vercel</div>
+          <p>Delivery and ongoing support of the website for a football-training project in Tenerife.</p><div class="go">Read the case study →</div></div>
+      </a>
+      <a class="card reveal" href="https://github.com/daniph04/cisco-campus-network-case-study">
+        <div class="shine"></div>
+        <div class="media"><img src="assets/cisco.svg" alt="Campus network diagram"></div>
+        <div class="body"><h3>Cisco Campus Network</h3><div class="tags">Packet Tracer · VLANs · IPv4 · DHCP</div>
+          <p>A four-building university campus: nine VLANs, IPv4 subnet planning, 802.1Q trunks, DHCP, inter-VLAN routing and command-level validation.</p><div class="go">Read the case study →</div></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="open-source">
+    <div class="kicker reveal">Open source</div>
+    <h2 class="reveal">How far is your backtest from reality?</h2>
+    <div class="os">
+      <a class="card reveal" href="https://github.com/daniph04/prosperity-fidelity">
+        <div class="shine"></div>
+        <h3>prosperity-fidelity</h3><div class="tags">Python · MIT</div>
+        <p>Replays an official IMC Prosperity 4 result through the community backtester and shows the PnL gap, how many official fills it reproduced and the first timestamp where positions diverge. Within 0.4% of the official PnL in three of four rounds.</p><div class="go">View on GitHub →</div>
+      </a>
+      <a class="card reveal" href="https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04">
+        <div class="shine"></div>
+        <h3>prosperity4btest fixes</h3><div class="tags">3 pull requests</div>
+        <p>Restored the round 0-4 position limits lost in 5.0.0, made the documented CLI usage work again and taught the importer to read Prosperity 4 official logs.</p><div class="go">See the PRs →</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="kicker reveal">Toolkit</div>
+    <h2 class="reveal">Let’s build something.</h2>
+    <div class="tool reveal">
+      <span class="pill">Python</span><span class="pill">TypeScript</span><span class="pill">Next.js</span><span class="pill">React</span><span class="pill">Supabase</span><span class="pill">PostgreSQL</span><span class="pill">Vercel</span><span class="pill">Git</span><span class="pill">Applied AI</span><span class="pill">Requirements</span><span class="pill">Testing</span>
+    </div>
+    <p class="langs reveal">🇪🇸 Spanish (native) · 🇺🇸 English (professional) · 🇩🇪 German (B2) · Waukesha, WI ⇄ Madrid</p>
+    <div class="row reveal">
+      <a class="pill primary" href="https://www.linkedin.com/in/daniel-pena-hartwig/">Message me on LinkedIn</a>
+      <a class="pill" href="https://github.com/daniph04">GitHub</a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Daniel Peña Hartwig · built with three.js · the landscape is a live 3D chart you can drag</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x070b16);
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x070b16, 0.014);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+camera.position.set(22, 17, 24);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.enableZoom = false; controls.enablePan = false;
+controls.autoRotate = true; controls.autoRotateSpeed = 0.55;
+controls.minPolarAngle = 0.5; controls.maxPolarAngle = 1.35;
+controls.target.set(0, 2, 0);
+
+scene.add(new THREE.AmbientLight(0x6b7fa8, 0.9));
+const key = new THREE.DirectionalLight(0xbfe9ff, 1.6); key.position.set(10, 22, 8); scene.add(key);
+const rim = new THREE.PointLight(0x34d399, 60, 60); rim.position.set(-10, 8, -10); scene.add(rim);
+
+// market landscape: instanced bars
+const N = 26, S = 0.9, GAP = 0.18;
+const geo = new THREE.BoxGeometry(S, 1, S); geo.translate(0, 0.5, 0);
+const mat = new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.25 });
+const bars = new THREE.InstancedMesh(geo, mat, N * N);
+const dummy = new THREE.Object3D(), color = new THREE.Color();
+const cA = new THREE.Color(0x1e3a8a), cB = new THREE.Color(0x38bdf8), cC = new THREE.Color(0x34d399);
+const off = (N - 1) * (S + GAP) / 2;
+const height = (i, j, t) => {
+  const x = i / N, z = j / N;
+  const trend = 1.2 + 6.5 * x * z;                         // rising toward one corner
+  const wave = Math.sin(x * 9 + t * 0.9) * Math.cos(z * 7 - t * 0.6) * 1.1;
+  const ripple = Math.sin((x + z) * 18 - t * 1.4) * 0.35;
+  return Math.max(0.15, trend + wave + ripple);
+};
+scene.add(bars);
+
+// rising price line floating above the diagonal
+const pts = [];
+for (let k = 0; k <= 60; k++) {
+  const u = k / 60, p = -off + u * 2 * off;
+  pts.push(new THREE.Vector3(p, 8 + u * 6 + Math.sin(u * 22) * 0.45 + Math.sin(u * 7) * 0.7, -p));
+}
+const curve = new THREE.CatmullRomCurve3(pts);
+const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.12, 10, false),
+  new THREE.MeshBasicMaterial({ color: 0x34d399 }));
+tube.geometry.setDrawRange(0, 0);
+scene.add(tube);
+const glow = new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.42, 10, false),
+  new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.12, depthWrite: false }));
+glow.geometry.setDrawRange(0, 0);
+scene.add(glow);
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 24, 24), new THREE.MeshBasicMaterial({ color: 0xa7f3d0 }));
+scene.add(head);
+
+// floating wireframe "AI core"
+const core = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2, 1),
+  new THREE.MeshBasicMaterial({ color: 0x818cf8, wireframe: true, transparent: true, opacity: 0.55 }));
+core.position.set(off - 1, 12, off - 1); scene.add(core);
+const coreIn = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1, 0),
+  new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x1d4ed8, emissiveIntensity: 0.8, flatShading: true }));
+core.add(coreIn);
+
+// stars
+const sp = new Float32Array(1800 * 3);
+for (let i = 0; i < sp.length; i++) sp[i] = (Math.random() - 0.5) * 140;
+const stars = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(sp, 3)),
+  new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.12, transparent: true, opacity: 0.7 }));
+scene.add(stars);
+
+// floor grid
+const grid = new THREE.GridHelper(60, 60, 0x1e293b, 0x0f172a); grid.position.y = -0.01; scene.add(grid);
+
+// hover
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(-9, -9), tip = document.getElementById('tip');
+let hovered = -1, mx = 0, my = 0;
+addEventListener('pointermove', e => {
+  mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = -(e.clientY / innerHeight) * 2 + 1;
+  mx = e.clientX; my = e.clientY;
+});
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.position.setLength(w < 700 ? 64 : 50);
+  if (w > 900) camera.setViewOffset(w, h, -w * 0.2, -h * 0.04, w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock = new THREE.Clock();
+const total = tube.geometry.index.count;
+function frame() {
+  const t = reduce ? 4 : clock.getElapsedTime();
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const id = i * N + j, h = height(i, j, t);
+    dummy.position.set(i * (S + GAP) - off, 0, j * (S + GAP) - off);
+    dummy.scale.set(1, id === hovered ? h + 1.2 : h, 1);
+    dummy.updateMatrix(); bars.setMatrixAt(id, dummy.matrix);
+    const k = Math.min(1, h / 8);
+    if (k < 0.5) color.copy(cA).lerp(cB, k * 2); else color.copy(cB).lerp(cC, (k - 0.5) * 2);
+    if (id === hovered) color.set(0xfef08a);
+    bars.setColorAt(id, color);
+  }
+  bars.instanceMatrix.needsUpdate = true; bars.instanceColor.needsUpdate = true;
+
+  const prog = Math.min(1, t / 3.5);
+  const n = Math.floor(total * prog / 3) * 3;
+  tube.geometry.setDrawRange(0, n); glow.geometry.setDrawRange(0, n);
+  head.position.copy(curve.getPointAt(Math.max(0.0001, prog)));
+  head.scale.setScalar(1 + Math.sin(t * 4) * 0.15);
+
+  core.rotation.x = t * 0.25; core.rotation.y = t * 0.35; core.position.y = 13 + Math.sin(t) * 0.6;
+  stars.rotation.y = t * 0.01;
+
+  // parallax with scroll: camera rises and the scene drifts
+  const sc = scrollY / Math.max(1, document.body.scrollHeight - innerHeight);
+  controls.target.y = 2 + sc * 6;
+
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObject(bars)[0];
+  const over = hit && !document.elementFromPoint(mx, my)?.closest('a,.card,.stat,.pill,h1,h2,p');
+  hovered = over ? hit.instanceId : -1;
+  if (over) {
+    const i = Math.floor(hit.instanceId / N), j = hit.instanceId % N;
+    tip.textContent = `bar ${i},${j} · height ${height(i, j, t).toFixed(2)}`;
+    tip.style.left = mx + 14 + 'px'; tip.style.top = my + 14 + 'px'; tip.style.opacity = 1;
+  } else tip.style.opacity = 0;
+
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+frame();
+
+// reveal on scroll + count-up
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  const b = e.target.querySelector?.('[data-count]');
+  if (b && !reduce) {
+    const end = +b.dataset.count, dec = +(b.dataset.dec || 0), pre = b.dataset.prefix || '', suf = b.dataset.suffix || '';
+    const t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / 1200), v = end * (1 - Math.pow(1 - p, 3));
+      b.textContent = pre + v.toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+}), { threshold: 0.2 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// 3D tilt on cards and stats
+document.querySelectorAll('.card,.stat').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.transform = `perspective(900px) rotateY(${(x - 0.5) * 14}deg) rotateX(${(0.5 - y) * 12}deg) translateZ(6px)`;
+    el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
+  });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
+</script>
+</body>
+</html>
