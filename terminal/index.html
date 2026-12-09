@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>daniel@carroll:~$ · Daniel Peña Hartwig</title>
+<meta name="description" content="Daniel Peña Hartwig, IT + AI at Carroll University. Terminal version of his portfolio.">
+<meta property="og:title" content="daniel@carroll:~$ whoami">
+<meta property="og:description" content="IT + AI @ Carroll ’27 · InvestCircles · Tenerife Next Academy · open to work.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23000'/><text x='10' y='44' font-family='monospace' font-size='34' fill='%2300ff9c'>&gt;_</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--g:#00ff9c;--dim:#0f3d2a;--ink:#d1fae5;--mute:#6b8f7f;--bg:#020403;--amber:#ffb000;--red:#ff4d6d;--cyan:#22d3ee}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:15px/1.65 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:hidden}
+  ::selection{background:var(--g);color:#000}
+  a{color:var(--g);text-decoration:none}
+  #rain{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:.55;transition:opacity 1.2s}
+  .crt{position:fixed;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.18) 3px)}
+  .vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.9) 100%)}
+  #glow{position:fixed;left:0;top:0;z-index:1;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(0,255,156,.10),transparent 60%);will-change:transform}
+  main{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:0 clamp(14px,4vw,32px)}
+  nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(14px,4vw,40px);background:linear-gradient(to bottom,rgba(2,4,3,.92),rgba(2,4,3,0));backdrop-filter:blur(6px);font-size:13px}
+  nav b{color:var(--g)}
+  nav ul{display:flex;gap:20px;list-style:none}
+  nav ul a{color:var(--mute);transition:color .25s}
+  nav ul a:hover{color:var(--g)}
+  nav ul a::before{content:"./";opacity:.5}
+  .hero{min-height:100vh;display:flex;align-items:center;padding:90px 0 40px}
+  .win{width:100%;border:1px solid rgba(0,255,156,.25);border-radius:12px;background:rgba(2,8,5,.78);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 30px 90px -20px rgba(0,255,156,.18),inset 0 0 60px rgba(0,255,156,.03);overflow:hidden}
+  .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(0,255,156,.15);font-size:12px;color:var(--mute)}
+  .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+  .bar span{margin-left:10px}
+  #term{padding:18px 20px 22px;height:min(70vh,600px);overflow-y:auto;scroll-behavior:smooth;cursor:text}
+  #term::-webkit-scrollbar{width:8px}#term::-webkit-scrollbar-thumb{background:var(--dim);border-radius:4px}
+  .ln{white-space:pre-wrap;word-break:break-word;min-height:1.65em;animation:fade .35s ease-out}
+  @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  .p{color:var(--g)} .p .h{color:var(--cyan)}
+  .c-g{color:var(--g)} .c-a{color:var(--amber)} .c-r{color:var(--red)} .c-c{color:var(--cyan)} .c-m{color:var(--mute)} .c-w{color:#fff}
+  .ascii{color:var(--g);text-shadow:0 0 12px rgba(0,255,156,.55);line-height:1.15;font-size:clamp(7px,1.25vw,13px);white-space:pre}
+  .inrow{display:flex;gap:0;align-items:center}
+  #cmd{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit;caret-color:var(--g)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 16px;border-top:1px solid rgba(0,255,156,.12)}
+  .chip{font:inherit;font-size:12.5px;color:var(--g);background:rgba(0,255,156,.06);border:1px solid rgba(0,255,156,.25);border-radius:6px;padding:5px 10px;cursor:pointer;transition:background .25s,transform .25s,box-shadow .25s}
+  .chip:hover{background:rgba(0,255,156,.16);transform:translateY(-1px);box-shadow:0 0 18px rgba(0,255,156,.25)}
+  section{padding:100px 0 30px}
+  h2{font-size:clamp(22px,3vw,30px);color:#fff;margin-bottom:22px;font-weight:800}
+  h2::before{content:"$ ";color:var(--g)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .stat{padding:20px;border:1px solid rgba(0,255,156,.2);border-radius:10px;background:rgba(2,8,5,.72);backdrop-filter:blur(6px);transition:border-color .4s,box-shadow .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+  .stat:hover{border-color:var(--g);box-shadow:0 0 30px rgba(0,255,156,.15);transform:translateY(-3px)}
+  .stat b{display:block;font-size:clamp(34px,4vw,46px);color:var(--g);text-shadow:0 0 18px rgba(0,255,156,.45);line-height:1.1;white-space:nowrap}
+  .stat span{color:#fff;display:block;margin-top:8px}
+  .stat small{color:var(--mute)}
+  .ls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
+  .proj{display:block;padding:20px 22px;border:1px solid rgba(0,255,156,.2);border-radius:10px;background:rgba(2,8,5,.72);backdrop-filter:blur(6px);color:var(--ink);transition:border-color .4s,box-shadow .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+  .proj:hover{border-color:var(--g);box-shadow:0 0 34px rgba(0,255,156,.16);transform:translateY(-4px)}
+  .proj .perm{color:var(--mute);font-size:12px}
+  .proj h3{color:#fff;font-size:18px;margin:6px 0 2px}
+  .proj h3::after{content:"/";color:var(--g)}
+  .proj .tags{color:var(--cyan);font-size:12px;margin-bottom:10px}
+  .proj p{font-size:14px;color:#b6d7c8}
+  .proj .go{margin-top:10px;color:var(--g);font-size:13px}
+  .proj:hover .go::after{content:" █";animation:blink 1s steps(1) infinite}
+  footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size:12px;padding:60px 20px 50px}
+  .reveal{opacity:0;transform:translateY(26px);filter:blur(4px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+  .reveal.in{opacity:1;transform:none;filter:none}
+
+  #prog{position:fixed;top:0;left:0;height:2px;width:100%;z-index:6;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--g),var(--cyan));box-shadow:0 0 12px var(--g)}
+  #pct{color:var(--mute);font-size:12px;margin-left:14px}
+  .hero .win{transform-origin:50% 0;will-change:transform,opacity}
+  .persp{perspective:1400px}
+  section{position:relative}
+  .ghost{position:absolute;right:-2vw;top:40px;z-index:-1;font-weight:800;font-size:clamp(90px,17vw,230px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(0,255,156,.13);white-space:nowrap;pointer-events:none;will-change:transform;user-select:none}
+  .stat,.proj{will-change:transform}
+  @keyframes blink{50%{opacity:0}}
+  @media (max-width:640px){nav ul{display:none}#term{height:72vh}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;transition:none}#rain{display:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div id="glow"></div>
+<div class="crt"></div><div class="vig"></div>
+
+<nav>
+  <div><b>daniel@carroll</b>:<span class="c-c">~</span>$<span id="pct">[  0%]</span></div>
+  <ul><li><a href="#stats">stats</a></li><li><a href="#projects">projects</a></li><li><a href="#oss">open-source</a></li><li><a href="../">ai-mode</a></li><li><a href="https://github.com/daniph04">github</a></li></ul>
+</nav>
+
+<main>
+  <div class="hero persp">
+    <div class="win reveal in">
+      <div class="bar"><i></i><i></i><i></i><span>daniel@carroll: ~ — zsh — interactive</span></div>
+      <div id="term" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+
+  <section id="stats"><div class="ghost" data-speed="0.25">01_STATS</div>
+    <h2 class="reveal">cat stats.log</h2>
+    <div class="stats">
+      <div class="stat reveal"><b data-to="2">2</b><span>websites in production</span><small>investcircles.com · tenerifenextacademy.com</small></div>
+      <div class="stat reveal"><b data-to="9" data-suf=" VLANs">9 VLANs</b><span>campus network design</span><small>4 buildings · ~520 connections</small></div>
+      <div class="stat reveal"><b data-to="4" data-pre="top " data-suf="%">top 4%</b><span>IMC Prosperity 4</span><small>#750 of 18,803 teams</small></div>
+      <div class="stat reveal"><b data-to="3">3</b><span>languages</span><small>spanish · english · german (B2)</small></div>
+    </div>
+  </section>
+
+  <section id="projects"><div class="ghost" data-speed="0.25">02_WORK</div>
+    <h2 class="reveal">ls -la ~/projects</h2>
+    <div class="ls">
+      
+      <a class="proj reveal" href="https://github.com/daniph04/investcircles-case-study"><div class="perm">drwxr-xr-x  daniel  2026</div><h3>investcircles</h3><div class="tags">next.js · typescript · supabase · ios</div><p>A portfolio app where you track your investments and talk about them in private circles, choosing exactly what others can see. Web and iOS. My idea, my product rules.</p><div class="go">cd investcircles →</div></a>
+      <a class="proj reveal" href="https://github.com/daniph04/tenerife-next-academy-case-study"><div class="perm">drwxr-xr-x  daniel  2026</div><h3>tenerife-next-academy</h3><div class="tags">next.js · typescript · vercel</div><p>The website of a football academy in Tenerife, in English and Spanish, with news, a contact flow and analytics. Live at tenerifenextacademy.com, and I still look after it.</p><div class="go">cd tenerife-next-academy →</div></a>
+      <a class="proj reveal" href="https://github.com/daniph04/cisco-campus-network-case-study"><div class="perm">drwxr-xr-x  daniel  2026</div><h3>cisco-campus-network</h3><div class="tags">packet tracer · vlans · ipv4 · dhcp</div><p>A network for a four-building campus in Cisco Packet Tracer: nine VLANs, an IPv4 plan for about 520 connections, trunks, DHCP and routing between VLANs, all tested.</p><div class="go">cd cisco-campus-network →</div></a>
+      <a class="proj reveal" href="https://github.com/daniph04/imc-prosperity-4-case-study"><div class="perm">drwxr-xr-x  daniel  2026</div><h3>imc-prosperity-4</h3><div class="tags">python · backtesting · microstructure</div><p>Trading algorithms for five rounds of IMC Prosperity 4, a global trading competition. Finalist, #750 of 18,803 teams and #9 in Spain.</p><div class="go">cd imc-prosperity-4 →</div></a>
+    </div>
+  </section>
+
+  <section id="oss"><div class="ghost" data-speed="0.25">03_OSS</div>
+    <h2 class="reveal">git log --author=daniph04</h2>
+    <div class="ls">
+      <a class="proj reveal" href="https://github.com/daniph04/prosperity-fidelity"><div class="perm">MIT · python</div><h3>prosperity-fidelity</h3><div class="tags">open source</div><p>Replays an official IMC Prosperity 4 result through the community backtester and shows the PnL gap, the fills it reproduced and the first timestamp where positions diverge. Within 0.4% of the official PnL in three of four rounds.</p><div class="go">git clone →</div></a>
+      <a class="proj reveal" href="https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04"><div class="perm">3 pull requests</div><h3>prosperity4btest</h3><div class="tags">fixes upstream</div><p>Restored the round 0-4 position limits lost in 5.0.0, made the documented CLI usage work again and taught the importer to read Prosperity 4 official logs.</p><div class="go">view PRs →</div></a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Daniel Peña Hartwig · <span class="c-g">type <b>help</b> in the terminal above</span> · <a href="https://www.linkedin.com/in/daniel-pena-hartwig/">linkedin</a> · <a href="https://github.com/daniph04">github</a></footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* matrix rain: time-based so it is smooth at any frame rate */
+(() => {
+  const c = document.getElementById('rain'), x = c.getContext('2d');
+  const chars = 'アカサタナハマヤラワ0123456789ABCDEF$#<>/{}[]=+*'.split('');
+  const fs = 16, dpr = Math.min(devicePixelRatio || 1, 2);
+  let w, h, cols, drops, speed;
+  function size() {
+    w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(w / fs);
+    drops = Array.from({ length: cols }, () => Math.random() * -h / fs);
+    speed = Array.from({ length: cols }, () => 6 + Math.random() * 10);
+    x.fillStyle = '#020403'; x.fillRect(0, 0, w, h);
+  }
+  size(); addEventListener('resize', size);
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000) * (1 + Math.min(4, window.__scrollVel || 0)); last = now;
+    x.fillStyle = `rgba(2,4,3,${Math.min(1, dt * 5)})`; x.fillRect(0, 0, w, h);
+    x.font = `${fs}px "JetBrains Mono", monospace`;
+    for (let i = 0; i < cols; i++) {
+      const prev = Math.floor(drops[i]);
+      drops[i] += speed[i] * dt;
+      const row = Math.floor(drops[i]);
+      if (row !== prev && row >= 0) {
+        x.fillStyle = Math.random() < 0.06 ? '#d1fae5' : (Math.random() < 0.5 ? '#00ff9c' : '#00a862');
+        x.fillText(chars[(Math.random() * chars.length) | 0], i * fs, row * fs);
+      }
+      if (row * fs > h && Math.random() < 0.02) drops[i] = Math.random() * -20;
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!reduce) requestAnimationFrame(tick);
+})();
+
+/* cursor glow that follows the mouse with easing */
+(() => {
+  const g = document.getElementById('glow'); let tx = innerWidth / 2, ty = innerHeight / 2, gx = tx, gy = ty;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
+  (function f() { gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08; g.style.transform = `translate(${gx}px,${gy}px)`; requestAnimationFrame(f); })();
+})();
+
+/* interactive terminal */
+const term = document.getElementById('term');
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const PROMPT = '<span class="p">daniel@carroll</span>:<span class="p"><span class="h">~</span></span>$&nbsp;';
+const ASCII = String.raw`
+ ____              _      _   ____
+|  _ \  __ _ _ __ (_) ___| | |  _ \ ___ _ __   __ _
+| | | |/ _' | '_ \| |/ _ \ | | |_) / _ \ '_ \ / _' |
+| |_| | (_| | | | | |  __/ | |  __/  __/ | | | (_| |
+|____/ \__,_|_| |_|_|\___|_| |_|   \___|_| |_|\__,_|`;
+const CMDS = {
+  help: () => [
+    '<span class="c-w">available commands</span>',
+    '  <span class="c-g">whoami</span>      who I am',
+    '  <span class="c-g">neofetch</span>    the short version',
+    '  <span class="c-g">projects</span>    what I have built',
+    '  <span class="c-g">stats</span>       a few numbers',
+    '  <span class="c-g">opensource</span>  my open-source work',
+    '  <span class="c-g">work</span>        am I open to work?',
+    '  <span class="c-g">hobbies</span>     what I do outside a screen',
+    '  <span class="c-g">contact</span>     how to reach me',
+    '  <span class="c-g">ai</span>          switch to the AI chat version',
+    '  <span class="c-g">matrix</span>      turn up the rain',
+    '  <span class="c-g">clear</span>       clear the screen',
+    '<span class="c-m">tip: ↑ ↓ for history, tab to autocomplete</span>'],
+  whoami: () => [
+    '<span class="c-w">Daniel Peña Hartwig</span>',
+    'IT + AI student at Carroll University, graduating May 2027. From Madrid, living in Wisconsin.',
+    'I come up with products, write the rules for how they should work and build them with AI coding tools.',
+    'Right now: InvestCircles, the Tenerife Next Academy website and an open-source tool for IMC Prosperity.'],
+  neofetch: () => [
+    '<span class="c-g">daniel</span>@<span class="c-g">carroll</span>',
+    '<span class="c-m">--------------------</span>',
+    '<span class="c-g">Uni</span>: Carroll University · IT + AI · May 2027',
+    '<span class="c-g">Home</span>: Madrid → Waukesha, WI',
+    '<span class="c-g">Code</span>: Python · TypeScript · SQL',
+    '<span class="c-g">Stack</span>: Next.js · React · Supabase · Vercel',
+    '<span class="c-g">Builds with</span>: Claude Code and other AI coding tools',
+    '<span class="c-g">Sports</span>: ski · swimming · triathlon',
+    '<span class="c-g">Speaks</span>: Spanish · English · German (B2)',
+    '<span class="c-g">Status</span>: <span class="c-w">● open to work</span>',
+    '<span style="color:#ff5f57">███</span><span style="color:#febc2e">███</span><span style="color:#28c840">███</span><span style="color:#22d3ee">███</span><span style="color:#818cf8">███</span><span style="color:#e879f9">███</span>'],
+  projects: () => [
+    '<span class="c-m">drwxr-xr-x</span>  <a href="https://github.com/daniph04/investcircles-case-study">investcircles/</a>          portfolio app with private circles · web + iOS',
+    '<span class="c-m">drwxr-xr-x</span>  <a href="https://github.com/daniph04/tenerife-next-academy-case-study">tenerife-next-academy/</a>  football academy website · EN/ES',
+    '<span class="c-m">drwxr-xr-x</span>  <a href="https://github.com/daniph04/cisco-campus-network-case-study">cisco-campus-network/</a>   4 buildings · 9 VLANs',
+    '<span class="c-m">drwxr-xr-x</span>  <a href="https://github.com/daniph04/imc-prosperity-4-case-study">imc-prosperity-4/</a>       trading algorithms · top 4%',
+    '<span class="c-m">drwxr-xr-x</span>  <a href="https://github.com/daniph04/prosperity-fidelity">prosperity-fidelity/</a>    open source · MIT'],
+  stats: () => [
+    '<span class="c-a">[live]</span>     investcircles.com · tenerifenextacademy.com',
+    '<span class="c-a">[network]</span>  9 VLANs · 4 buildings · ~520 connections',
+    '<span class="c-a">[imc]</span>      #750 of 18,803 teams · #9 in Spain',
+    '<span class="c-a">[langs]</span>    spanish · english · german (B2)'],
+  hobbies: () => ['ski · swimming · triathlon'],
+  work: () => [
+    '<span class="c-w">● open to work</span>',
+    'product, solutions and applied-AI roles · graduating May 2027',
+    'reach me on <a href="https://www.linkedin.com/in/daniel-pena-hartwig/">LinkedIn</a>'],
+  opensource: () => [
+    '<span class="c-g">*</span> <a href="https://github.com/daniph04/prosperity-fidelity">prosperity-fidelity</a>  how far is your backtest from the official result?',
+    '<span class="c-g">*</span> <a href="https://github.com/nabayansaha/imc-prosperity-4-backtester/pull/6">#6</a> restore round 0-4 position limits (prosperity4btest)',
+    '<span class="c-g">*</span> <a href="https://github.com/nabayansaha/imc-prosperity-4-backtester/pull/7">#7</a> make the documented CLI usage work again',
+    '<span class="c-g">*</span> <a href="https://github.com/nabayansaha/imc-prosperity-4-backtester/pull/8">#8</a> import Prosperity 4 official logs'],
+  contact: () => [
+    '<span class="c-g">linkedin</span>  <a href="https://www.linkedin.com/in/daniel-pena-hartwig/">in/daniel-pena-hartwig</a>',
+    '<span class="c-g">github</span>    <a href="https://github.com/daniph04">github.com/daniph04</a>'],
+  ai: () => { setTimeout(() => location.href = '../', 600); return ['switching to AI mode…']; },
+  ls: () => CMDS.projects(),
+  matrix: () => { const r = document.getElementById('rain'); r.style.opacity = '.95'; setTimeout(() => r.style.opacity = '', 4000); return ['rain turned up for 4 seconds']; },
+};
+const hist = []; let hi = 0, busy = false, inputRow, input;
+
+function addLine(html, cls = '') { const d = document.createElement('div'); d.className = 'ln ' + cls; d.innerHTML = html; term.appendChild(d); term.scrollTop = term.scrollHeight; return d; }
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+async function typeInto(el, text, speed) { for (const ch of text) { el.insertAdjacentText('beforeend', ch); await sleep(speed + Math.random() * 30); } }
+async function printLines(lines, gap = 35) { for (const l of lines) { addLine(l); await sleep(gap); } }
+
+function newPrompt() {
+  inputRow = addLine(PROMPT, 'inrow');
+  input = document.createElement('input'); input.id = 'cmd'; input.autocomplete = 'off'; input.spellcheck = false; input.setAttribute('aria-label', 'terminal command');
+  inputRow.appendChild(input);
+  if (scrollY < innerHeight * 0.5) input.focus({ preventScroll: true });
+  input.addEventListener('keydown', onKey);
+}
+async function run(raw, typed = false) {
+  if (busy) return; busy = true;
+  const cmd = raw.trim().toLowerCase().split(/\s+/)[0];
+  if (input) { input.remove(); input = null; }
+  const s = document.createElement('span'); s.className = 'c-w'; inputRow.appendChild(s);
+  if (typed) await typeInto(s, raw, 45); else s.textContent = raw;
+  if (raw.trim()) hist.push(raw.trim()); hi = hist.length;
+  if (cmd === 'clear') term.innerHTML = '';
+  else if (cmd && CMDS[cmd]) await printLines(CMDS[cmd]());
+  else if (cmd) addLine(`<span class="c-r">zsh: command not found:</span> ${esc(cmd)} · type <span class="c-g">help</span>`);
+  if (cmd !== 'clear') addLine('');
+  busy = false; newPrompt();
+}
+function onKey(e) {
+  if (e.key === 'Enter') run(input.value);
+  else if (e.key === 'ArrowUp') { if (hi > 0) input.value = hist[--hi]; e.preventDefault(); }
+  else if (e.key === 'ArrowDown') { if (hi < hist.length - 1) input.value = hist[++hi]; else { hi = hist.length; input.value = ''; } e.preventDefault(); }
+  else if (e.key === 'Tab') { const m = Object.keys(CMDS).find(k => input.value && k.startsWith(input.value.toLowerCase())); if (m) input.value = m; e.preventDefault(); }
+}
+term.addEventListener('click', e => { if (!e.target.closest('a') && input) input.focus({ preventScroll: true }); });
+
+const chips = document.getElementById('chips');
+['whoami', 'neofetch', 'projects', 'work', 'hobbies', 'contact', 'ai', 'help'].forEach(k => {
+  const b = document.createElement('button'); b.className = 'chip'; b.textContent = k; b.onclick = () => run(k, true); chips.appendChild(b);
+});
+
+(async function boot() {
+  busy = true;
+  await printLines([
+    '<span class="c-m">[    0.000] booting daniel-os 2026.12 …</span>',
+    '<span class="c-g">[  OK  ]</span> mounted /projects',
+    '<span class="c-g">[  OK  ]</span> reached investcircles.com',
+    '<span class="c-g">[  OK  ]</span> reached tenerifenextacademy.com',
+    '<span class="c-g">[  OK  ]</span> status: open to work',
+  ], 260);
+  addLine('');
+  const a = addLine('', 'ascii'); a.textContent = ASCII.slice(1);
+  addLine('<span class="c-c">IT + AI @ Carroll ’27</span> · Madrid → Wisconsin · <span class="c-a">open to work</span>');
+  addLine('');
+  inputRow = addLine(PROMPT, 'inrow'); busy = false;
+  await sleep(500); await run('whoami', true);
+})();
+
+/* reveals + counters */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  const b = e.target.querySelector && e.target.querySelector('[data-to]');
+  if (b && !reduce) {
+    const to = +b.dataset.to, dec = +(b.dataset.dec || 0), pre = b.dataset.pre || '', suf = b.dataset.suf || '', t0 = performance.now();
+    (function s(n) { const p = Math.min(1, (n - t0) / 1400), v = to * (1 - Math.pow(1 - p, 4)); b.textContent = pre + v.toFixed(dec) + suf; if (p < 1) requestAnimationFrame(s); })(t0);
+  }
+}), { threshold: .15 });
+document.querySelectorAll('.reveal:not(.in)').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+
+/* smooth scroll-driven effects */
+(() => {
+  const win = document.querySelector('.hero .win'), prog = document.getElementById('prog'), pct = document.getElementById('pct');
+  const ghosts = [...document.querySelectorAll('.ghost')];
+  let sy = scrollY, lastY = scrollY, vel = 0;
+  (function loop() {
+    const y = scrollY;
+    sy += (y - sy) * 0.1;                       // eased scroll position
+    vel += (Math.abs(y - lastY) / 12 - vel) * 0.08; lastY = y;
+    window.__scrollVel = vel;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const p = Math.min(1, sy / max);
+    prog.style.transform = `scaleX(${p})`;
+    pct.textContent = `[${String(Math.round(p * 100)).padStart(3, ' ')}%]`;
+    if (!reduce) {
+      const k = Math.min(1, sy / (innerHeight * 0.9));
+      win.style.transform = `translateY(${k * 60}px) rotateX(${k * 22}deg) scale(${1 - k * 0.12})`;
+      win.style.opacity = String(1 - k * 0.85);
+      ghosts.forEach(g => {
+        const r = g.parentElement.getBoundingClientRect();
+        g.style.transform = `translateX(${(r.top - innerHeight / 2) * 0.35}px)`;
+      });
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* hacker "decrypt" effect on section titles */
+(() => {
+  const glyphs = '!<>-_\\/[]{}=+*^?#01アカサタ';
+  const io2 = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io2.unobserve(e.target);
+    const el = e.target, final = el.textContent, t0 = performance.now(), dur = 900;
+    if (reduce) return;
+    (function step(n) {
+      const p = Math.min(1, (n - t0) / dur), done = Math.floor(final.length * p);
+      el.textContent = final.split('').map((ch, i) => i < done || ch === ' ' ? ch : glyphs[(Math.random() * glyphs.length) | 0]).join('');
+      if (p < 1) requestAnimationFrame(step); else el.textContent = final;
+    })(t0);
+  }), { threshold: .6 });
+  document.querySelectorAll('h2').forEach(h => io2.observe(h));
+})();
+</script>
+</body>
+</html>
