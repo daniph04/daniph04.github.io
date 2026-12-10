@@ -129,7 +129,6 @@
   <header class="top">
     <button class="brand" id="home" aria-label="New chat"><span class="orb"></span>DANI</button>
     <nav>
-      <button class="ghost lang" id="lang" aria-label="Switch language"><b>EN</b><span>/ES</span></button>
       <a class="ghost hide-sm" href="terminal/" id="nav-term">Terminal</a>
       <a class="ghost hide-sm" href="https://www.linkedin.com/in/daniel-pena-hartwig/" target="_blank" rel="noopener">LinkedIn</a>
       <button class="ghost" id="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="new-label">New chat</span></button>
@@ -164,260 +163,544 @@
 <script>
 /* ================================================================== links */
 const L = {
-  li: 'https://www.linkedin.com/in/daniel-pena-hartwig/', gh: 'https://github.com/daniph04',
+  li: 'https://www.linkedin.com/in/daniel-pena-hartwig/', gh: 'https://github.com/daniph04', term: 'terminal/',
   ic: 'https://investcircles.com', icCase: 'https://github.com/daniph04/investcircles-case-study',
   tn: 'https://tenerifenextacademy.com', tnCase: 'https://github.com/daniph04/tenerife-next-academy-case-study',
   cisco: 'https://github.com/daniph04/cisco-campus-network-case-study', imc: 'https://github.com/daniph04/imc-prosperity-4-case-study',
   pf: 'https://github.com/daniph04/prosperity-fidelity', prs: 'https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04',
 };
-const a = (h, t) => `<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+const a = (h, t) => `<a href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
+const LI = a(L.li, 'LinkedIn'), GH = a(L.gh, 'GitHub');
 
 /* ================================================================== interface text */
 const UI = {
-  en: { h: "Hi, I'm DANI.", p: "Ask me anything about Daniel: what he's built, how he works and the job he's after.",
-        ph: 'Message DANI…', fine: "DANI runs in your browser and only knows what Daniel wrote about himself. Nothing you type is sent anywhere.",
+  en: { h: "Hi, I'm DANI.", p: "Ask me anything about Daniel: what he's built, how he works, the job he's after, even his marathon training.",
+        ph: 'Message DANI…', fine: "DANI runs in your browser and only knows what Daniel wrote about himself. Nothing you type is sent anywhere. Write in English or Spanish.",
         neu: 'New chat', copy: 'Copy', copied: 'Copied', think: 'Thinking',
         cards: [['What has he built?', 'Two of his projects are live right now'], ['Is he looking for a job?', 'The roles he wants and when'],
-                ['How does he use AI?', 'How he builds with AI tools'], ['What does he do for fun?', 'Life away from the screen']] },
-  es: { h: 'Hola, soy DANI.', p: 'Pregúntame lo que quieras de Daniel: lo que ha hecho, cómo trabaja y qué trabajo busca.',
-        ph: 'Escribe a DANI…', fine: 'DANI funciona en tu navegador y solo sabe lo que Daniel ha escrito sobre sí mismo. Lo que escribes no se envía a ningún sitio.',
+                ['What is he like?', "How he works and what he's picky about"], ['Tell me a fun fact', "Something you won't find on his CV"]] },
+  es: { h: 'Hola, soy DANI.', p: 'Pregúntame lo que quieras de Daniel: lo que ha construido, cómo trabaja, qué trabajo busca, hasta cómo entrena para el maratón.',
+        ph: 'Escribe a DANI…', fine: 'DANI funciona en tu navegador y solo sabe lo que Daniel ha escrito sobre sí mismo. Lo que escribes no se envía a ningún sitio. Escribe en español o en inglés.',
         neu: 'Nuevo chat', copy: 'Copiar', copied: 'Copiado', think: 'Pensando',
-        cards: [['¿Qué ha hecho?', 'Dos de sus proyectos están en marcha'], ['¿Busca trabajo?', 'Qué puestos quiere y cuándo'],
-                ['¿Cómo usa la IA?', 'Cómo construye con herramientas de IA'], ['¿Qué hace en su tiempo libre?', 'Lo que hace lejos de la pantalla']] },
+        cards: [['¿Qué ha hecho?', 'Dos de sus proyectos están publicados'], ['¿Busca trabajo?', 'Qué puestos quiere y cuándo'],
+                ['¿Cómo es él?', 'Cómo trabaja y en qué es exigente'], ['Cuéntame algo curioso', 'Algo que no está en su CV']] },
 };
 
 /* ================================================================== what DANI knows
-   Every reply has an English and a Spanish version. A version is a list of variants,
-   and a variant is a list of paragraphs. DANI avoids repeating a variant in a row. */
+   Each reply has an English and a Spanish version. A version is a list of variants and
+   a variant is a list of paragraphs. {name} becomes ", Sarah" when the visitor gave a name,
+   {hello} becomes a greeting for the visitor's time of day. */
 const R = {
   greet: {
-    en: [[`Hey! I'm DANI. I know Daniel's projects, how he works and what kind of job he's after. What would you like to know?`],
-         [`Hi there. Ask me anything about Daniel and I'll tell you what I know.`]],
-    es: [[`¡Hola! Soy DANI. Me sé los proyectos de Daniel, cómo trabaja y qué trabajo busca. ¿Qué quieres saber?`],
-         [`Buenas. Pregúntame lo que quieras de Daniel y te cuento lo que sé.`]] },
+    en: [[`Hey{name}! I'm DANI, Daniel's assistant. I know what he's built, how he works and what job he's after. Where do you want to start?`],
+         [`{hello}{name}! Ask me anything about Daniel: his projects, the job hunt, the marathon training, whatever you're curious about.`]],
+    es: [[`¡Hola{name}! Soy DANI, el asistente de Daniel. Sé lo que ha construido, cómo trabaja y qué trabajo busca. ¿Por dónde empezamos?`],
+         [`¡{hello}{name}! Pregúntame lo que quieras de Daniel: sus proyectos, la búsqueda de trabajo, el entrenamiento para el maratón, lo que te pique la curiosidad.`]] },
+  intro: {
+    en: [[`Nice to meet you{name}! I'm DANI. What would you like to know about Daniel?`]],
+    es: [[`¡Encantado{name}! Yo soy DANI. ¿Qué quieres saber de Daniel?`]] },
   howareyou: {
-    en: [[`All good, thanks for asking. I only ever talk about Daniel, so it's a pretty relaxed job. What do you want to know about him?`]],
-    es: [[`Muy bien, gracias. Solo hablo de Daniel, así que es un trabajo tranquilo. ¿Qué quieres saber de él?`]] },
+    en: [[`Doing well, thanks. I only have one topic on my mind, so it's a calm life. What do you want to know about Daniel?`],
+         [`Good! Better now that someone's asking about Daniel. What's on your mind?`]],
+    es: [[`Bien, gracias. Solo tengo un tema en la cabeza, así que vivo tranquilo. ¿Qué quieres saber de Daniel?`],
+         [`¡Bien! Mejor ahora que alguien pregunta por Daniel. ¿Qué te interesa?`]] },
+  ack: {
+    en: [[`Good to hear. What else would you like to know about Daniel?`], [`Got it. Anything else on your mind?`]],
+    es: [[`Me alegro. ¿Qué más quieres saber de Daniel?`], [`Entendido. ¿Algo más?`]] },
+  nothanks: {
+    en: [[`No problem. Ask me anything else whenever you like.`]],
+    es: [[`Sin problema. Pregúntame lo que quieras cuando quieras.`]] },
   about: {
-    en: [[`Daniel Peña Hartwig is studying IT + AI at Carroll University and graduates in May 2027.`,
-          `What he enjoys most is taking an idea, deciding exactly how it should work, and then building it. He uses AI coding tools for a lot of the building, and he's open about which parts they did.`,
-          `Two of his projects are live right now: ${a(L.ic, 'InvestCircles')}, an app for talking about investments with friends, and the website of ${a(L.tn, 'Tenerife Next Academy')}, a football academy.`],
-         [`Short version: Daniel is an IT + AI student at Carroll University, class of 2027, who'd rather build real things than just pass exams.`,
-          `So far that's an investing app, a website a football academy uses every day, a full campus network design and trading algorithms for a worldwide competition. He's now looking for his first full-time job.`]],
-    es: [[`Daniel Peña Hartwig estudia IT + AI en Carroll University y se gradúa en mayo de 2027.`,
-          `Lo que más le gusta es coger una idea, decidir exactamente cómo tiene que funcionar y construirla. Usa herramientas de IA para programar buena parte, y siempre dice qué partes hicieron ellas.`,
-          `Ahora mismo tiene dos proyectos publicados: ${a(L.ic, 'InvestCircles')}, una app para hablar de inversiones con amigos, y la web de ${a(L.tn, 'Tenerife Next Academy')}, una academia de fútbol.`],
-         [`En corto: Daniel estudia IT + AI en Carroll University, promoción de 2027, y prefiere construir cosas reales a solo aprobar exámenes.`,
-          `Hasta ahora: una app de inversión, una web que una academia de fútbol usa cada día, el diseño de la red de un campus entero y algoritmos de trading para una competición mundial. Ahora busca su primer trabajo a tiempo completo.`]] },
+    en: [[`Daniel Peña Hartwig is a senior at Carroll University, doing a double major in IT and AI. He graduates in May 2027.`,
+          `The short way to describe him: he turns ideas into things that actually run. He comes up with the idea, writes down exactly how it should behave, builds it with AI coding tools, and tests it until he trusts it.`,
+          `The proof: InvestCircles, an investing app that was his own idea; the website of a football academy, which he still runs; and a spot in the final of IMC Prosperity 4, a trading competition with 18,803 teams. Outside of that he's usually training for something. Right now it's a marathon.`],
+         [`Short version: senior at Carroll University, IT + AI, graduating in May 2027, and he'd rather ship something real than polish a slide deck.`,
+          `He's built an investing app, a website a real business uses, a full campus network and trading algorithms that made the final of a worldwide competition. He speaks Spanish, English and German, and he's now looking for his first full-time job.`,
+          `Want the projects, the job hunt or the life-outside-work part?`]],
+    es: [[`Daniel Peña Hartwig está en el último curso de Carroll University, con una doble titulación en IT e IA. Se gradúa en mayo de 2027.`,
+          `La forma corta de describirle: convierte ideas en cosas que funcionan de verdad. Se le ocurre la idea, escribe exactamente cómo tiene que comportarse, la construye con herramientas de IA y la prueba hasta fiarse de ella.`,
+          `Las pruebas: InvestCircles, una app de inversión que se inventó él; la web de una academia de fútbol, que sigue llevando; y la final de IMC Prosperity 4, una competición de trading con 18.803 equipos. Fuera de eso, casi siempre está entrenando para algo. Ahora mismo, un maratón.`],
+         [`En corto: último curso en Carroll University, IT + IA, se gradúa en mayo de 2027, y prefiere publicar algo real a pulir una presentación.`,
+          `Ha hecho una app de inversión, una web que usa un negocio de verdad, la red de un campus entero y algoritmos de trading que llegaron a la final de una competición mundial. Habla español, inglés y alemán, y ahora busca su primer trabajo a tiempo completo.`,
+          `¿Te cuento los proyectos, lo del trabajo o la parte de fuera del trabajo?`]] },
   projects: {
-    en: [[`He's built quite a few things. The ones worth a look:`,
-          `<ul><li><b>InvestCircles</b>: track your investments and talk about them with friends in private groups. It's live.</li><li><b>Tenerife Next Academy</b>: the website of a football academy. Live, and he still runs it.</li><li><b>Campus network</b>: a full network for a four-building university, designed in Cisco Packet Tracer.</li><li><b>IMC Prosperity 4</b>: trading algorithms for a worldwide competition. He made the final.</li><li><b>prosperity-fidelity</b>: a small open-source tool that came out of that competition.</li></ul>`,
-          `Which one do you want to hear about?`]],
-    es: [[`Ha hecho bastantes cosas. Las que merecen la pena:`,
-          `<ul><li><b>InvestCircles</b>: sigues tus inversiones y las comentas con amigos en grupos privados. Está publicada.</li><li><b>Tenerife Next Academy</b>: la web de una academia de fútbol. Publicada, y la sigue llevando él.</li><li><b>Red de campus</b>: la red completa de una universidad de cuatro edificios, diseñada en Cisco Packet Tracer.</li><li><b>IMC Prosperity 4</b>: algoritmos de trading para una competición mundial. Llegó a la final.</li><li><b>prosperity-fidelity</b>: una herramienta open source pequeña que salió de esa competición.</li></ul>`,
-          `¿De cuál quieres que te cuente?`]] },
+    en: [[`Here's what he's built, roughly from most work to least:`,
+          `<ul><li><b>InvestCircles</b>: his own idea. Track your investments and talk about them with friends in private groups, choosing exactly what each group can see. The web app is live.</li><li><b>Tenerife Next Academy</b>: the website of a football academy that runs training trips to Tenerife. Live, in two languages, and he still maintains it.</li><li><b>IMC Prosperity 4</b>: trading algorithms for a worldwide competition. His team made the final, top 4% of 18,803.</li><li><b>prosperity-fidelity</b>: an open-source tool that measures how far your backtest is from the real result.</li><li><b>Campus network</b>: a nine-VLAN network for a four-building university, in Cisco Packet Tracer.</li></ul>`,
+          `He also has two side projects just for himself: ATLAS, which plans his running, and a model for his fantasy football league. Which one should I open up?`]],
+    es: [[`Esto es lo que ha construido, más o menos de más trabajo a menos:`,
+          `<ul><li><b>InvestCircles</b>: idea suya. Sigues tus inversiones y las comentas con amigos en grupos privados, eligiendo exactamente qué ve cada grupo. La web está publicada.</li><li><b>Tenerife Next Academy</b>: la web de una academia de fútbol que organiza estancias de entrenamiento en Tenerife. Publicada, en dos idiomas, y la sigue llevando él.</li><li><b>IMC Prosperity 4</b>: algoritmos de trading para una competición mundial. Su equipo llegó a la final, entre el 4 % mejor de 18.803.</li><li><b>prosperity-fidelity</b>: una herramienta open source que mide cuánto se aleja tu backtest del resultado real.</li><li><b>Red de campus</b>: una red con nueve VLAN para una universidad de cuatro edificios, en Cisco Packet Tracer.</li></ul>`,
+          `Además tiene dos proyectos solo para él: ATLAS, que le planifica los entrenos de carrera, y un modelo para su liga de fantasy. ¿Cuál te abro?`]] },
+  side: {
+    en: [[`Two he built just for himself:`,
+          `<ul><li><b>ATLAS</b>: a running coach. It plans his training for the marathon and sends every workout straight to his Garmin watch.</li><li><b>Fantasy Quant Lab</b>: a model that predicts LaLiga Fantasy points, so he can pick his lineup and decide who to buy.</li></ul>`,
+          `Plus this chat, which you're already using. ATLAS and the fantasy model are private, but I can tell you how they work.`]],
+    es: [[`Dos que hizo solo para él:`,
+          `<ul><li><b>ATLAS</b>: un entrenador de carrera. Le planifica los entrenos para el maratón y manda cada sesión directamente a su reloj Garmin.</li><li><b>Fantasy Quant Lab</b>: un modelo que predice los puntos de LaLiga Fantasy, para elegir alineación y decidir a quién fichar.</li></ul>`,
+          `Y este chat, que ya estás usando. ATLAS y el modelo de fantasy son privados, pero te puedo contar cómo funcionan.`]] },
   work: {
-    en: [[`Yes, he's open to work. He graduates in May 2027 and is looking at product, solutions and applied AI roles: jobs where you work out what should be built and make sure it actually works.`,
-          `The quickest way to reach him is ${a(L.li, 'LinkedIn')}.`]],
-    es: [[`Sí, busca trabajo. Se gradúa en mayo de 2027 y le interesan puestos de producto, soluciones e IA aplicada: trabajos en los que decides qué hay que construir y te aseguras de que funcione.`,
-          `Lo más rápido es escribirle por ${a(L.li, 'LinkedIn')}.`]] },
+    en: [[`Yes. He graduates in May 2027 and is looking for his first full-time role.`,
+          `The jobs he's after sit between the customer and the technology: solutions, implementation, customer success, operations, product and applied AI. Roles where you work out what someone actually needs, get it working, and explain it in plain words. Being fluent in Spanish and English helps a lot there.`,
+          `Best way to reach him: ${LI}.`],
+         [`He is. First full-time job, starting after he graduates in May 2027.`,
+          `Think solutions, implementation, customer success, operations or applied AI: work close to the people using the product, not hidden in a codebase all day. His projects are basically practice for that: understand the problem, build it with AI tools, check it really works.`,
+          `If you have something in mind, ${LI} is the fastest way to him.`]],
+    es: [[`Sí. Se gradúa en mayo de 2027 y busca su primer trabajo a tiempo completo.`,
+          `Los puestos que le interesan están entre el cliente y la tecnología: soluciones, implantación, customer success, operaciones, producto e IA aplicada. Trabajos en los que averiguas qué necesita alguien de verdad, haces que funcione y lo explicas con palabras normales. Hablar español e inglés con soltura ayuda mucho ahí.`,
+          `Lo mejor para contactarle: ${LI}.`],
+         [`Sí. Su primer trabajo a tiempo completo, a partir de mayo de 2027, cuando se gradúa.`,
+          `Piensa en soluciones, implantación, customer success, operaciones o IA aplicada: trabajo cerca de la gente que usa el producto, no escondido todo el día en el código. Sus proyectos son práctica para eso: entender el problema, construirlo con IA y comprobar que funciona de verdad.`,
+          `Si tienes algo en mente, ${LI} es lo más rápido.`]] },
   contact: {
-    en: [[`${a(L.li, 'LinkedIn')} is the easiest way to reach him. His code and the write-ups of his projects are on ${a(L.gh, 'GitHub')}.`]],
-    es: [[`Lo más fácil es ${a(L.li, 'LinkedIn')}. Su código y la explicación de sus proyectos están en ${a(L.gh, 'GitHub')}.`]] },
+    en: [[`The quickest way is ${LI}. Send him a message there and say what it's about.`,
+          `His code and the full write-ups of his projects are on ${GH}. If you need his CV, ask on LinkedIn.`]],
+    es: [[`Lo más rápido es ${LI}. Mándale un mensaje ahí y cuéntale de qué va.`,
+          `Su código y la explicación completa de sus proyectos están en ${GH}. Si necesitas su CV, pídeselo por LinkedIn.`]] },
   ai: {
-    en: [[`A lot. He builds most of his projects with AI coding tools like Claude Code. He decides what to build, explains the rules, reviews what the tool writes, tests it, and sends it back when it isn't right.`,
-          `Every one of his write-ups says which parts were AI-assisted. He's studying IT + AI, so it's also the field he wants to work in.`]],
-    es: [[`Mucho. Construye casi todos sus proyectos con herramientas de IA como Claude Code. Él decide qué construir, explica las reglas, revisa lo que escribe la herramienta, lo prueba y lo devuelve cuando no está bien.`,
-          `En todos sus proyectos explica qué partes se hicieron con IA. Estudia IT + AI, así que también es a lo que se quiere dedicar.`]] },
+    en: [[`Constantly, and he's open about it.`,
+          `Most of his code is written with AI coding tools like Claude Code. His job in that setup is the part the tool can't do for him: deciding what to build, writing down the rules it has to follow, reading what comes back, testing it, and sending it back when it's wrong. For InvestCircles that meant 194 automated tests passing before he called a version done.`,
+          `Every write-up he publishes says which parts were AI-assisted. It's also why he's studying IT + AI: this is the work he wants to do.`]],
+    es: [[`Todo el rato, y lo dice abiertamente.`,
+          `Casi todo su código lo escribe con herramientas de IA como Claude Code. Su trabajo ahí es la parte que la herramienta no puede hacer por él: decidir qué construir, escribir las reglas que tiene que seguir, leer lo que devuelve, probarlo y mandarlo de vuelta cuando está mal. En InvestCircles eso fueron 194 pruebas automáticas en verde antes de dar una versión por buena.`,
+          `En todo lo que publica explica qué partes se hicieron con IA. Por eso estudia IT + IA: es a lo que se quiere dedicar.`]] },
   skills: {
-    en: [[`Code: Python, TypeScript and SQL. Web: Next.js, React, Supabase and Vercel. Networking: the basics of Cisco IOS from his campus project.`,
-          `Where he's strongest is before the code: turning a fuzzy idea into clear rules, then checking what gets built against them.`]],
-    es: [[`Código: Python, TypeScript y SQL. Web: Next.js, React, Supabase y Vercel. Redes: lo básico de Cisco IOS de su proyecto de campus.`,
-          `Donde más destaca es antes del código: convertir una idea difusa en reglas claras y luego comprobar lo construido contra ellas.`]] },
+    en: [[`Languages: Python, TypeScript and SQL. Web: Next.js, React, Tailwind, Supabase (Postgres, logins, realtime) and Vercel. Also Capacitor for the iPhone build, Playwright for browser tests, and Cisco IOS from his networking project.`,
+          `But honestly, his strongest skill comes before any code: turning a fuzzy idea into clear rules, then checking what got built against them. In trading terms, he's better at telling a good backtest from a lucky one than at writing the fanciest strategy.`]],
+    es: [[`Lenguajes: Python, TypeScript y SQL. Web: Next.js, React, Tailwind, Supabase (Postgres, inicios de sesión, tiempo real) y Vercel. También Capacitor para la versión de iPhone, Playwright para pruebas en navegador y Cisco IOS de su proyecto de redes.`,
+          `Pero, siendo sinceros, lo que mejor se le da va antes del código: convertir una idea difusa en reglas claras y comprobar lo construido contra ellas. En términos de trading, distingue mejor un backtest bueno de uno con suerte que lo que escribe la estrategia más rebuscada.`]] },
   education: {
-    en: [[`He's doing a double major in Information Technology and Artificial Intelligence at Carroll University, and graduates in May 2027.`]],
-    es: [[`Hace una doble titulación en Tecnologías de la Información e Inteligencia Artificial en Carroll University, y se gradúa en mayo de 2027.`]] },
+    en: [[`He's doing a double major in Information Technology and Artificial Intelligence at Carroll University, and graduates in May 2027.`,
+          `Some of his projects came out of class: the campus network was for his Computer Networking course, and in a business class his group built a performance tracker for the same football academy whose website he runs.`]],
+    es: [[`Hace una doble titulación en Tecnologías de la Información e Inteligencia Artificial en Carroll University, y se gradúa en mayo de 2027.`,
+          `Algunos proyectos salieron de clase: la red del campus fue para la asignatura de Redes, y en una asignatura de empresa su grupo hizo un sistema de seguimiento del rendimiento para la misma academia de fútbol cuya web lleva.`]] },
   languages: {
-    en: [[`Spanish, English and German. His German is at B2.`]],
-    es: [[`Español, inglés y alemán. El alemán lo tiene en B2.`]] },
+    en: [[`Three: Spanish, English and German. Spanish and English he uses every day; his German is a solid B2.`,
+          `That's also why the academy's site and this chat both work in two languages. Try writing to me in Spanish.`]],
+    es: [[`Tres: español, inglés y alemán. Español e inglés los usa a diario; el alemán lo tiene en un B2 sólido.`,
+          `Por eso la web de la academia y este chat funcionan en dos idiomas. Ya lo estás viendo.`]] },
   hobbies: {
-    en: [[`Skiing, swimming and triathlon. Triathlon is a swim, a bike ride and a run back to back, so the swimming comes in handy.`]],
-    es: [[`Esquí, natación y triatlón. El triatlón es nadar, bici y correr seguidos, así que la natación le viene bien.`]] },
+    en: [[`Mostly endurance sports. He swims, skis whenever there's snow, and does triathlon: swim, bike and run back to back.`,
+          `Right now running is the big one. He's training for a marathon in April 2027 and wants to finish under four hours. His best 5K so far is 21:40, and the next target is under 20 minutes.`,
+          `Off the track it's football (soccer, he'll correct you) and two fantasy leagues. He built a model for one of them, which tells you a lot about him.`]],
+    es: [[`Sobre todo deportes de resistencia. Nada, esquía en cuanto hay nieve y hace triatlón: natación, bici y carrera seguidas.`,
+          `Ahora mismo lo gordo es correr. Está preparando un maratón para abril de 2027 y quiere bajar de cuatro horas. Su mejor 5K hasta ahora es 21:40, y el siguiente objetivo es bajar de 20 minutos.`,
+          `Fuera de la pista, fútbol y dos ligas fantasy. Para una de ellas se hizo un modelo, lo cual dice bastante de él.`]] },
+  running: {
+    en: [[`He's in a proper training block. The goal is a marathon in April 2027, under four hours.`,
+          `Along the way: his best 5K is 21:40 and the next target is under 20 minutes. He follows a plan from ATLAS, a coaching assistant he built that sends each workout straight to his Garmin watch.`,
+          `His one rule for it: build the session he asks for, warn him once if it's risky, and never quietly change the numbers.`]],
+    es: [[`Está en un bloque de entrenamiento serio. El objetivo es un maratón en abril de 2027, por debajo de cuatro horas.`,
+          `Por el camino: su mejor 5K es 21:40 y el siguiente objetivo es bajar de 20 minutos. Sigue un plan de ATLAS, un asistente de entrenamiento que se hizo él y que manda cada sesión directamente a su reloj Garmin.`,
+          `Su única regla: que le monte la sesión que pide, que le avise una vez si es arriesgada y que nunca le cambie los números a escondidas.`]] },
+  football: {
+    en: [[`Yes. Football, the soccer kind, is the sport he actually follows. Ask him about baseball and you'll get a blank stare.`,
+          `It shows up everywhere: he builds the website for a football academy, he's in a LaLiga Fantasy league with friends where he built a model to pick his team, and he plays fantasy NBA too, while admitting soccer is the only sport he really understands.`,
+          `His favourite team? That one you'll have to ask him.`]],
+    es: [[`Sí. El fútbol es el deporte que sigue de verdad. Pregúntale por béisbol y te pondrá cara de póker.`,
+          `Sale por todas partes: hace la web de una academia de fútbol, juega una liga de LaLiga Fantasy con amigos para la que se hizo un modelo, y también juega al fantasy de la NBA, aunque reconoce que el fútbol es el único deporte que entiende de verdad.`,
+          `¿Su equipo? Eso pregúntaselo a él.`]] },
   why: {
-    en: [[`Two things show up in everything he does. He finishes: InvestCircles and the Tenerife site are live, not just demos.`,
-          `And he's straight about what's proven. His write-ups say what was tested, what wasn't, and what the AI did.`]],
-    es: [[`Hay dos cosas que se ven en todo lo que hace. Termina lo que empieza: InvestCircles y la web de Tenerife están publicadas, no son solo demos.`,
-          `Y es claro con lo que está demostrado. En sus proyectos explica qué se probó, qué no y qué hizo la IA.`]] },
+    en: [[`Three reasons, each with proof:`,
+          `<ul><li><b>He finishes.</b> InvestCircles and the academy site are live, not demos, and he still maintains the academy site.</li><li><b>He's honest about what's proven.</b> His IMC write-up shows his own local test promising 169,490 in a round that officially paid 67,136, and explains why. Most people would hide that.</li><li><b>He can talk to both sides.</b> Customers and code, in Spanish, English or German.</li></ul>`,
+          `If that fits what you need, ${LI} is the next step.`]],
+    es: [[`Tres motivos, cada uno con pruebas:`,
+          `<ul><li><b>Termina lo que empieza.</b> InvestCircles y la web de la academia están publicadas, no son demos, y la de la academia la sigue manteniendo.</li><li><b>Es sincero con lo que está demostrado.</b> En su análisis de IMC enseña que su prueba en local prometía 169.490 en una ronda que oficialmente dio 67.136, y explica por qué. Casi todo el mundo lo escondería.</li><li><b>Habla con los dos lados.</b> Clientes y código, en español, inglés o alemán.</li></ul>`,
+          `Si encaja con lo que buscas, el siguiente paso es ${LI}.`]] },
+  weakness: {
+    en: [[`Fair question. Two honest ones.`,
+          `He's not a classic programmer. He writes far less code by hand than a CS major would, because AI tools do most of the typing. So he has to win on deciding, reviewing and testing, and he knows it.`,
+          `And he's learning to commit on paper: ending an analysis with a firm "here's what we'll do, who does it and by when" instead of a list of "it depends".`]],
+    es: [[`Pregunta justa. Dos, siendo sinceros.`,
+          `No es un programador clásico. Escribe mucho menos código a mano que alguien de informática, porque la IA hace casi todo el tecleo. Así que tiene que ganar decidiendo, revisando y probando, y lo sabe.`,
+          `Y está aprendiendo a mojarse por escrito: cerrar un análisis con un "esto es lo que haremos, quién lo hace y para cuándo" en vez de una lista de "depende".`]] },
+  howwork: {
+    en: [[`Pretty much the same loop every time:`,
+          `<ul><li>Write down what "working" means before building anything.</li><li>Build it with AI coding tools, in small steps.</li><li>Test against what he wrote, not against how it looks.</li><li>Say clearly what's verified and what isn't.</li></ul>`,
+          `He also keeps things simple enough to explain himself. If he couldn't explain a part in an interview, it doesn't go in.`]],
+    es: [[`Casi siempre el mismo ciclo:`,
+          `<ul><li>Escribir qué significa "que funcione" antes de construir nada.</li><li>Construirlo con herramientas de IA, en pasos pequeños.</li><li>Probarlo contra lo que escribió, no contra lo bonito que queda.</li><li>Decir claramente qué está comprobado y qué no.</li></ul>`,
+          `Además lo mantiene todo lo bastante simple para explicarlo él. Si una parte no la podría explicar en una entrevista, no entra.`]] },
+  personality: {
+    en: [[`Picky, in a good way. He sent the academy's news page back twice before he liked it, and he had this chat rewritten because, in his words, the answers sounded like an NPC.`,
+          `He's direct: he'd rather say "this part isn't tested yet" than oversell it. And he's competitive, whether it's a trading leaderboard, a fantasy league or a 5K time.`]],
+    es: [[`Exigente, en el buen sentido. Devolvió dos veces la página de noticias de la academia hasta que le gustó, y mandó rehacer este chat porque, según él, las respuestas sonaban a NPC.`,
+          `Es directo: prefiere decir "esta parte aún no está probada" a venderla de más. Y es competitivo, sea una clasificación de trading, una liga fantasy o un 5K.`]] },
+  goals: {
+    en: [[`Short term: graduate in May 2027 and land a first job in solutions, customer success or applied AI.`,
+          `Same spring: the marathon, under four hours. After that, a 5K under 20 minutes.`]],
+    es: [[`A corto plazo: graduarse en mayo de 2027 y conseguir su primer trabajo en soluciones, customer success o IA aplicada.`,
+          `Esa misma primavera: el maratón, por debajo de cuatro horas. Después, un 5K por debajo de 20 minutos.`]] },
+  favorite: {
+    en: [[`My favourite? prosperity-fidelity. It's the smallest project, but it caught real problems in a tool most teams in the competition were using.`,
+          `If you ask Daniel, it's probably InvestCircles: it was his own idea, built from scratch, and the privacy rules made it the hardest.`]],
+    es: [[`¿Mi favorito? prosperity-fidelity. Es el proyecto más pequeño, pero encontró fallos reales en una herramienta que usaban casi todos los equipos de la competición.`,
+          `Si le preguntas a Daniel, seguramente InvestCircles: fue idea suya, empezó de cero y las reglas de privacidad lo hicieron el más difícil.`]] },
+  joke: {
+    en: [[`Daniel's backtest walked into a bar and promised everyone 169,490. The official result paid 67,136. Nobody laughed, but it did turn into an open-source tool.`],
+         [`Why did the trading bot skip six products in the final round? Because sometimes the best trade is no trade. ...It's funnier if you were there.`]],
+    es: [[`El backtest de Daniel entra en un bar y promete 169.490 a todo el mundo. El resultado oficial pagó 67.136. Nadie se rio, pero acabó convertido en una herramienta open source.`],
+         [`¿Por qué el bot de trading no tocó seis productos en la última ronda? Porque a veces la mejor operación es no operar. ...Tiene más gracia si estabas allí.`]] },
   bot: {
-    en: [[`I'm DANI, a small assistant Daniel made for this site. I'm not ChatGPT or Claude: I run right here in your browser and only know what Daniel wrote about himself, so I can't help much outside that.`]],
-    es: [[`Soy DANI, un asistente pequeño que Daniel hizo para esta web. No soy ChatGPT ni Claude: funciono aquí, en tu navegador, y solo sé lo que Daniel ha escrito sobre sí mismo, así que fuera de eso no te puedo ayudar mucho.`]] },
+    en: [[`I'm DANI, Daniel's assistant on this site.`,
+          `Full honesty: there's no AI model behind me. I'm a few hundred lines of JavaScript he made, running right here in your browser. I match what you ask against what Daniel wrote about himself, and I remember what we're talking about, so follow-ups like "can I see it?" work.`,
+          `Great on Daniel, useless at everything else. Try me.`]],
+    es: [[`Soy DANI, el asistente de Daniel en esta web.`,
+          `Te soy sincero: no hay ningún modelo de IA detrás. Soy unos cientos de líneas de JavaScript que hizo él, funcionando aquí, en tu navegador. Comparo lo que preguntas con lo que Daniel ha escrito sobre sí mismo y me acuerdo de qué estamos hablando, así que puedes preguntar cosas como "¿se puede ver?".`,
+          `Muy bueno con Daniel, inútil con todo lo demás. Ponme a prueba.`]] },
   capabilities: {
-    en: [[`I can tell you about Daniel's projects, what he studies, how he works with AI, the job he's looking for and what he does for fun. Asking about one of his projects is a good place to start.`]],
-    es: [[`Te puedo contar sus proyectos, qué estudia, cómo trabaja con IA, qué trabajo busca y qué hace en su tiempo libre. Preguntar por uno de sus proyectos es buen sitio para empezar.`]] },
+    en: [[`I can walk you through his projects one by one (what it is, why he built it, how, and what he learned), tell you about the job he's after, how he works with AI, his sports, or just give you a fun fact.`,
+          `You can write in English or Spanish, and ask follow-ups without repeating the project name.`]],
+    es: [[`Te puedo contar sus proyectos uno a uno (qué son, por qué los hizo, cómo y qué aprendió), qué trabajo busca, cómo trabaja con IA, sus deportes, o soltarte un dato curioso.`,
+          `Puedes escribir en español o en inglés, y preguntar cosas de seguimiento sin repetir el nombre del proyecto.`]] },
+  recruiter: {
+    en: [[`Nice to meet you{name}. Then let me save you some time:`,
+          `<ul><li>Graduates in May 2027, IT + AI, Carroll University.</li><li>Looking for solutions, implementation, customer success, operations or applied AI roles.</li><li>Two live projects, the final of an 18,803-team trading competition, and open-source fixes to a tool other teams use.</li><li>Spanish, English and German.</li></ul>`,
+          `The next step is ${LI}. Or ask me anything first.`]],
+    es: [[`Encantado{name}. Entonces te ahorro tiempo:`,
+          `<ul><li>Se gradúa en mayo de 2027, IT + IA, Carroll University.</li><li>Busca puestos de soluciones, implantación, customer success, operaciones o IA aplicada.</li><li>Dos proyectos publicados, la final de una competición de trading con 18.803 equipos y arreglos open source en una herramienta que usan otros equipos.</li><li>Español, inglés y alemán.</li></ul>`,
+          `El siguiente paso es ${LI}. O pregúntame lo que quieras antes.`]] },
+  student: {
+    en: [[`Nice{name}! If you're curious how a student builds real things with AI tools, start with InvestCircles, or ask me how this chat works.`]],
+    es: [[`¡Qué bien{name}! Si te interesa cómo un estudiante construye cosas reales con IA, empieza por InvestCircles o pregúntame cómo funciona este chat.`]] },
+  dev: {
+    en: [[`Oh nice{name}. Then you'll probably like prosperity-fidelity, which replays official trading runs fill by fill, or how this chat works without any AI model.`]],
+    es: [[`¡Bien{name}! Entonces seguramente te guste prosperity-fidelity, que repite ejecuciones oficiales de trading operación a operación, o cómo funciona este chat sin ningún modelo de IA.`]] },
   thanks: {
-    en: [[`Anytime! If you'd like to talk to Daniel himself, he's on ${a(L.li, 'LinkedIn')}.`], [`Glad it helped. Anything else?`]],
-    es: [[`¡De nada! Si quieres hablar con Daniel, está en ${a(L.li, 'LinkedIn')}.`], [`Me alegro de que te sirva. ¿Algo más?`]] },
+    en: [[`Anytime{name}! If you want to talk to Daniel himself, he's on ${LI}.`], [`Happy to help. Anything else you're curious about?`]],
+    es: [[`¡De nada{name}! Si quieres hablar con Daniel en persona, está en ${LI}.`], [`Un placer. ¿Algo más que te pique la curiosidad?`]] },
   bye: {
-    en: [[`Bye! Thanks for stopping by.`]],
-    es: [[`¡Hasta luego! Gracias por pasarte.`]] },
+    en: [[`Bye{name}! Thanks for stopping by.`], [`See you! If you need Daniel, he's on ${LI}.`]],
+    es: [[`¡Hasta luego{name}! Gracias por pasarte.`], [`¡Nos vemos! Si necesitas a Daniel, está en ${LI}.`]] },
   private: {
-    en: [[`That's something Daniel keeps off this site. If you need it for a job, just ask him on ${a(L.li, 'LinkedIn')}.`]],
-    es: [[`Eso Daniel prefiere no ponerlo aquí. Si lo necesitas para algo de trabajo, pregúntale por ${a(L.li, 'LinkedIn')}.`]] },
+    en: [[`That's something Daniel keeps off this site. If you need it for a job, ask him directly on ${LI} and he'll give you a straight answer.`],
+         [`I'll leave that one to Daniel. Message him on ${LI}.`]],
+    es: [[`Eso Daniel prefiere no ponerlo aquí. Si lo necesitas para algo de trabajo, pregúntaselo directamente por ${LI} y te contestará sin rodeos.`],
+         [`Esa se la dejo a Daniel. Escríbele por ${LI}.`]] },
   liveall: {
-    en: [[`Two of his projects are live: ${a(L.ic, 'investcircles.com')} and ${a(L.tn, 'tenerifenextacademy.com')}. The rest have full write-ups on ${a(L.gh, 'GitHub')}.`]],
-    es: [[`Dos de sus proyectos están publicados: ${a(L.ic, 'investcircles.com')} y ${a(L.tn, 'tenerifenextacademy.com')}. Del resto tienes la explicación completa en ${a(L.gh, 'GitHub')}.`]] },
+    en: [[`Two of his projects are live: ${a(L.ic, 'investcircles.com')} and ${a(L.tn, 'tenerifenextacademy.com')}. The rest have full write-ups on ${GH}.`]],
+    es: [[`Dos de sus proyectos están publicados: ${a(L.ic, 'investcircles.com')} y ${a(L.tn, 'tenerifenextacademy.com')}. Del resto tienes la explicación completa en ${GH}.`]] },
   learnall: {
     en: [[`The lesson that keeps coming back in his projects: something that looks great in a test isn't proof. He writes down what "working" means before building, and checks against it after.`]],
     es: [[`La lección que se repite en sus proyectos: que algo quede genial en una prueba no demuestra nada. Antes de construir apunta qué significa "que funcione", y después lo comprueba.`]] },
   unknown: {
-    en: [[`Hmm, I don't know that one. I only know about Daniel: his projects, his studies, the job he's after and his sports. Want to try one of those?`],
-         [`Not sure about that, sorry. Ask me about his projects or what he's looking for and I'll do better.`]],
-    es: [[`Mmm, eso no lo sé. Solo sé cosas de Daniel: sus proyectos, sus estudios, el trabajo que busca y sus deportes. ¿Pruebas con algo de eso?`],
-         [`Eso no lo sé, perdona. Pregúntame por sus proyectos o por lo que busca y lo haré mejor.`]] },
+    en: [[`Hmm, that one's outside what I know. I only know Daniel: his projects, the job he's after, how he works and his sports. Here are some places to start:`],
+         [`No idea, sorry. I'm a one-topic assistant. Try one of these:`]],
+    es: [[`Mmm, eso se me escapa. Solo sé cosas de Daniel: sus proyectos, el trabajo que busca, cómo trabaja y sus deportes. Por aquí puedes empezar:`],
+         [`Ni idea, perdona. Soy un asistente de un solo tema. Prueba con alguna de estas:`]] },
+  lost: {
+    en: [[`I keep missing, sorry about that. I'm much better with questions like these:`]],
+    es: [[`No doy una, perdona. Se me dan mucho mejor preguntas como estas:`]] },
 };
 
+const AGAIN = { en: [`Like I said, but from another angle:`, `Quick recap, since you asked again:`],
+                es: [`Como te decía, pero visto de otra forma:`, `Te lo resumo otra vez:`] };
+const YOU_NOTE = { en: `Small note: I'm DANI, his assistant, not Daniel himself. But here's the answer:`,
+                   es: `Un apunte: soy DANI, su asistente, no Daniel. Pero te respondo:` };
+
+const FACTS = {
+  en: [`His IMC Prosperity team was called Tomato Cartel. They still made the final.`,
+       `In the last round of IMC Prosperity, the smartest move was not trading. He tested ten products and kept only four; the other six didn't survive realistic trading costs.`,
+       `This chat has no AI model behind it. It's a few hundred lines of JavaScript Daniel made, which is why I'm great on Daniel and useless at everything else.`,
+       `He plays fantasy NBA even though soccer is the only sport he really follows. For LaLiga Fantasy, though, he built an actual model.`,
+       `His fantasy model once treated injured players as if they'd been benched. He caught it himself, and now games missed through injury count much less.`,
+       `InvestCircles refuses to make up reasons why a stock moved. If no cause is confirmed, it says so.`,
+       `His running plans go straight from a tool he built to his watch. The tool's main rule: never quietly change the numbers.`,
+       `While checking a photo for the academy's website, the "beach" turned out to be a different beach. Now every photo there needs a licence and a verified location.`],
+  es: [`Su equipo de IMC Prosperity se llamaba Tomato Cartel. Aun así llegaron a la final.`,
+       `En la última ronda de IMC Prosperity, lo más listo fue no operar. Probó diez productos y se quedó solo con cuatro; los otros seis no aguantaban los costes reales.`,
+       `Detrás de este chat no hay ningún modelo de IA. Son unos cientos de líneas de JavaScript que hizo Daniel, por eso sé mucho de él y nada de lo demás.`,
+       `Juega al fantasy de la NBA aunque el fútbol es el único deporte que sigue. Eso sí, para LaLiga Fantasy se hizo un modelo de verdad.`,
+       `Su modelo de fantasy trataba a los lesionados como si fueran suplentes. Lo pilló él mismo, y ahora los partidos perdidos por lesión cuentan mucho menos.`,
+       `InvestCircles se niega a inventarse por qué se movió una acción. Si no hay una causa confirmada, lo dice.`,
+       `Sus planes de carrera van directos de una herramienta que hizo él a su reloj. La regla principal: nunca cambiarle los números a escondidas.`,
+       `Revisando una foto para la web de la academia, la "playa" resultó ser otra playa. Desde entonces cada foto necesita licencia y el sitio comprobado.`],
+  done: { en: `That's all my fun facts. Daniel's better at these in person.`, es: `Se me acabaron los datos curiosos. En persona Daniel los cuenta mejor.` },
+  more: { en: `Want another one?`, es: `¿Quieres otro?` },
+};
+
+/* ================================================================== projects: what, why, how, his part, lessons, link */
 const P = {
   investcircles: {
-    name: 'InvestCircles',
+    name: 'InvestCircles', chip: { en: 'Tell me about InvestCircles', es: 'Háblame de InvestCircles' },
     overview: {
-      en: [`InvestCircles is Daniel's own idea. It's an app where you keep track of your investments and talk about them with friends in small private groups.`,
-           `The twist is privacy: you choose what each group sees. Maybe they can see which stocks you hold, but not how much money is in them.`,
-           `It works on the web and on iPhone, and it's live at ${a(L.ic, 'investcircles.com')}.`],
-      es: [`InvestCircles es idea de Daniel. Es una app en la que sigues tus inversiones y las comentas con amigos en grupos privados pequeños.`,
-           `Lo especial es la privacidad: tú eliges qué ve cada grupo. Por ejemplo, que vean en qué acciones estás pero no cuánto dinero tienes.`,
-           `Funciona en web y en iPhone, y está publicada en ${a(L.ic, 'investcircles.com')}.`] },
-    stack: { en: [`Next.js and TypeScript, with Supabase for the database and logins, plus an iOS version. AI coding tools wrote a good part of the code; the product decisions, reviews and testing were his.`],
-             es: [`Next.js y TypeScript, con Supabase para la base de datos y los inicios de sesión, y una versión para iOS. Las herramientas de IA escribieron buena parte del código; las decisiones de producto, las revisiones y las pruebas fueron suyas.`] },
-    live: { en: [`Yes, it's live at ${a(L.ic, 'investcircles.com')}. The full story with screenshots and a demo video is in ${a(L.icCase, 'the case study')}.`],
-            es: [`Sí, está en ${a(L.ic, 'investcircles.com')}. La historia completa, con capturas y un vídeo, está en ${a(L.icCase, 'el estudio de caso')}.`] },
-    role: { en: [`Pretty much everything except typing every line. The idea, the rules for how it behaves, what stays private, deciding when something was good enough to ship, and the testing. AI tools wrote much of the code under his direction.`],
-            es: [`Casi todo menos escribir cada línea. La idea, las reglas de cómo se comporta, qué queda privado, decidir cuándo algo estaba listo para publicarse y las pruebas. Las herramientas de IA escribieron buena parte del código siguiendo sus indicaciones.`] },
-    why: { en: [`Broker apps show your trades but don't help you understand them, and social investing apps push you to show everything to everyone. He wanted something in between: talk about investing with people you trust, and keep the numbers private if you want.`],
-           es: [`Las apps de bróker enseñan tus operaciones pero no te ayudan a entenderlas, y las de inversión social te empujan a enseñarlo todo a todo el mundo. Él quería algo intermedio: hablar de inversiones con gente de confianza y guardarte los números si quieres.`] },
-    learn: { en: [`That privacy rules get tricky fast. Every screen has to respect what each person chose to share, and that's easy to get wrong. So he wrote the rules down before building anything, and tested against them.`],
-             es: [`Que las reglas de privacidad se complican rápido. Cada pantalla tiene que respetar lo que cada persona eligió compartir, y es fácil equivocarse. Por eso escribió las reglas antes de construir nada y lo probó todo contra ellas.`] },
+      en: [`InvestCircles is Daniel's own idea: one place to track your investments and talk about them with friends, in small private groups instead of a public feed.`,
+           `The interesting part is privacy. For each group you choose what they see: your holdings, your percentages, the actual money, or nothing. And that rule lives in the database, not just on the screen.`,
+           `The web app is live at ${a(L.ic, 'investcircles.com')}. The iPhone version is built and tested but isn't in the App Store yet.`],
+      es: [`InvestCircles es idea de Daniel: un sitio para seguir tus inversiones y comentarlas con amigos, en grupos privados pequeños en vez de un muro público.`,
+           `Lo interesante es la privacidad. Para cada grupo eliges qué ve: tus posiciones, tus porcentajes, el dinero de verdad o nada. Y esa regla vive en la base de datos, no solo en la pantalla.`,
+           `La web está publicada en ${a(L.ic, 'investcircles.com')}. La versión de iPhone está hecha y probada, pero todavía no está en la App Store.`] },
+    stack: {
+      en: [`Next.js 16, React 19 and TypeScript for the app. Supabase for the database, logins, realtime chat and scheduled jobs. Capacitor wraps it as an iPhone app.`,
+           `For checks: 194 automated tests, Playwright running real journeys in Chrome and iPhone Safari, and a clean dependency audit. AI tools wrote a lot of the code; he reviewed and tested it.`],
+      es: [`Next.js 16, React 19 y TypeScript para la app. Supabase para la base de datos, los inicios de sesión, el chat en tiempo real y las tareas programadas. Capacitor la empaqueta como app de iPhone.`,
+           `Para comprobarla: 194 pruebas automáticas, Playwright recorriendo la web en Chrome y en Safari de iPhone, y una auditoría de dependencias limpia. La IA escribió buena parte del código; él lo revisó y lo probó.`] },
+    live: {
+      en: [`Yes, the web app is at ${a(L.ic, 'investcircles.com')}. The iPhone app runs but isn't in the App Store. ${a(L.icCase, 'The case study')} has screenshots and a demo video made with a fake demo account, so no real money shows up.`],
+      es: [`Sí, la web está en ${a(L.ic, 'investcircles.com')}. La app de iPhone funciona, pero no está en la App Store. En ${a(L.icCase, 'el estudio de caso')} hay capturas y un vídeo hechos con una cuenta de prueba, así que no sale dinero real.`] },
+    role: {
+      en: [`Everything except typing every line: the idea, how each screen should behave, what stays private, how to handle messy broker data, and when a version was good enough to ship. AI coding tools did a big part of the building under his direction, and the write-up says so.`],
+      es: [`Todo menos teclear cada línea: la idea, cómo se comporta cada pantalla, qué queda privado, cómo tratar los datos desordenados de los brókers y cuándo una versión estaba lista. Las herramientas de IA hicieron buena parte de la construcción siguiendo sus indicaciones, y el estudio de caso lo dice.`] },
+    why: {
+      en: [`Broker apps record your trades well, but you're on your own connecting them to earnings, news and what's actually going on. And social investing apps want you to show everything to everyone.`,
+           `He wanted the middle: talk about investing with people you trust, and keep the numbers private if you want.`],
+      es: [`Las apps de bróker registran bien tus operaciones, pero te dejan solo para relacionarlas con resultados, noticias y lo que está pasando. Y las de inversión social quieren que lo enseñes todo a todo el mundo.`,
+           `Él quería el punto medio: hablar de inversiones con gente de confianza y guardarte los números si quieres.`] },
+    learn: {
+      en: [`Two big ones. First, privacy has to be a rule in the data, not a setting on the screen. Hiding a number visually doesn't protect it.`,
+           `Second, don't invent stories. If a stock moves and there's no confirmed reason, the app says so instead of guessing. "No clear cause" beats a confident explanation that's wrong.`],
+      es: [`Dos importantes. La primera, que la privacidad tiene que ser una regla en los datos, no un ajuste en la pantalla. Ocultar un número a la vista no lo protege.`,
+           `La segunda, no inventarse historias. Si una acción se mueve y no hay un motivo confirmado, la app lo dice en vez de adivinar. "Sin causa clara" es mejor que una explicación segura y equivocada.`] },
   },
   tenerife: {
-    name: 'Tenerife Next Academy',
+    name: 'Tenerife Next Academy', chip: { en: 'What about Tenerife Next Academy?', es: '¿Y Tenerife Next Academy?' },
     overview: {
       en: [`Tenerife Next Academy organises football training trips to Tenerife for teams, academies and university programs.`,
-           `Daniel built their website, in English and Spanish, and he still looks after it. It's live at ${a(L.tn, 'tenerifenextacademy.com')}.`],
-      es: [`Tenerife Next Academy organiza estancias de entrenamiento de fútbol en Tenerife para equipos, academias y universidades.`,
-           `Daniel hizo su web, en inglés y español, y la sigue llevando él. Está en ${a(L.tn, 'tenerifenextacademy.com')}.`] },
-    stack: { en: [`Next.js and TypeScript, news written in MDX, a contact form that sends email through Resend, and Vercel for hosting and analytics.`],
-             es: [`Next.js y TypeScript, noticias escritas en MDX, un formulario de contacto que envía correos con Resend y Vercel para el alojamiento y la analítica.`] },
-    live: { en: [`Yes: ${a(L.tn, 'tenerifenextacademy.com')}. There's also ${a(L.tnCase, 'a case study')} on how it was made.`],
-            es: [`Sí: ${a(L.tn, 'tenerifenextacademy.com')}. También hay ${a(L.tnCase, 'un estudio de caso')} de cómo se hizo.`] },
-    role: { en: [`He took what the academy wanted to say and turned it into a site people can actually use: facilities, accommodation, past trips and a contact form, in two languages. He built it with AI coding tools and still handles the updates and fixes.`],
-            es: [`Cogió lo que la academia quería contar y lo convirtió en una web que la gente usa de verdad: instalaciones, alojamiento, viajes anteriores y un formulario de contacto, en dos idiomas. La construyó con herramientas de IA y sigue encargándose de los cambios y arreglos.`] },
-    why: { en: [`They needed more than a one-page flyer. Coaches, players and parents all want different things, so the site takes each of them from "what is this?" to sending an enquiry.`],
-           es: [`Necesitaban algo más que un folleto de una página. Entrenadores, jugadores y padres buscan cosas distintas, así que la web lleva a cada uno desde "¿esto qué es?" hasta mandar una consulta.`] },
-    learn: { en: [`Working for a real client is different from a class project. The content changes, people want things yesterday, and the site has to keep working long after launch.`],
-             es: [`Trabajar para un cliente real no se parece a un trabajo de clase. El contenido cambia, todo corre prisa y la web tiene que seguir funcionando mucho después de publicarla.`] },
-  },
-  cisco: {
-    name: 'Campus network',
-    overview: {
-      en: [`This one was for a networking course in December 2025. Daniel designed the full network for a made-up university with four buildings, in Cisco Packet Tracer.`,
-           `About 520 connections, split into nine separate networks (VLANs) for staff, teachers, students, the library, dorms, servers, management, guests and phones. Then he tested that everything could reach what it should, and nothing more.`],
-      es: [`Este fue para una asignatura de redes, en diciembre de 2025. Daniel diseñó la red completa de una universidad inventada con cuatro edificios, en Cisco Packet Tracer.`,
-           `Unas 520 conexiones, separadas en nueve redes (VLAN): administración, profesores, estudiantes, biblioteca, residencia, servidores, gestión, invitados y teléfonos. Después comprobó que cada uno llegaba a lo que tenía que llegar, y a nada más.`] },
-    stack: { en: [`Cisco Packet Tracer and Cisco IOS: VLANs, trunk links, DHCP and routing between the networks, all on a 10.20.0.0/20 address plan.`],
-             es: [`Cisco Packet Tracer y Cisco IOS: VLAN, enlaces troncales, DHCP y enrutamiento entre redes, todo sobre un plan de direcciones 10.20.0.0/20.`] },
-    live: { en: [`It's a simulation, so there's nothing to visit, but ${a(L.cisco, 'the case study')} has the diagrams, the address plan and the test results.`],
-            es: [`Es una simulación, así que no hay nada que visitar, pero en ${a(L.cisco, 'el estudio de caso')} están los diagramas, el plan de direcciones y las pruebas.`] },
-    role: { en: [`It was a solo project, so all of it: the plan, the configuration and the testing.`],
-            es: [`Era individual, así que todo: el plan, la configuración y las pruebas.`] },
-    why: { en: [`The brief was one network that keeps very different groups apart, like students and admin staff, while still letting them share what they need.`],
-           es: [`El encargo era una sola red que separe grupos muy distintos, como estudiantes y administración, y que aun así puedan compartir lo que necesitan.`] },
-    learn: { en: [`Plan the addresses before touching a single device. Students got a bigger block than everyone else because there are far more of them.`],
-             es: [`Que hay que planear las direcciones antes de tocar ningún equipo. Los estudiantes se llevaron un bloque más grande porque son muchos más.`] },
+           `Daniel built their website: what a trip includes, the facilities (natural-grass pitches, a 50-metre pool, a gym and recovery areas), accommodation, past trips, and a contact form that asks for your squad, dates and goals. All in English and Spanish.`,
+           `It's live at ${a(L.tn, 'tenerifenextacademy.com')} and he still looks after it. His latest addition is a news page that updates itself every hour with the island's weather and football headlines.`],
+      es: [`Tenerife Next Academy organiza estancias de entrenamiento de fútbol en Tenerife para equipos, academias y programas universitarios.`,
+           `Daniel hizo su web: qué incluye una estancia, las instalaciones (campos de césped natural, piscina de 50 metros, gimnasio y zona de recuperación), el alojamiento, viajes anteriores y un formulario que pide plantilla, fechas y objetivos. Todo en inglés y en español.`,
+           `Está en ${a(L.tn, 'tenerifenextacademy.com')} y la sigue llevando él. Lo último que ha añadido es una página de noticias que se actualiza sola cada hora con el tiempo de la isla y titulares de fútbol.`] },
+    stack: {
+      en: [`Next.js and TypeScript with Tailwind, news written in MDX, a contact form that sends email through Resend, and Vercel for hosting, analytics and speed monitoring.`,
+           `Plus the boring-but-important pages: privacy, cookies, terms and a sitemap.`],
+      es: [`Next.js y TypeScript con Tailwind, noticias escritas en MDX, un formulario que envía correos con Resend y Vercel para el alojamiento, la analítica y la velocidad.`,
+           `Y las páginas aburridas pero importantes: privacidad, cookies, condiciones y mapa del sitio.`] },
+    live: {
+      en: [`Yes: ${a(L.tn, 'tenerifenextacademy.com')}. And ${a(L.tnCase, 'the case study')} explains how it was made.`],
+      es: [`Sí: ${a(L.tn, 'tenerifenextacademy.com')}. Y ${a(L.tnCase, 'el estudio de caso')} cuenta cómo se hizo.`] },
+    role: {
+      en: [`He took what the academy wanted to say and turned it into a site people actually use: the structure, the content, the design calls, building it with AI coding tools, testing and fixes. When the founder sends a list of changes, he's the one who ships them.`],
+      es: [`Cogió lo que la academia quería contar y lo convirtió en una web que la gente usa de verdad: la estructura, el contenido, las decisiones de diseño, construirla con IA, probarla y arreglarla. Cuando el fundador le manda una lista de cambios, es él quien los publica.`] },
+    why: {
+      en: [`A one-page flyer wasn't enough. Coaches want facilities and schedules, parents want accommodation and safety, players want to see past trips. The site takes each of them from "what is this?" to sending a proper enquiry.`],
+      es: [`Un folleto de una página no bastaba. Los entrenadores quieren instalaciones y horarios, los padres alojamiento y seguridad, los jugadores ver viajes anteriores. La web lleva a cada uno desde "¿esto qué es?" hasta mandar una consulta en condiciones.`] },
+    learn: {
+      en: [`A real client isn't a class project: the content changes, feedback comes in batches, and the site has to keep working long after launch.`,
+           `Also, check your photos. One labelled as a certain beach turned out to be a different one. Now every photo needs a licence and a verified location.`],
+      es: [`Un cliente real no es un trabajo de clase: el contenido cambia, los comentarios llegan por tandas y la web tiene que seguir funcionando mucho después de publicarla.`,
+           `Y revisa las fotos. Una que decía ser cierta playa resultó ser otra. Ahora cada foto necesita licencia y el sitio comprobado.`] },
   },
   imc: {
-    name: 'IMC Prosperity 4',
+    name: 'IMC Prosperity 4', chip: { en: 'What was IMC Prosperity?', es: '¿Qué fue IMC Prosperity?' },
     overview: {
-      en: [`IMC Prosperity is a worldwide trading competition run by IMC. In the 2026 edition, Prosperity 4, Daniel wrote trading algorithms in Python across five rounds.`,
-           `He made the final and finished #750 out of 18,803 teams, which is the top 4%.`],
-      es: [`IMC Prosperity es una competición mundial de trading organizada por IMC. En la edición de 2026, Prosperity 4, Daniel escribió algoritmos de trading en Python durante cinco rondas.`,
-           `Llegó a la final y quedó 750 de 18.803 equipos, es decir, en el 4 % mejor.`] },
-    stack: { en: [`Python for the algorithms, plus a lot of backtesting: replaying past market data to see how a strategy would have done.`],
-             es: [`Python para los algoritmos y muchísimo backtesting: repetir datos de mercado pasados para ver cómo le habría ido a una estrategia.`] },
-    live: { en: [`It was a competition, so there's nothing to visit, but ${a(L.imc, 'the case study')} goes through every round.`],
-            es: [`Era una competición, así que no hay nada que visitar, pero ${a(L.imc, 'el estudio de caso')} repasa cada ronda.`] },
-    role: { en: [`He researched strategies, coded them, tested them and decided which ones were safe enough to submit. The write-up is clear that AI tools helped a lot with the code.`],
-            es: [`Investigó estrategias, las programó, las probó y decidió cuáles eran lo bastante fiables para enviarlas. En su explicación deja claro que las herramientas de IA ayudaron mucho con el código.`] },
-    why: { en: [`He wanted to see how he'd do against people from all over the world, on something hard where the score doesn't lie.`],
-           es: [`Quería ver qué tal le iba contra gente de todo el mundo, en algo difícil donde la puntuación no engaña.`] },
-    learn: { en: [`The big one: a backtest that looks amazing doesn't mean much. His local tests often promised far more than the real results, and that's what led to ${a(L.pf, 'prosperity-fidelity')}.`],
-             es: [`La más importante: un backtest espectacular no significa gran cosa. Sus pruebas en local prometían mucho más que los resultados reales, y de ahí salió ${a(L.pf, 'prosperity-fidelity')}.`] },
+      en: [`IMC Prosperity is a trading competition run by IMC, the trading firm. In Prosperity 4, in 2026, Daniel's team, Tomato Cartel, wrote Python trading algorithms across five rounds of a simulated market.`,
+           `They made the final: #750 out of 18,803 teams, the top 4%.`],
+      es: [`IMC Prosperity es una competición de trading organizada por IMC, la empresa de trading. En Prosperity 4, en 2026, el equipo de Daniel, Tomato Cartel, escribió algoritmos de trading en Python durante cinco rondas de un mercado simulado.`,
+           `Llegaron a la final: puesto 750 de 18.803 equipos, el 4 % mejor.`] },
+    stack: {
+      en: [`Python for the algorithms, plus a lot of backtesting. The rounds went from simple market making to options: Black–Scholes, implied volatility and spreads by round four.`],
+      es: [`Python para los algoritmos y muchísimo backtesting. Las rondas fueron de hacer mercado sencillo a opciones: Black–Scholes, volatilidad implícita y spreads en la cuarta ronda.`] },
+    live: {
+      en: [`Nothing to visit, since it was a competition, but ${a(L.imc, 'the case study')} goes round by round, with the official results.`],
+      es: [`No hay nada que visitar porque era una competición, pero ${a(L.imc, 'el estudio de caso')} va ronda a ronda, con los resultados oficiales.`] },
+    role: {
+      en: [`He worked on strategy research, the Python code (with a lot of help from AI tools), and above all the testing: replaying ideas on the data, checking whether gains survived trading costs, and comparing local results with the official ones.`],
+      es: [`Trabajó en investigar estrategias, en el código en Python (con mucha ayuda de la IA) y sobre todo en las pruebas: repetir ideas sobre los datos, comprobar si las ganancias aguantaban los costes y comparar los resultados en local con los oficiales.`] },
+    why: {
+      en: [`To see how he'd do against people from all over the world on something hard, where the score doesn't care how good your slides are.`],
+      es: [`Para ver qué tal le iba contra gente de todo el mundo en algo difícil, donde a la puntuación le da igual lo bonitas que sean tus diapositivas.`] },
+    learn: {
+      en: [`That a great backtest proves very little. In round three his local test said 169,490; the official result was 67,136.`,
+           `And that "don't trade" can be the right answer. In the final round he tested ten products and kept four; the other six didn't survive realistic costs. That gap between local and official is what led to ${a(L.pf, 'prosperity-fidelity')}.`],
+      es: [`Que un backtest espectacular demuestra muy poco. En la tercera ronda su prueba en local decía 169.490; el resultado oficial fue 67.136.`,
+           `Y que "no operar" puede ser la respuesta correcta. En la última ronda probó diez productos y se quedó con cuatro; los otros seis no aguantaban los costes reales. Esa diferencia entre local y oficial es lo que le llevó a ${a(L.pf, 'prosperity-fidelity')}.`] },
   },
   fidelity: {
-    name: 'prosperity-fidelity',
+    name: 'prosperity-fidelity', chip: { en: 'What is prosperity-fidelity?', es: '¿Qué es prosperity-fidelity?' },
     overview: {
-      en: [`${a(L.pf, 'prosperity-fidelity')} is a small open-source tool. You give it an official IMC Prosperity result, it replays the same algorithm in the community backtester, and it shows you where the two disagree.`,
-           `On his own rounds it landed within 0.4% of the official result in three out of four.`],
-      es: [`${a(L.pf, 'prosperity-fidelity')} es una herramienta open source pequeña. Le das un resultado oficial de IMC Prosperity, repite el mismo algoritmo en el backtester de la comunidad y te enseña dónde no coinciden.`,
-           `Con sus propias rondas se quedó a menos del 0,4 % del resultado oficial en tres de cuatro.`] },
-    stack: { en: [`Python, under the MIT license.`], es: [`Python, con licencia MIT.`] },
-    live: { en: [`The code is on GitHub: ${a(L.pf, 'prosperity-fidelity')}. He also sent ${a(L.prs, 'three fixes')} to the backtester most teams use.`],
-            es: [`El código está en GitHub: ${a(L.pf, 'prosperity-fidelity')}. También mandó ${a(L.prs, 'tres arreglos')} al backtester que usan casi todos los equipos.`] },
-    role: { en: [`He wrote it, and along the way found three bugs in the community backtester and sent pull requests to fix them.`],
-            es: [`La escribió él, y por el camino encontró tres fallos en el backtester de la comunidad y mandó pull requests para arreglarlos.`] },
-    why: { en: [`During the competition his local tests kept promising more than the real results. He wanted to measure that gap instead of guessing.`],
-           es: [`Durante la competición sus pruebas en local siempre prometían más que los resultados reales. Quería medir esa diferencia en vez de adivinarla.`] },
-    learn: { en: [`That fixing your own problem in the open can help other people too. The bugs he found affected every team using that backtester.`],
-             es: [`Que arreglar tu propio problema en abierto también ayuda a otros. Los fallos que encontró afectaban a todos los equipos que usaban ese backtester.`] },
+      en: [`${a(L.pf, 'prosperity-fidelity')} is a small open-source tool. You give it an official IMC Prosperity result, it replays the same algorithm on the same data in the community backtester, and it shows where the two disagree: profit, every fill, and the first moment your position differs.`,
+           `On his own rounds the gap was 0.1% in round one and zero in round four.`],
+      es: [`${a(L.pf, 'prosperity-fidelity')} es una herramienta open source pequeña. Le das un resultado oficial de IMC Prosperity, repite el mismo algoritmo con los mismos datos en el backtester de la comunidad y te enseña dónde no coinciden: beneficio, cada operación y el primer momento en que tu posición cambia.`,
+           `Con sus propias rondas la diferencia fue del 0,1 % en la primera y cero en la cuarta.`] },
+    stack: { en: [`Python, MIT license, installable with pip.`], es: [`Python, licencia MIT, se instala con pip.`] },
+    live: {
+      en: [`The code's on GitHub: ${a(L.pf, 'prosperity-fidelity')}. He also sent ${a(L.prs, 'three fixes')} to the backtester most teams use.`],
+      es: [`El código está en GitHub: ${a(L.pf, 'prosperity-fidelity')}. También mandó ${a(L.prs, 'tres arreglos')} al backtester que usan casi todos los equipos.`] },
+    role: {
+      en: [`He wrote it, and on the way found three problems in the community backtester and sent pull requests for them: wrong position limits for older rounds, a command-line fix, and a way to import official logs.`],
+      es: [`La escribió él, y por el camino encontró tres problemas en el backtester de la comunidad y mandó pull requests: límites de posición equivocados en rondas antiguas, un arreglo en la línea de comandos y una forma de importar los registros oficiales.`] },
+    why: {
+      en: [`During the competition his local tests kept promising more than the real results. He wanted to measure that gap instead of guessing.`],
+      es: [`Durante la competición sus pruebas en local siempre prometían más que los resultados reales. Quería medir esa diferencia en vez de adivinarla.`] },
+    learn: {
+      en: [`Small details change everything. Counting your own trades the wrong way made results look 1.6 to 3.8 times better than reality, and a default position limit of 50 instead of the official one wiped out up to 100% of the profit in replays.`],
+      es: [`Que los detalles pequeños lo cambian todo. Contar mal tus propias operaciones hacía que los resultados parecieran entre 1,6 y 3,8 veces mejores, y un límite de posición de 50 en vez del oficial se comía hasta el 100 % del beneficio.`] },
+  },
+  cisco: {
+    name: 'the campus network', chip: { en: 'Tell me about the campus network', es: 'Háblame de la red del campus' },
+    overview: {
+      en: [`For his Computer Networking course in December 2025, he designed the whole network for a made-up university with four buildings, in Cisco Packet Tracer.`,
+           `About 520 wired connections, split into nine separate networks (VLANs): admin, teachers, students, library, dorms, servers, management, guests and phones. Then he proved it worked with the switches' own output and ping tests between networks, with zero packet loss.`],
+      es: [`Para la asignatura de Redes, en diciembre de 2025, diseñó la red completa de una universidad inventada con cuatro edificios, en Cisco Packet Tracer.`,
+           `Unas 520 conexiones por cable, separadas en nueve redes (VLAN): administración, profesores, estudiantes, biblioteca, residencia, servidores, gestión, invitados y teléfonos. Después demostró que funcionaba con la salida de los propios switches y pruebas de ping entre redes, sin perder ni un paquete.`] },
+    stack: {
+      en: [`Cisco Packet Tracer and Cisco IOS: VLANs, 802.1Q trunks, DHCP pools and routing between VLANs, all on a 10.20.0.0/20 address plan with every gateway on .1.`],
+      es: [`Cisco Packet Tracer y Cisco IOS: VLAN, troncales 802.1Q, DHCP y enrutamiento entre VLAN, todo sobre un plan de direcciones 10.20.0.0/20 con cada puerta de enlace en .1.`] },
+    live: {
+      en: [`It's a simulation, so there's nothing to visit, but ${a(L.cisco, 'the case study')} has the diagrams, the address plan and the test results.`],
+      es: [`Es una simulación, así que no hay nada que visitar, pero en ${a(L.cisco, 'el estudio de caso')} están los diagramas, el plan de direcciones y las pruebas.`] },
+    role: { en: [`Solo project, so all of it: sizing, the address plan, configuration and testing.`],
+            es: [`Era individual, así que todo: el dimensionado, el plan de direcciones, la configuración y las pruebas.`] },
+    why: {
+      en: [`The brief: one network that keeps very different groups apart, like students and admin staff or guests and servers, while still letting them reach what they share.`],
+      es: [`El encargo: una sola red que separe grupos muy distintos, como estudiantes y administración o invitados y servidores, y que aun así lleguen a lo que comparten.`] },
+    learn: {
+      en: [`Plan the addresses before touching a device. Students got a bigger block (a /23) because there are more of them.`,
+           `And be honest about scope: firewalls, access lists and redundancy are listed as next steps, not claimed as done.`],
+      es: [`Que hay que planear las direcciones antes de tocar ningún equipo. Los estudiantes se llevaron un bloque más grande (un /23) porque son más.`,
+           `Y ser sincero con el alcance: cortafuegos, listas de acceso y redundancia aparecen como siguientes pasos, no como hechos.`] },
+  },
+  atlas: {
+    name: 'ATLAS', chip: { en: 'What is ATLAS?', es: '¿Qué es ATLAS?' },
+    overview: {
+      en: [`ATLAS is a personal running coach he built for himself. It plans his training for the marathon and sends each workout straight to his Garmin watch.`,
+           `It's private, just for him, but it's the reason his training plan is more than a note on his phone.`],
+      es: [`ATLAS es un entrenador personal de carrera que se hizo para él. Le planifica los entrenos para el maratón y manda cada sesión directamente a su reloj Garmin.`,
+           `Es privado, solo para él, pero gracias a eso su plan es algo más que una nota en el móvil.`] },
+    stack: { en: [`Python scripts that talk to Garmin Connect. It writes the plan, shows him the week first, and only then publishes it to the watch.`],
+             es: [`Scripts en Python que hablan con Garmin Connect. Escribe el plan, le enseña primero la semana y solo entonces lo publica en el reloj.`] },
+    live: { en: [`It's private, so there's nothing to visit.`], es: [`Es privado, así que no hay nada que visitar.`] },
+    role: { en: [`His idea and his rules, built with AI coding tools like everything else.`], es: [`Idea suya y reglas suyas, construido con IA como todo lo demás.`] },
+    why: {
+      en: [`He wanted a plan that follows his goals exactly. His rule for it: build the session he asks for, warn him once if it's risky, and never quietly change the numbers.`],
+      es: [`Quería un plan que siguiera sus objetivos al pie de la letra. Su regla: montar la sesión que pide, avisarle una vez si es arriesgada y nunca cambiarle los números a escondidas.`] },
+    learn: {
+      en: [`Goals need checkpoints. The plan gets recalibrated after every test run instead of pretending the original targets are still right.`],
+      es: [`Que los objetivos necesitan controles. El plan se reajusta después de cada test en vez de fingir que los objetivos iniciales siguen valiendo.`] },
+  },
+  fantasy: {
+    name: 'Fantasy Quant Lab', chip: { en: 'What about the fantasy model?', es: '¿Y el modelo de fantasy?' },
+    overview: {
+      en: [`Fantasy Quant Lab is his model for LaLiga Fantasy, which he plays with friends from Carroll. It predicts how many points each player will score, using official lineups and match events, so he can pick his team and decide who to buy.`,
+           `His goal is the league title, not just winning a single week, and the model is built around that.`],
+      es: [`Fantasy Quant Lab es su modelo para LaLiga Fantasy, que juega con amigos de Carroll. Predice cuántos puntos va a sacar cada jugador con las alineaciones y los eventos oficiales de los partidos, para elegir equipo y decidir a quién fichar.`,
+           `Su objetivo es ganar la liga, no solo una jornada, y el modelo está pensado para eso.`] },
+    stack: { en: [`Python, with official LaLiga lineup and match data. Models are compared on squared error and bias, not average error.`],
+             es: [`Python, con datos oficiales de alineaciones y partidos de LaLiga. Los modelos se comparan por error cuadrático y sesgo, no por error medio.`] },
+    live: { en: [`It's private, just for his league.`], es: [`Es privado, solo para su liga.`] },
+    role: { en: [`His idea, his league and his corrections. AI tools did much of the coding.`], es: [`Idea suya, liga suya y correcciones suyas. La IA hizo buena parte del código.`] },
+    why: {
+      en: [`In fantasy football the hard part is knowing who will actually play. He wanted a number instead of a hunch.`],
+      es: [`En el fantasy lo difícil es saber quién va a jugar de verdad. Quería un número en vez de una corazonada.`] },
+    learn: {
+      en: [`Pick carefully how you judge a model. Most players score zero most weeks, so a model judged on average error learns to predict low and underrates the stars. Squared error fixed that.`,
+           `And he corrected it himself: it was treating injured players like benched ones. Now games missed through injury count much less.`],
+      es: [`Que hay que elegir bien cómo juzgas un modelo. Casi todos los jugadores sacan cero casi todas las semanas, así que un modelo juzgado por error medio aprende a predecir bajo e infravalora a las estrellas. El error cuadrático lo arregló.`,
+           `Y lo corrigió él mismo: trataba a los lesionados como si fueran suplentes. Ahora los partidos perdidos por lesión cuentan mucho menos.`] },
+  },
+  dani: {
+    name: 'this chat', chip: { en: 'How does this chat work?', es: '¿Cómo funciona este chat?' },
+    overview: {
+      en: [`That's me! I'm a chat Daniel built for his site, with no AI model behind me: just a few hundred lines of JavaScript running in your browser.`,
+           `I score what you type against what Daniel wrote, cope with typos, and remember the topic, so "can I see it?" knows what "it" is.`],
+      es: [`¡Ese soy yo! Soy un chat que Daniel hizo para su web, sin ningún modelo de IA detrás: unos cientos de líneas de JavaScript funcionando en tu navegador.`,
+           `Puntúo lo que escribes contra lo que Daniel ha escrito, aguanto las erratas y me acuerdo del tema, así que "¿se puede ver?" sabe a qué te refieres.`] },
+    stack: { en: [`Plain HTML, CSS and JavaScript on GitHub Pages. No framework, no server, no API key.`],
+             es: [`HTML, CSS y JavaScript a pelo en GitHub Pages. Sin framework, sin servidor y sin clave de API.`] },
+    live: { en: [`You're in it. There's also a ${a(L.term, 'terminal version')} if you like a black screen.`],
+            es: [`Ya estás dentro. También hay una ${a(L.term, 'versión de terminal')} si te van las pantallas negras.`] },
+    role: {
+      en: [`Daniel decided what I know and how I should sound, and built me with Claude Code. He also sent me back for a rewrite when my answers sounded like an NPC.`],
+      es: [`Daniel decidió qué sé y cómo tengo que sonar, y me construyó con Claude Code. También me mandó rehacer cuando mis respuestas sonaban a NPC.`] },
+    why: {
+      en: [`He wanted visitors to ask instead of scroll, without paying per message or sending what you type anywhere. And he didn't want a bot that makes things up: I can only say what he wrote.`],
+      es: [`Quería que la gente preguntara en vez de hacer scroll, sin pagar por mensaje ni mandar lo que escribes a ningún sitio. Y no quería un bot que se inventara cosas: solo puedo decir lo que él escribió.`] },
+    learn: {
+      en: [`Sounding natural is harder than sounding smart. Most of the work went into the writing, not the code.`],
+      es: [`Que sonar natural es más difícil que sonar listo. Casi todo el trabajo fue escribir, no programar.`] },
   },
 };
+const ORDER = ['investcircles', 'tenerife', 'imc', 'fidelity', 'cisco', 'atlas', 'fantasy', 'dani'];
 
 /* ================================================================== understanding */
 const TOPICS = {
   investcircles: ['investcircles', 'invest circles', 'investcircle', 'circles', 'circle', 'portfolio app', 'investing app', 'investment app', 'fintech', 'app'],
-  tenerife: ['tenerife', 'tenerife next academy', 'next academy', 'academy', 'football', 'soccer', 'futbol', 'academia', 'tna'],
-  cisco: ['cisco', 'network', 'networking', 'vlan', 'packet tracer', 'packet', 'campus', 'red', 'redes', 'router', 'subnet', 'dhcp'],
-  imc: ['imc', 'prosperity', 'prosperity 4', 'trading', 'competition', 'competicion', 'algorithm', 'algoritmo', 'quant', 'ranking', 'finalist', 'finalista'],
+  tenerife: ['tenerife', 'tenerife next academy', 'next academy', 'academy', 'football academy', 'soccer academy', 'academia', 'tna'],
+  cisco: ['cisco', 'network', 'networking', 'vlan', 'packet tracer', 'packet', 'campus', 'campus network', 'red', 'redes', 'router', 'subnet', 'dhcp'],
+  imc: ['imc', 'prosperity', 'prosperity 4', 'trading', 'competition', 'competicion', 'algorithm', 'algoritmo', 'quant', 'ranking', 'finalist', 'finalista', 'tomato cartel'],
   fidelity: ['prosperity-fidelity', 'fidelity', 'open source', 'open-source', 'opensource', 'pull request', 'pull', 'pr', 'prs', 'contribution', 'backtester'],
+  atlas: ['atlas', 'garmin', 'running coach', 'coaching assistant', 'training plan', 'coach app', 'plan de entrenamiento', 'entrenador'],
+  fantasy: ['fantasy quant lab', 'fantasy quant', 'fantasy', 'laliga fantasy', 'fantasy football', 'fantasy league', 'fantasy model', 'modelo de fantasy', 'liga fantasy', 'laliga'],
+  dani: ['this site', 'this website', 'this chat', 'this page', 'this bot', 'how do you work', 'how were you made', 'how were you built', 'how are you built', 'your code',
+         'built you', 'made you', 'como funcionas', 'esta web', 'este chat', 'esta pagina', 'como te hizo', 'como estas hecho', 'quien te hizo'],
 };
 const ATTRS = {
-  stack: ['stack', 'tech', 'technology', 'built with', 'made with', 'built in', 'written in', 'framework', 'tools did he use', 'con que', 'hecho con', 'tecnologia', 'lenguaje', 'herramientas', 'que usa', 'que uso', 'did he use', 'what did he use', 'que utilizo'],
-  live: ['live', 'link', 'url', 'see it', 'try it', 'visit', 'online', 'is it up', 'demo', 'enlace', 'verlo', 'ver', 'probar', 'publicado', 'publicada', 'se puede ver', 'esta online'],
+  stack: ['stack', 'tech', 'technology', 'built with', 'made with', 'built in', 'written in', 'framework', 'tools did he use', 'did he use', 'what did he use',
+          'con que', 'hecho con', 'tecnologia', 'lenguaje', 'herramientas', 'que usa', 'que uso', 'que utilizo'],
+  live: ['live', 'link', 'url', 'see it', 'try it', 'visit', 'online', 'is it up', 'public', 'is it public', 'private', 'publico', 'privado', 'demo', 'enlace', 'verlo', 'ver', 'probar', 'publicado', 'publicada', 'se puede ver', 'esta online'],
   role: ['his part', 'his role', 'what did he do', 'responsible', 'alone', 'team', 'su papel', 'que hizo', 'hizo el', 'en equipo', 'su parte'],
   why: ['why', 'why build', 'why did he', 'purpose', 'problem', 'idea', 'reason', 'motivation', 'por que', 'para que', 'problema', 'motivo'],
   learn: ['learn', 'learned', 'learnt', 'lesson', 'hard', 'hardest', 'difficult', 'challenge', 'mistake', 'aprendio', 'aprender', 'dificil', 'reto', 'leccion'],
-  more: ['more', 'tell me more', 'details', 'detail', 'explain', 'go on', 'elaborate', 'mas', 'cuentame mas', 'detalles', 'sigue', 'explica'],
+  more: ['more', 'tell me more', 'details', 'detail', 'explain', 'go on', 'elaborate', 'continue', 'mas', 'cuentame mas', 'detalles', 'sigue', 'explica', 'que mas'],
+  all: ['everything', 'all about', 'deep dive', 'in detail', 'full story', 'tell me everything', 'todo sobre', 'a fondo', 'historia completa', 'cuentamelo todo', 'todo'],
 };
 const INTENTS = {   // order matters on ties: earlier wins
   private: ['where does he live', 'where does daniel live', 'where is he from', 'where is daniel from', 'where was he born', 'where he lives', 'where is he based',
             'how old', 'his age', 'date of birth', 'birthday', 'home address', 'phone number', 'girlfriend', 'boyfriend', 'married', 'salary', 'religion',
             'age', 'born', 'address', 'phone', 'nationality', 'hometown', 'country', 'live in', 'is he from', 'was he born', 'grew up',
+            'visa', 'sponsorship', 'sponsor', 'work authorization', 'authorized to work', 'green card', 'gpa', 'grades', 'grade point',
             'donde vive', 'de donde es', 'donde nacio', 'cuantos anos', 'que edad', 'su edad', 'fecha de nacimiento', 'cumpleanos', 'direccion', 'telefono',
-            'novia', 'novio', 'casado', 'sueldo', 'salario', 'nacionalidad', 'de que pais', 'edad', 'nacio', 'pais', 'vive en', 'es de donde', 'donde crecio'],
-  greet: ['hi', 'hello', 'hey', 'hola', 'buenas', 'sup', 'hiya', 'good morning', 'buenos dias', 'buenas tardes'],
-  howareyou: ['how are you', 'how r u', 'hows it going', 'how is it going', 'que tal', 'como estas', 'como va'],
-  bot: ['who are you', 'what are you', 'are you', 'are u', 'your name', 'who made you', 'who built you', 'quien eres', 'que eres', 'eres', 'te llamas', 'quien te hizo', 'eres real', 'de verdad', 'jarvis', 'chatgpt'],
+            'novia', 'novio', 'casado', 'sueldo', 'salario', 'nacionalidad', 'de que pais', 'edad', 'nacio', 'pais', 'vive en', 'es de donde', 'donde crecio',
+            'visado', 'permiso de trabajo', 'patrocinio', 'nota media', 'notas'],
+  greet: ['hi', 'hello', 'hey', 'hola', 'buenas', 'sup', 'hiya', 'good morning', 'good afternoon', 'good evening', 'buenos dias', 'buenas tardes', 'buenas noches'],
+  howareyou: ['how are you', 'how r u', 'hows it going', 'how is it going', 'how s it going', 'que tal', 'como estas', 'como va'],
+  bot: ['who are you', 'what are you', 'are you', 'are u', 'your name', 'quien eres', 'que eres', 'eres', 'te llamas', 'eres real', 'de verdad', 'jarvis', 'chatgpt', 'real ai', 'ia de verdad'],
   capabilities: ['what can you do', 'what can i ask', 'what do you know', 'help', 'que puedes hacer', 'que se puede preguntar', 'que sabes', 'ayuda'],
+  recruiter: ['i m a recruiter', 'im a recruiter', 'i am a recruiter', 'recruiter', 'recruiting', 'talent acquisition', 'hiring manager', 'we re hiring', 'we are hiring',
+              'soy reclutador', 'soy reclutadora', 'reclutador', 'reclutadora', 'recursos humanos', 'estamos contratando'],
+  student: ['i m a student', 'im a student', 'i am a student', 'soy estudiante', 'i m in college', 'i m at carroll'],
+  dev: ['i m a developer', 'i am a developer', 'im a developer', 'i m an engineer', 'i am an engineer', 'i m a dev', 'i m a programmer',
+        'soy desarrollador', 'soy desarrolladora', 'soy programador', 'soy programadora', 'soy ingeniero', 'soy ingeniera'],
   about: ['who is', 'who is daniel', 'about daniel', 'about him', 'tell me about him', 'what does he do', 'background', 'summary', 'introduce', 'profile', 'who',
-          'quien es', 'quien', 'sobre daniel', 'sobre el', 'resumen', 'perfil', 'a que se dedica', 'que hace daniel', 'que hace el', 'daniel', 'about', 'tell', 'sobre'],
+          'elevator pitch', 'in short', 'tldr', 'quien es', 'quien', 'sobre daniel', 'sobre el', 'resumen', 'perfil', 'a que se dedica', 'que hace daniel', 'que hace el',
+          'en resumen', 'daniel', 'about', 'tell', 'sobre'],
   projects: ['projects', 'project', 'built', 'build', 'made', 'portfolio', 'shipped', 'worked on', 'other projects', 'what has he built', 'what has he made',
-             'proyectos', 'proyecto', 'hecho', 'construido', 'que ha hecho', 'otros proyectos', 'trabajos'],
-  work: ['open to work', 'looking for', 'job', 'jobs', 'hire', 'hiring', 'internship', 'intern', 'available', 'availability', 'role', 'roles', 'position',
-         'opportunity', 'recruiter', 'employment', 'full time', 'full-time', 'trabajo', 'busca trabajo', 'contratar', 'practicas', 'disponible', 'empleo', 'puesto'],
-  contact: ['contact', 'reach', 'email', 'mail', 'linkedin', 'message him', 'get in touch', 'talk to him', 'talk to daniel', 'github',
-            'contacto', 'contactar', 'contacto', 'escribirle', 'correo', 'hablar con el'],
-  ai: ['ai', 'artificial intelligence', 'claude', 'gpt', 'llm', 'copilot', 'cursor', 'use ai', 'uses ai', 'ia', 'inteligencia artificial', 'con ia', 'usa la ia'],
+             'proyectos', 'proyecto', 'construido', 'que ha hecho', 'que ha construido', 'otros proyectos', 'trabajos'],
+  side: ['side projects', 'side project', 'personal projects', 'personal project', 'what else', 'for himself', 'just for himself', 'hobby projects',
+         'proyectos personales', 'proyecto personal', 'que mas ha hecho', 'por su cuenta', 'para el mismo'],
+  work: ['open to work', 'looking for', 'looking for a job', 'job', 'jobs', 'hire', 'internship', 'intern', 'available', 'availability', 'role', 'roles', 'position',
+         'opportunity', 'employment', 'full time', 'full-time', 'trabajo', 'busca trabajo', 'contratar', 'practicas', 'disponible', 'empleo', 'puesto', 'busca'],
+  contact: ['contact', 'reach', 'email', 'mail', 'linkedin', 'message him', 'get in touch', 'talk to him', 'talk to daniel', 'github', 'resume', 'cv', 'curriculum',
+            'contacto', 'contactar', 'escribirle', 'correo', 'hablar con el', 'le contacto'],
+  ai: ['ai', 'artificial intelligence', 'claude', 'claude code', 'gpt', 'llm', 'copilot', 'cursor', 'use ai', 'uses ai', 'with ai', 'ia', 'inteligencia artificial',
+       'con ia', 'usa la ia', 'usa ia'],
   skills: ['skills', 'skill', 'stack', 'tech', 'technologies', 'tools', 'python', 'typescript', 'javascript', 'sql', 'react', 'next.js', 'nextjs', 'supabase', 'vercel',
-           'code', 'coding', 'programming', 'habilidades', 'tecnologias', 'programa', 'programar', 'lenguajes de programacion'],
+           'code', 'coding', 'programming', 'habilidades', 'tecnologias', 'programa', 'programar', 'lenguajes de programacion', 'sabe hacer'],
   education: ['study', 'studies', 'studying', 'university', 'college', 'carroll', 'degree', 'major', 'graduate', 'graduation', 'class of', 'school', 'student',
-              'estudia', 'estudios', 'universidad', 'carrera', 'grado', 'se gradua', 'graduacion'],
+              'courses', 'classes', 'estudia', 'estudios', 'universidad', 'carrera', 'grado', 'se gradua', 'graduacion', 'asignaturas', 'clases'],
   languages: ['languages', 'language', 'speak', 'speaks', 'spanish', 'english', 'german', 'idiomas', 'idioma', 'habla', 'aleman', 'ingles', 'espanol'],
-  hobbies: ['for fun', 'do for fun', 'hobbies', 'hobby', 'fun', 'free time', 'spare time', 'sport', 'sports', 'ski', 'skiing', 'swim', 'swimming', 'triathlon', 'running', 'outside of work',
-            'weekend', 'deporte', 'deportes', 'esqui', 'natacion', 'nadar', 'triatlon', 'aficiones', 'tiempo libre'],
+  hobbies: ['for fun', 'do for fun', 'hobbies', 'hobby', 'fun', 'free time', 'spare time', 'sport', 'sports', 'ski', 'skiing', 'swim', 'swimming', 'swimmer',
+            'triathlon', 'outside of work', 'weekend', 'deporte', 'deportes', 'esqui', 'natacion', 'nadar', 'triatlon', 'aficiones', 'tiempo libre', 'fuera del trabajo'],
+  running: ['running', 'run', 'runs', 'runner', 'marathon', 'half marathon', '5k', '10k', 'pace', 'race', 'races', 'personal best', 'pb',
+            'correr', 'corre', 'maraton', 'media maraton', 'carrera a pie', 'carreras', 'marca', 'lo de correr'],
+  football: ['football', 'soccer', 'like football', 'like soccer', 'football fan', 'favorite team', 'favourite team', 'fantasy nba', 'nba', 'basketball', 'baseball',
+             'le gusta el futbol', 'futbol', 'equipo favorito', 'su equipo', 'baloncesto'],
   why: ['why should', 'why him', 'why daniel', 'why hire', 'should i hire', 'strengths', 'stand out', 'good at', 'best at', 'por que el', 'por que contratarle',
         'por que contratarlo', 'contratarle', 'contratarlo', 'destaca', 'puntos fuertes'],
-  thanks: ['thanks', 'thank you', 'thx', 'ty', 'cheers', 'gracias', 'genial', 'perfect', 'perfecto', 'great', 'cool', 'nice', 'awesome'],
+  weakness: ['weakness', 'weaknesses', 'weak', 'improve', 'improving', 'bad at', 'not good at', 'flaws', 'downside', 'punto debil', 'puntos debiles',
+             'debilidad', 'debilidades', 'mejorar', 'que le falta'],
+  howwork: ['how does he work', 'how he works', 'work style', 'workflow', 'process', 'approach', 'method', 'como trabaja', 'forma de trabajar', 'metodo', 'proceso'],
+  personality: ['what is he like', 'what s he like', 'whats he like', 'personality', 'what kind of person', 'like to work with', 'work with him', 'teammate', 'character',
+                'como es', 'como es el', 'personalidad', 'trabajar con el'],
+  goals: ['goals', 'goal', 'plans', 'future', 'what s next', 'whats next', 'ambition', 'dream', 'five years', 'objetivos', 'objetivo', 'planes', 'futuro', 'que sigue', 'metas', 'meta'],
+  favorite: ['favorite', 'favourite', 'best project', 'proudest', 'most proud', 'most impressive', 'coolest', 'your favorite', 'his best', 'is his best',
+             'mejor proyecto', 'favorito', 'favorita', 'mas orgulloso', 'el mejor'],
+  funfact: ['fun fact', 'fun facts', 'another fun fact', 'fact', 'something interesting', 'interesting', 'surprise me', 'random', 'tell me something',
+            'dato curioso', 'algo curioso', 'curiosidad', 'curiosidades', 'curioso', 'sorprendeme', 'dime algo', 'cuentame algo', 'otro dato'],
+  joke: ['joke', 'jokes', 'funny', 'make me laugh', 'chiste', 'chistes', 'hazme reir', 'gracioso'],
+  thanks: ['thanks', 'thank you', 'thx', 'ty', 'cheers', 'gracias', 'genial', 'perfect', 'perfecto', 'great', 'cool', 'nice', 'awesome', 'muchas gracias'],
   bye: ['bye', 'goodbye', 'see you', 'adios', 'chao', 'hasta luego', 'nos vemos'],
 };
-const LOW = new Set(['daniel', 'about', 'tell', 'sobre', 'who', 'quien', 'app', 'team', 'ver']);
+const LOW = new Set(['daniel', 'about', 'tell', 'sobre', 'who', 'quien', 'app', 'team', 'ver', 'fact', 'interesting', 'marca', 'busca', 'el mejor', 'todo', 'run']);
+const YES = new Set(['yes', 'yeah', 'yep', 'yup', 'sure', 'ok', 'okay', 'go on', 'go ahead', 'please', 'yes please', 'si', 'claro', 'vale', 'venga', 'dale', 'por favor', 'si por favor', 'another', 'otro', 'otra']);
+const NO = new Set(['no', 'nope', 'nah', 'no thanks', 'no thank you', 'no gracias', 'not now', 'ahora no']);
+const ACK = new Set(['good', 'fine', 'i m good', 'im good', 'i m fine', 'good thanks', 'good you', 'bien', 'muy bien', 'todo bien', 'bien y tu', 'genial y tu']);
+const SMALL = new Set(['greet', 'intro', 'howareyou', 'ack', 'nothanks', 'thanks', 'bye', 'unknown', 'lost']);
+const PERSON = new Set(['about', 'hobbies', 'education', 'languages', 'work', 'skills', 'running', 'football', 'goals', 'weakness', 'personality', 'howwork', 'ai', 'contact', 'why']);
+const AGAIN_OK = new Set(['about', 'projects', 'side', 'work', 'contact', 'ai', 'skills', 'education', 'languages', 'hobbies', 'running', 'football', 'why', 'weakness', 'howwork', 'personality', 'goals', 'favorite', 'capabilities', 'bot']);
+const MORE = { about: 'projects', projects: 'side', side: 'favorite', work: 'why', why: 'howwork', howwork: 'personality', personality: 'weakness', weakness: 'howwork',
+               ai: 'howwork', skills: 'howwork', education: 'projects', languages: 'hobbies', hobbies: 'running', running: 'football', football: 'side',
+               goals: 'running', favorite: 'projects', funfact: 'funfact', joke: 'funfact', recruiter: 'why', bot: 'capabilities', capabilities: 'projects',
+               contact: 'work', liveall: 'projects', learnall: 'howwork' };
 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9.\-\s]/g, ' ').replace(/\s+/g, ' ').trim();
 const stem = w => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss')) ? w.slice(0, -1) : w;
@@ -438,7 +721,7 @@ function score(nq, words, keys) {
   let s = 0;
   const padded = ' ' + nq + ' ', hit = new Set(), rest = [];
   for (const k of keys) {
-    if (k.p) { if (padded.includes(' ' + k.p + ' ')) s += 3; continue; }
+    if (k.p) { if (padded.includes(' ' + k.p + ' ')) s += LOW.has(k.p) ? .5 : 3; continue; }
     if (words.has(k.w)) { s += LOW.has(k.raw) ? .5 : k.w.length > 4 ? 2 : 1.5; hit.add(k.w); continue; }
     if (k.w.length >= 5) rest.push(k);
   }
@@ -455,12 +738,12 @@ function best(nq, words, group) {
   return [id, s];
 }
 
-const ES_W = new Set('que quien como donde cual cuales cuando por para con sus su el la los las del una uno es son esta hace hizo tiene sabe busca hola gracias cuentame dime sobre trabajo proyectos y pero mas eso esto ha hecho puedo ver deportes eres tu te le lo yo hay usa uso aprendio otros habla estudia'.split(' '));
-const EN_W = new Set('the what who is does did he his him it are you how can i about tell and with has have built work of to for an any was were your where why which do there this that'.split(' '));
+const ES_W = new Set('que quien como donde cual cuales cuando por para con sus su el la los las del una uno es son esta hace hizo tiene sabe busca hola gracias cuentame dime sobre trabajo proyectos y pero mas eso esto ha hecho puedo ver deportes eres tu te le lo yo hay usa uso aprendio otros habla estudia si vale claro venga dale chiste curioso dato algo otro buenas adios nada bien'.split(' '));
+const EN_W = new Set('the what who is does did he his him it are you how can i about tell and with has have built work of to for an any was were your where why which do there this that yes yeah sure thanks hi hello hey me something'.split(' '));
 
 /* ================================================================== conversation memory */
-const ctx = { lang: null, topic: null, told: {}, last: {}, misses: 0 };
-let uiLang = (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+const ctx = { lang: 'en', topic: null, lastGen: null, recent: null, told: {}, asked: new Set(), count: {}, last: {}, facts: [], misses: 0, name: null, noted: false, offer: null, lastQ: false };
+let uiLang = 'en';
 
 function detectLang(q) {
   if (/[ñ¿¡áéíóú]/i.test(q)) return 'es';
@@ -468,103 +751,198 @@ function detectLang(q) {
   for (const w of norm(q).split(' ')) { if (ES_W.has(w)) s++; if (EN_W.has(w)) e++; }
   if (s > e) return 'es';
   if (e > s) return 'en';
-  return ctx.lang || uiLang;
+  return ctx.lang;
 }
-function pick(id, lang) {
+function hello(lang) {
+  const h = new Date().getHours();
+  if (lang === 'es') return h < 13 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
+  return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+}
+const fill = (s, lang) => s.replace(/\{name\}/g, ctx.name ? ', ' + ctx.name : '').replace(/\{hello\}/g, hello(lang));
+
+const NOTNAME = new Set('a an the here just interested looking recruiter recruiting hiring student developer engineer dev programmer fine good ok okay great bored back new not so very also from in at on with curious trying working wondering sorry glad happy reclutador reclutadora estudiante desarrollador desarrolladora programador programadora ingeniero ingeniera de del el la un una bien nuevo nueva aqui yo daniels'.split(' '));
+function captureName(text) {
+  const t = text.trim();
+  const m = t.match(/\b(?:my name is|my name's|call me|me llamo|mi nombre es)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]+)/i)
+         || t.match(/^(?:(?:hi|hello|hey|hola|buenas)[,!.\s]+)?(?:i'?m|i am|soy)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*[.!]?$/i)
+         || t.match(/\b(?:i'?m|i am|soy)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\s*,/);
+  if (!m || m[1].length < 2 || NOTNAME.has(m[1].toLowerCase())) return false;
+  ctx.name = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase();
+  return true;
+}
+
+/* ---- work out what one piece of text is asking, without changing anything */
+function resolve(text, topic, lastGen, recent) {
+  const nq = norm(text);
+  if (!nq) return null;
+  const words = new Set(nq.split(' ').filter(Boolean).map(stem));
+  const [gen, gs] = best(nq, words, INTENTS);
+  if (gen === 'private' && gs >= 1.5) return { kind: 'gen', id: 'private', score: gs };
+  const [tp, ts] = best(nq, words, TOPICS);
+  const [attr, as] = best(nq, words, ATTRS);
+  const generic = ['projects', 'about', 'skills', 'contact'].includes(gen);
+  if (tp && ts >= 1.2 && (generic || !(gs > ts + 1.5))) return { kind: 'proj', id: tp, attr, score: ts + as };
+  if (attr && attr !== 'more' && topic && (generic || as + 1.5 >= gs)) return { kind: 'proj', id: topic, attr, score: as };
+  if (attr === 'more' && as >= gs) {
+    if (recent === 'proj' && topic) return { kind: 'proj', id: topic, attr: 'more', score: as };
+    return { kind: 'gen', id: MORE[lastGen] || 'about', score: as };
+  }
+  if (!gen && topic && nq.split(' ').length <= 5 && /\b(it|that|this|those|them|eso|esto|ese|esa|lo|y)\b/.test(nq)) return { kind: 'proj', id: topic, attr: 'more', score: 1 };
+  if (gen && gs >= 1) return { kind: 'gen', id: gen, score: gs };
+  if (attr) return { kind: 'gen', id: { stack: 'skills', live: 'liveall', role: 'about', why: 'why', learn: 'learnall', all: 'about' }[attr] || 'about', score: as };
+  return null;
+}
+function nextAttr(id) {
+  const told = ctx.told[id] || new Set();
+  if (!told.has('overview')) return 'overview';
+  return ['why', 'role', 'stack', 'learn', 'live'].find(k => !told.has(k)) || null;
+}
+const keyOf = r => r.kind === 'proj' ? `p:${r.id}:${r.attr && !['more', 'all'].includes(r.attr) ? r.attr : nextAttr(r.id) || 'done'}` : `g:${r.id}`;
+
+/* ---- turn a resolved question into paragraphs and follow-up chips */
+const CH = {
+  en: { built: 'What has he built?', job: 'Is he looking for a job?', ai: 'How does he use AI?', fun: 'What does he do for fun?', hire: 'Why should I hire him?',
+        reach: 'How can I reach him?', like: 'What is he like?', work: 'How does he work?', weak: 'Any weaknesses?', fact: 'Tell me a fun fact', fact2: 'Another fun fact',
+        run: 'Tell me about his running', foot: 'Does he like football?', side: 'Any side projects?', goals: 'What are his goals?', fav: 'Which project is his best?',
+        langs: 'What languages does he speak?', study: 'What does he study?', joke: 'Tell me a joke', real: 'Are you a real AI?', who: 'Who is Daniel?',
+        stack: "What's it built with?", live: 'Can I see it?', role: 'What was his part?', why: 'Why build it?', learn: 'What did he learn?' },
+  es: { built: '¿Qué ha hecho?', job: '¿Busca trabajo?', ai: '¿Cómo usa la IA?', fun: '¿Qué hace en su tiempo libre?', hire: '¿Por qué contratarle?',
+        reach: '¿Cómo le contacto?', like: '¿Cómo es él?', work: '¿Cómo trabaja?', weak: '¿Puntos débiles?', fact: 'Cuéntame algo curioso', fact2: 'Otro dato curioso',
+        run: '¿Y lo de correr?', foot: '¿Le gusta el fútbol?', side: '¿Tiene proyectos personales?', goals: '¿Cuáles son sus objetivos?', fav: '¿Cuál es su mejor proyecto?',
+        langs: '¿Qué idiomas habla?', study: '¿Qué estudia?', joke: 'Cuéntame un chiste', real: '¿Eres una IA de verdad?', who: '¿Quién es Daniel?',
+        stack: '¿Con qué está hecho?', live: '¿Se puede ver?', role: '¿Qué hizo él?', why: '¿Por qué lo hizo?', learn: '¿Qué aprendió?' },
+};
+const FOLLOW = {
+  start: ['built', 'job', 'fact'], about: ['built', 'like', 'job'], projects: ['p:investcircles', 'p:tenerife', 'p:imc'], side: ['p:atlas', 'p:fantasy', 'p:dani'],
+  work: ['hire', 'reach', 'built'], contact: ['built', 'fun'], ai: ['work', 'p:dani', 'built'], skills: ['ai', 'work', 'built'], education: ['built', 'langs'],
+  languages: ['study', 'fun'], hobbies: ['run', 'foot', 'side'], running: ['p:atlas', 'foot', 'goals'], football: ['p:fantasy', 'p:tenerife', 'fun'],
+  why: ['weak', 'job', 'reach'], weakness: ['work', 'hire'], howwork: ['like', 'ai', 'weak'], personality: ['work', 'fun', 'hire'], goals: ['run', 'job'],
+  favorite: ['p:fidelity', 'p:investcircles'], funfact: ['fact2', 'joke', 'built'], joke: ['fact', 'who'], bot: ['p:dani', 'who', 'fact'],
+  capabilities: ['built', 'job', 'fact'], recruiter: ['hire', 'built', 'weak'], student: ['p:investcircles', 'p:dani', 'ai'], dev: ['p:fidelity', 'p:dani', 'p:investcircles'],
+  thanks: ['fun', 'reach'], bye: ['who'], private: ['job', 'built'], unknown: ['built', 'job', 'fact'], lost: ['who', 'built', 'job'], intro: ['who', 'built', 'job'],
+  greet: ['who', 'built', 'job'], howareyou: ['who', 'built', 'fact'], ack: ['built', 'job', 'fact'], nothanks: [], liveall: ['p:investcircles', 'p:tenerife'], learnall: ['p:imc', 'work'],
+};
+const POOL = ['built', 'job', 'like', 'fact', 'ai', 'fun', 'hire', 'side', 'run', 'fav', 'goals', 'p:dani', 'weak', 'langs', 'study', 'reach', 'who'];
+const chipText = (k, lang) => k.startsWith('p:') ? P[k.slice(2)].chip[lang] : CH[lang][k];
+
+function pickVariant(id, lang) {
   const vs = R[id][lang];
   let i = 0;
   if (vs.length > 1) { i = Math.floor(Math.random() * vs.length); if (i === ctx.last[id]) i = (i + 1) % vs.length; }
   ctx.last[id] = i;
-  return vs[i];
+  return vs[i].slice();
 }
-
-const ATTR_ORDER = ['why', 'role', 'stack', 'learn', 'live'];
-const CHIP = {
-  en: { stack: "What's it built with?", live: 'Can I see it?', role: 'What was his part?', why: 'Why build it?', learn: 'What did he learn?', other: 'Other projects' },
-  es: { stack: '¿Con qué está hecho?', live: '¿Se puede ver?', role: '¿Qué hizo él?', why: '¿Por qué lo hizo?', learn: '¿Qué aprendió?', other: 'Otros proyectos' },
-};
-const FOLLOW = {
-  en: {
-    start: ['What has he built?', 'Is he looking for a job?', 'How does he use AI?'],
-    about: ['What has he built?', 'How does he use AI?', 'Is he looking for a job?'],
-    projects: ['Tell me about InvestCircles', 'What about Tenerife Next Academy?', 'What was IMC Prosperity?'],
-    work: ['How can I reach him?', 'Why should I hire him?', 'What has he built?'],
-    contact: ['What has he built?', 'What does he do for fun?'],
-    ai: ['What has he built?', 'Are you a real AI?'],
-    skills: ['How does he use AI?', 'What has he built?'],
-    education: ['What has he built?', 'What languages does he speak?'],
-    languages: ['What does he study?', 'What does he do for fun?'],
-    hobbies: ['Who is Daniel?', 'Is he looking for a job?'],
-    why: ['Is he looking for a job?', 'How can I reach him?'],
-    bot: ['Who is Daniel?', 'What can you do?'],
-    end: ['What does he do for fun?', 'How can I reach him?'],
-    liveall: ['Tell me about InvestCircles', 'What about Tenerife Next Academy?'],
-  },
-  es: {
-    start: ['¿Qué ha hecho?', '¿Busca trabajo?', '¿Cómo usa la IA?'],
-    about: ['¿Qué ha hecho?', '¿Cómo usa la IA?', '¿Busca trabajo?'],
-    projects: ['Háblame de InvestCircles', '¿Y Tenerife Next Academy?', '¿Qué fue IMC Prosperity?'],
-    work: ['¿Cómo le contacto?', '¿Por qué contratarle?', '¿Qué ha hecho?'],
-    contact: ['¿Qué ha hecho?', '¿Qué hace en su tiempo libre?'],
-    ai: ['¿Qué ha hecho?', '¿Eres una IA de verdad?'],
-    skills: ['¿Cómo usa la IA?', '¿Qué ha hecho?'],
-    education: ['¿Qué ha hecho?', '¿Qué idiomas habla?'],
-    languages: ['¿Qué estudia?', '¿Qué hace en su tiempo libre?'],
-    hobbies: ['¿Quién es Daniel?', '¿Busca trabajo?'],
-    why: ['¿Busca trabajo?', '¿Cómo le contacto?'],
-    bot: ['¿Quién es Daniel?', '¿Qué puedes hacer?'],
-    end: ['¿Qué hace en su tiempo libre?', '¿Cómo le contacto?'],
-    liveall: ['Háblame de InvestCircles', '¿Y Tenerife Next Academy?'],
-  },
-};
-const FOLLOW_OF = { greet: 'start', howareyou: 'start', capabilities: 'start', unknown: 'start', private: 'start', thanks: 'end', bye: 'end', learnall: 'projects' };
-
-function projectReply(id, attr, lang) {
-  const p = P[id];
-  ctx.topic = id;
-  const told = ctx.told[id] || (ctx.told[id] = new Set());
-  if (!attr || attr === 'more') {
-    if (!told.has('overview')) attr = 'overview';
-    else attr = ATTR_ORDER.find(k => !told.has(k));
-    if (!attr) {
-      const done = lang === 'es' ? `Eso es todo lo que sé de ${p.name}. ¿Te cuento otro de sus proyectos?` : `That's everything I know about ${p.name}. Want to hear about one of his other projects?`;
-      return { lang, paras: [done], chips: FOLLOW[lang].projects.filter(c => !c.includes(p.name)).concat(CHIP[lang].other).slice(0, 3) };
+function generalAnswer(id, lang) {
+  ctx.count[id] = (ctx.count[id] || 0) + 1;
+  if (id !== 'unknown' && id !== 'lost') ctx.misses = 0;
+  if (!SMALL.has(id)) { ctx.lastGen = id; ctx.recent = 'gen'; }
+  if (id === 'projects') ctx.topic = null;
+  ctx.asked.add('g:' + id);
+  let paras, offer = null;
+  if (id === 'funfact') {
+    const left = FACTS[lang].map((_, i) => i).filter(i => !ctx.facts.includes(i));
+    if (!left.length) paras = [FACTS.done[lang]];
+    else {
+      const i = left[Math.floor(Math.random() * left.length)];
+      ctx.facts.push(i);
+      paras = [FACTS[lang][i] + (left.length > 1 ? ' ' + FACTS.more[lang] : '')];
+      if (left.length > 1) offer = { kind: 'gen', id: 'funfact' };
     }
+  } else {
+    paras = pickVariant(id, lang);
+    if (ctx.count[id] > 1 && AGAIN_OK.has(id)) paras.unshift(AGAIN[lang][Math.floor(Math.random() * AGAIN[lang].length)]);
   }
-  told.add(attr);
-  const left = ATTR_ORDER.filter(k => !told.has(k)).slice(0, 2).map(k => CHIP[lang][k]);
-  return { lang, paras: p[attr][lang], chips: [...left, CHIP[lang].other] };
+  return { paras, follow: FOLLOW[id] || FOLLOW.start, offer };
 }
-function generalReply(id, lang) {
-  if (id !== 'unknown') ctx.misses = 0;
-  if (!['thanks', 'bye', 'greet', 'howareyou', 'bot', 'capabilities', 'unknown', 'private'].includes(id)) ctx.topic = id;
-  const f = FOLLOW[lang][FOLLOW_OF[id] || id] || FOLLOW[lang].start;
-  return { lang, paras: pick(id, lang), chips: f };
+function projectAnswer(id, attr, lang) {
+  const p = P[id];
+  ctx.topic = id; ctx.recent = 'proj';
+  const told = ctx.told[id] || (ctx.told[id] = new Set());
+  let paras;
+  if (attr === 'all') {
+    paras = ['overview', 'why', 'role', 'stack', 'learn', 'live'].flatMap(k => p[k][lang]);
+    ['overview', 'why', 'role', 'stack', 'learn', 'live'].forEach(k => told.add(k));
+  } else {
+    if (!attr || attr === 'more') attr = nextAttr(id);
+    if (!attr) {
+      const next = ORDER.find(k => k !== id && !(ctx.told[k] && ctx.told[k].has('overview')));
+      const done = lang === 'es' ? `Eso es todo lo que sé de ${p.name}.` : `That's everything I know about ${p.name}.`;
+      if (!next) return { paras: [done + (lang === 'es' ? ' De hecho, ya te he contado todos sus proyectos. ¿Algo más de Daniel?' : " Actually, you've now heard about every project he has. Anything else about Daniel?")], follow: ['like', 'job', 'fact'] };
+      return { paras: [done + (lang === 'es' ? ` ¿Te cuento ${P[next].name}?` : ` Want to hear about ${P[next].name} next?`)], follow: ['p:' + next], offer: { kind: 'proj', id: next } };
+    }
+    paras = p[attr][lang].slice();
+    told.add(attr);
+  }
+  ctx.asked.add(`p:${id}:${attr}`);
+  const left = ['why', 'role', 'stack', 'learn', 'live'].filter(k => !told.has(k)).slice(0, 2);
+  const next = ORDER.find(k => k !== id && !(ctx.told[k] && ctx.told[k].has('overview')));
+  return { paras, follow: [...left, ...(next ? ['p:' + next] : [])] };
+}
+function answer(r, lang) { return r.kind === 'proj' ? projectAnswer(r.id, r.attr, lang) : generalAnswer(r.id, lang); }
+
+function chipsFor(follow, lang) {
+  const out = [], used = new Set();
+  const ok = k => {
+    if (used.has(k)) return false;
+    if (['fact', 'fact2', 'joke'].includes(k)) return k !== 'joke' || !ctx.asked.has('g:joke');
+    if (k.startsWith('p:') && ctx.told[k.slice(2)] && ctx.told[k.slice(2)].has('overview')) return false;
+    const r = resolve(chipText(k, lang), ctx.topic, ctx.lastGen, ctx.recent);
+    return !(r && ctx.asked.has(keyOf(r)));
+  };
+  for (const k of follow) if (out.length < 3 && ok(k)) { out.push(k); used.add(k); }
+  for (const k of POOL) if (out.length < 3 && ok(k)) { out.push(k); used.add(k); }
+  return out.map(k => chipText(k, lang));
+}
+
+function splitClauses(text) {
+  return text.split(/\?+|;|\.\s+|,?\s+(?:and also|and|also|plus|y también|y tambien|y|además|ademas)\s+/i).map(s => s.trim()).filter(s => s.length > 2);
 }
 
 function reply(text) {
   const lang = detectLang(text); ctx.lang = lang;
-  const nq = norm(text);
-  const words = new Set(nq.split(' ').filter(Boolean).map(stem));
-  const [gen, gs] = best(nq, words, INTENTS);
-  if (gen === 'private' && gs >= 1.5) return generalReply('private', lang);
-  const [topic, ts] = best(nq, words, TOPICS);
-  const [attr, as] = best(nq, words, ATTRS);
-  const inProject = ctx.topic && P[ctx.topic];
+  const nq = norm(text), bare = nq.replace(/\./g, '').trim();
+  const named = captureName(text);
+  let results = [];
 
-  const generic = ['projects', 'about', 'skills', 'contact'].includes(gen);
-  if (topic && ts >= 1.2 && (generic || !(gs > ts + 1.5))) return projectReply(topic, attr, lang);
-  if (attr && inProject && (generic || as + 1.5 >= gs)) return projectReply(ctx.topic, attr, lang);
-  const short = nq.split(' ').length <= 5;
-  if (!gen && inProject && short && /\b(it|that|this|those|them|eso|esto|ese|esa|lo|y)\b/.test(nq)) return projectReply(ctx.topic, 'more', lang);
-  if (gen && gs >= 1) {
-    if (gen === 'projects' && inProject && /\b(other|otros|otro|else)\b/.test(nq)) ctx.topic = null;
-    return generalReply(gen, lang);
+  if (YES.has(bare)) {
+    if (ctx.offer) results = [ctx.offer];
+    else if (ctx.lastQ) results = [ctx.recent === 'proj' && ctx.topic ? { kind: 'proj', id: ctx.topic, attr: 'more' } : { kind: 'gen', id: MORE[ctx.lastGen] || 'about' }];
+    else results = [{ kind: 'gen', id: 'ack' }];
+  } else if (NO.has(bare)) results = [{ kind: 'gen', id: 'nothanks' }];
+  else if (ACK.has(bare)) results = [{ kind: 'gen', id: 'ack' }];
+
+  if (!results.length) {
+    const parts = splitClauses(text);
+    if (parts.length > 1) {
+      let t = ctx.topic, g = ctx.lastGen, rc = ctx.recent; const keys = new Set();
+      for (const c of parts) {
+        const r = resolve(c, t, g, rc);
+        if (!r || r.score < 1.5 || SMALL.has(r.id) || r.id === 'private') continue;
+        const k = r.kind === 'proj' ? `${r.id}:${r.attr || ''}` : r.id;
+        if (keys.has(k)) continue;
+        keys.add(k); results.push(r);
+        if (r.kind === 'proj') { t = r.id; rc = 'proj'; } else { g = r.id; rc = 'gen'; }
+      }
+      results = results.length >= 2 ? results.slice(0, 2) : [];
+    }
   }
-  if (attr === 'more' && ctx.topic && R[ctx.topic]) return generalReply(ctx.topic === 'about' ? 'projects' : 'about', lang);
-  if (attr) return generalReply({ stack: 'skills', live: 'liveall', role: 'about', why: 'why', learn: 'learnall', more: 'about' }[attr], lang);
-  ctx.misses++;
-  return generalReply('unknown', lang);
+  if (!results.length) { const r = resolve(text, ctx.topic, ctx.lastGen, ctx.recent); if (r) results = [r]; }
+  if (named && (!results.length || ['greet', 'ack'].includes(results[0].id))) results = [{ kind: 'gen', id: 'intro' }];
+  if (!results.length) { ctx.misses++; results = [{ kind: 'gen', id: ctx.misses >= 2 ? 'lost' : 'unknown' }]; }
+
+  ctx.offer = null;
+  let paras = [], follow = [];
+  for (const r of results) { const ans = answer(r, lang); paras.push(...ans.paras); follow = ans.follow; if (ans.offer) ctx.offer = ans.offer; }
+
+  const first = results[0];
+  const greeted = /^(hi|hello|hey|hola|buenas|good (morning|afternoon|evening)|buenos dias)\b/.test(nq);
+  if (greeted && !SMALL.has(first.id) && !paras[0].startsWith('<')) paras[0] = (lang === 'es' ? '¡Hola{name}! ' : 'Hi{name}! ') + paras[0];
+  const toYou = /\b(you|your|yourself|u|tu|tus|usted)\b/.test(nq) && !/\b(he|him|his|daniel|dani|el|su|sus|le)\b/.test(nq);
+  if (toYou && !ctx.noted && first.kind === 'gen' && PERSON.has(first.id)) { paras.unshift(YOU_NOTE[lang]); ctx.noted = true; }
+
+  paras = paras.map(p => fill(p, lang));
+  ctx.lastQ = /\?$/.test(paras[paras.length - 1].replace(/<[^>]+>/g, '').trim());
+  return { lang, paras, chips: chipsFor(follow, lang) };
 }
 
 /* ================================================================== chat interface */
@@ -582,7 +960,6 @@ function paintUI() {
   document.documentElement.lang = uiLang;
   $('#hero-h').textContent = t.h; $('#hero-p').textContent = t.p;
   q.placeholder = t.ph; $('#fine').textContent = t.fine; $('#new-label').textContent = t.neu;
-  $('#lang').innerHTML = uiLang === 'en' ? '<b>EN</b><span>/ES</span>' : '<span>EN/</span><b>ES</b>';
   const cards = $('#cards'); cards.innerHTML = '';
   t.cards.forEach(([title, sub], i) => {
     const b = document.createElement('button'); b.className = 'card';
@@ -591,7 +968,6 @@ function paintUI() {
     b.onclick = () => ask(title); cards.appendChild(b);
   });
 }
-$('#lang').onclick = () => { uiLang = uiLang === 'en' ? 'es' : 'en'; ctx.lang = uiLang; paintUI(); };
 
 function userRow(text) {
   const r = document.createElement('div'); r.className = 'row user';
@@ -618,8 +994,8 @@ async function stream(target, html) {
           tn.textContent += parts[i];
           const w = parts[i];
           if (!w.trim()) continue;
-          let d = 16 + Math.random() * 22;
-          if (/[.!?]$/.test(w)) d += 140; else if (/[,:;]$/.test(w)) d += 60;
+          let d = 12 + Math.random() * 20;
+          if (/[.!?]$/.test(w)) d += 120; else if (/[,:;]$/.test(w)) d += 50;
           await sleep(d); toBottom();
         }
       } else {
@@ -641,6 +1017,7 @@ function tools(row, lang) {
 }
 function chips(row, list) {
   document.querySelectorAll('.chips').forEach(c => c.remove());
+  if (!list.length) return;
   const c = document.createElement('div'); c.className = 'chips';
   list.forEach((txt, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = txt; b.style.animationDelay = `${i * 60}ms`; b.onclick = () => ask(txt); c.appendChild(b); });
   row.querySelector('.body').appendChild(c); toBottom();
@@ -654,9 +1031,10 @@ async function ask(text) {
   document.querySelectorAll('.chips').forEach(c => c.remove());
   userRow(text);
   const r = reply(text);
+  if (r.lang !== uiLang) { uiLang = r.lang; paintUI(); }
   const row = botRow(), body = row.querySelector('.text');
   body.innerHTML = `<span class="thinking">${UI[r.lang].think}…</span>`;
-  await sleep(450 + Math.min(700, r.paras.join(' ').length * 1.2) + Math.random() * 250);
+  await sleep(400 + Math.min(700, r.paras.join(' ').length * .8) + Math.random() * 250);
   body.innerHTML = '';
   for (const p of r.paras) await stream(body, p);
   row.querySelector('.orb').classList.remove('busy');
@@ -675,7 +1053,7 @@ document.addEventListener('keydown', e => { if (e.key === '/' && document.active
 function reset() {
   if (busy) return;
   log.innerHTML = ''; hero.classList.remove('gone');
-  Object.assign(ctx, { topic: null, told: {}, last: {}, misses: 0 });
+  Object.assign(ctx, { topic: null, lastGen: null, recent: null, told: {}, asked: new Set(), count: {}, last: {}, facts: [], misses: 0, noted: false, offer: null, lastQ: false });
   paintUI(); q.focus();
 }
 $('#new').onclick = reset; $('#home').onclick = reset;
