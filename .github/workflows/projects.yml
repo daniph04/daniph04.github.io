@@ -1,0 +1,41 @@
+# Every morning: read the public project repositories and refresh assets/projects.json,
+# which DANI, /work and /terminal use for "what's new". Commits only when something changed.
+name: projects
+
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: projects
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # GitHub turns off scheduled runs after 60 days without a commit. Switching this one back on resets that.
+      - name: Keep the schedule on
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT repos/${{ github.repository }}/actions/workflows/projects.yml/enable
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v4
+      - name: Build assets/projects.json
+        run: python3 -I .github/scripts/projects.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
+      - name: Commit if it changed
+        run: |
+          git add assets/projects.json
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the project list for DANI"
+          git push

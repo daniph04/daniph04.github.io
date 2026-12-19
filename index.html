@@ -179,11 +179,15 @@
 
 <script src="assets/dani-engine.js"></script>
 <script>
+/* latest changes in his public projects, rebuilt every morning by .github/workflows/projects.yml */
+fetch('assets/projects.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => d && DANI.setProjects(d)).catch(() => {});
+</script>
+<script>
 /* chat interface for DANI; the answers come from assets/dani-engine.js */
 const UI = {
   en: { h: "Hi, I'm DANI.", p: "Ask me about Daniel Peña Hartwig: his internship, what he's built, how he works with AI and the role he's looking for.",
         alt: 'Prefer to read? See his projects and experience', ph: 'Ask about Daniel…', work: 'Projects', neu: 'New chat', copy: 'Copy', copied: 'Copied', think: 'Thinking',
-        fine: "DANI is a script in your browser that answers from what Daniel wrote. Typed messages aren't sent anywhere; voice input uses your browser's speech service. Facts reviewed 10 Dec 2026.",
+        fine: "DANI is a script in your browser that answers from what Daniel wrote. Typed messages aren't sent anywhere; voice input uses your browser's speech service. Facts reviewed 19 Dec 2026; project updates refresh every morning.",
         err: 'Something went wrong on my side. Please ask again.',
         aria: { home: 'Start a new chat', mic: 'Dictate a message', micStop: 'Stop dictating', send: 'Send message', msg: 'Message', lang: 'Answer language', log: 'Conversation', copy: 'Copy answer' },
         mic: { denied: 'Microphone access was blocked. You can type your question instead.', none: "I didn't catch that. Try again or type your question.",
@@ -192,7 +196,7 @@ const UI = {
                 ['How does he use AI?', 'His process, and how he handles data'], ['Where can I see his work?', 'Live site, case studies and code']] },
   es: { h: 'Hola, soy DANI.', p: 'Pregúntame por Daniel Peña Hartwig: sus prácticas, lo que ha construido, cómo trabaja con IA y el puesto que busca.',
         alt: '¿Prefieres leer? Mira sus proyectos y su experiencia', ph: 'Pregunta por Daniel…', work: 'Proyectos', neu: 'Nuevo chat', copy: 'Copiar', copied: 'Copiado', think: 'Pensando',
-        fine: 'DANI es un script que funciona en tu navegador y responde con lo que Daniel ha escrito. Lo que escribes no se envía a ningún sitio; el dictado usa el servicio de voz de tu navegador. Datos revisados el 10 dic 2026.',
+        fine: 'DANI es un script que funciona en tu navegador y responde con lo que Daniel ha escrito. Lo que escribes no se envía a ningún sitio; el dictado usa el servicio de voz de tu navegador. Datos revisados el 19 dic 2026; las novedades de los proyectos se actualizan cada mañana.',
         err: 'Algo ha fallado por mi parte. Vuelve a preguntar, por favor.',
         aria: { home: 'Empezar un chat nuevo', mic: 'Dictar un mensaje', micStop: 'Dejar de dictar', send: 'Enviar mensaje', msg: 'Mensaje', lang: 'Idioma de las respuestas', log: 'Conversación', copy: 'Copiar respuesta' },
         mic: { denied: 'El micrófono está bloqueado. Puedes escribir tu pregunta.', none: 'No te he entendido. Prueba otra vez o escribe tu pregunta.',

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daniel Peña Hartwig · Projects and experience</title>
-<meta name="description" content="Daniel Peña Hartwig: IT and AI double major at Carroll University (May 2027). His automation internship, the Tenerife Next Academy website, InvestCircles, IMC Prosperity 4 and coursework, with what he did and where to see it.">
+<meta name="description" content="Daniel Peña Hartwig: IT and AI double major at Carroll University (May 2027). His automation internship, the Tenerife Next Academy website, Title Odds, InvestCircles, IMC Prosperity 4 and coursework, with what he did and where to see it.">
 <link rel="canonical" href="https://daniph04.github.io/work/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://daniph04.github.io/work/">
 <meta property="og:title" content="Daniel Peña Hartwig · Projects and experience">
-<meta property="og:description" content="His automation internship, the Tenerife Next Academy website, InvestCircles and IMC Prosperity 4: the problem, his part, the evidence and the link.">
+<meta property="og:description" content="His automation internship, the Tenerife Next Academy website, Title Odds, InvestCircles and IMC Prosperity 4: the problem, his part, the evidence and the link.">
 <meta property="og:image" content="https://daniph04.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -56,6 +56,8 @@
   dd{color:var(--soft);font-size:14.5px}
   .card ul{margin:6px 0 0 18px;color:var(--soft);font-size:14.5px}
   .card li{margin:3px 0}
+  .upd{margin-top:10px;color:var(--mute);font-size:12.5px}
+  .upd:empty{display:none}
   .links{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .foot{margin-top:56px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
@@ -116,6 +118,7 @@
           <dt>His part</dt><dd>Information structure, content, enquiry journey, build and testing with AI coding tools, SEO and maintenance; outreach support and a HubSpot follow-up setup. He isn't the founder.</dd>
           <dt>Evidence</dt><dd>Live site in English and Spanish (Next.js, TypeScript, Vercel, Resend). Audit of 29 URLs and a 99/100 mobile Lighthouse score in September 2026. No sales figures claimed.</dd>
         </dl>
+        <p class="upd" data-repo="tenerife-next-academy-case-study"></p>
         <div class="links"><a href="https://www.tenerifenextacademy.com" target="_blank" rel="noopener">tenerifenextacademy.com</a><a href="https://github.com/daniph04/tenerife-next-academy-case-study" target="_blank" rel="noopener">Case study</a></div>
       </article>
 
@@ -132,6 +135,18 @@
     <h2 id="projects">Projects</h2>
     <div class="grid">
       <article class="card">
+        <h3>Title Odds</h3>
+        <div class="meta">December 2026 · Python and JavaScript</div>
+        <span class="tag live">Live · open source</span>
+        <dl>
+          <dt>Problem</dt><dd>Most fantasy managers price a player by his season average. What is he really worth from here to the playoffs, and which trades raise the chance of winning the title?</dd>
+          <dt>His part</dt><dd>His idea and design: the model, the backtest and the page, built with AI coding tools. It prices players with injuries, opponents and schedule, plays the rest of the season 4,000 times and ranks trades.</dd>
+          <dt>Evidence</dt><dd>Backtested on 11 NBA seasons with 1,320 made-up leagues: the trades it liked best took title odds from 9.1% to 12.2% (+3.2 points, 95% range +1.4 to +4.9), against +1.4 for a simple rule. Only the first version saw those seasons fresh; this season is the live test.</dd>
+        </dl>
+        <p class="upd" data-repo="title-odds"></p>
+        <div class="links"><a href="https://daniph04.github.io/title-odds/" target="_blank" rel="noopener">Open it</a><a href="https://github.com/daniph04/title-odds" target="_blank" rel="noopener">Repository</a></div>
+      </article>
+      <article class="card">
         <h3>InvestCircles</h3>
         <div class="meta">March – August 2026 · web and iOS</div>
         <span class="tag warn">Product case · archived</span>
@@ -140,6 +155,7 @@
           <dt>His part</dt><dd>His idea. He defined the product rules, flows, privacy limits and acceptance criteria, and directed an AI-assisted build (Next.js, Supabase, Capacitor).</dd>
           <dt>Evidence</dt><dd>194 passing tests in August 2026; read-only broker connections; never placed orders or moved money. No paying users. The app is retired and investcircles.com hosts its case study.</dd>
         </dl>
+        <p class="upd" data-repo="investcircles-case-study"></p>
         <div class="links"><a href="https://github.com/daniph04/investcircles-case-study" target="_blank" rel="noopener">Case study</a></div>
       </article>
 
@@ -152,6 +168,7 @@
           <dt>His part</dt><dd>Entered solo as Tomato Cartel. Strategy research, testing and cost checks in Python with AI help; in the last round he dropped six of ten product categories that failed robustness checks.</dd>
           <dt>Evidence</dt><dd>750th of 18,803 entries. Scores in the game's currency, not real money.</dd>
         </dl>
+        <p class="upd" data-repo="imc-prosperity-4-case-study"></p>
         <div class="links"><a href="https://github.com/daniph04/imc-prosperity-4-case-study" target="_blank" rel="noopener">Case study</a></div>
       </article>
 
@@ -164,6 +181,7 @@
           <dt>His part</dt><dd>Wrote the tool: it replays an official run with the community backtester and compares trades, positions and valuation. He also proposed three fixes to that backtester, which is someone else's project.</dd>
           <dt>Evidence</dt><dd>On his four submissions the gaps were -0.1%, +0.4%, -2.1% and 0.0%. The three pull requests were still open on 10 December 2026.</dd>
         </dl>
+        <p class="upd" data-repo="prosperity-fidelity"></p>
         <div class="links"><a href="https://github.com/daniph04/prosperity-fidelity" target="_blank" rel="noopener">Repository</a><a href="https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04" target="_blank" rel="noopener">Pull requests</a></div>
       </article>
 
@@ -176,6 +194,7 @@
           <dt>His part</dt><dd>Individual project in Cisco Packet Tracer: nine VLANs, an IPv4 plan for about 520 connections, trunks, DHCP and routing between VLANs.</dd>
           <dt>Evidence</dt><dd>Checked with switch output and ping tests. A simulation, not a real deployment.</dd>
         </dl>
+        <p class="upd" data-repo="cisco-campus-network-case-study"></p>
         <div class="links"><a href="https://github.com/daniph04/cisco-campus-network-case-study" target="_blank" rel="noopener">Case study</a></div>
       </article>
     </div>
@@ -238,5 +257,17 @@
     <p class="foot">Facts reviewed on 10 December 2026. Internship work is internal and is described without company documents or names of people.</p>
   </main>
 </div>
+<script>
+/* latest change in each repository, from ../assets/projects.json (rebuilt every morning by a GitHub Action) */
+fetch('../assets/projects.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !Array.isArray(d.projects)) return;
+  const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const day = s => { const [y, m, dd] = s.split('-').map(Number); return `${dd} ${M[m - 1]} ${y}`; };
+  for (const el of document.querySelectorAll('.upd[data-repo]')) {
+    const p = d.projects.find(x => x.repo === el.dataset.repo), c = p && p.commits && p.commits[0];
+    if (c) el.textContent = `Latest change on GitHub, ${day(c.date)}: ${c.title}`;
+  }
+}).catch(() => {});
+</script>
 </body>
 </html>

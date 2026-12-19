@@ -1,7 +1,9 @@
 /* DANI: a local, rule-based assistant about Daniel Peña Hartwig.
-   No model and no network calls: it matches the question against what Daniel wrote,
+   No model, and nothing the visitor types leaves the browser: it matches the question against what Daniel wrote,
    keeps the topic of the conversation, and answers from the facts below.
-   Facts reviewed on 10 December 2026. */
+   Recent changes come from assets/projects.json, which a GitHub Action rebuilds every morning from his public
+   repositories (see .github/workflows/projects.yml); the page hands it over with DANI.setProjects().
+   Facts reviewed on 19 December 2026. */
 (function (root) {
 'use strict';
 
@@ -11,6 +13,7 @@ const L = {
   ic: 'https://investcircles.com', icCase: 'https://github.com/daniph04/investcircles-case-study',
   tn: 'https://www.tenerifenextacademy.com', tnCase: 'https://github.com/daniph04/tenerife-next-academy-case-study',
   cisco: 'https://github.com/daniph04/cisco-campus-network-case-study', imc: 'https://github.com/daniph04/imc-prosperity-4-case-study',
+  to: 'https://daniph04.github.io/title-odds/', toCode: 'https://github.com/daniph04/title-odds',
   pf: 'https://github.com/daniph04/prosperity-fidelity', prs: 'https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04',
 };
 const a = (h, t) => `<a href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
@@ -43,10 +46,10 @@ const R = {
           `Desde noviembre de 2024 también desarrolla y mantiene la web de Tenerife Next Academy y apoya su captación. Antes, de 2023 a 2025, trabajó para Carroll University Athletics en eventos, recepción y socorrismo mientras competía como nadador de la NCAA Division III.`]] },
   projects: {
     en: [[`The main ones, with what each one is:`,
-          `<ul><li><b>Tenerife Next Academy</b> (live website): the site for a football training-trip programme, which he develops and maintains.</li><li><b>InvestCircles</b> (product case, archived): his idea for following investments in private groups, built with AI-assisted development.</li><li><b>IMC Prosperity 4</b> (simulation): trading algorithms in a worldwide competition, top 4%.</li><li><b>prosperity-fidelity</b> (open source): compares an official competition run with a local replay.</li><li><b>Campus network</b> (academic simulation): a nine-VLAN network in Cisco Packet Tracer.</li></ul>`,
+          `<ul><li><b>Tenerife Next Academy</b> (live website): the site for a football training-trip programme, which he develops and maintains.</li><li><b>Title Odds</b> (live, open source): a quant model for fantasy basketball that prices players and finds trades with an edge.</li><li><b>InvestCircles</b> (product case, archived): his idea for following investments in private groups, built with AI-assisted development.</li><li><b>IMC Prosperity 4</b> (simulation): trading algorithms in a worldwide competition, top 4%.</li><li><b>prosperity-fidelity</b> (open source): compares an official competition run with a local replay.</li><li><b>Campus network</b> (academic simulation): a nine-VLAN network in Cisco Packet Tracer.</li></ul>`,
           `His internship work is a separate story, and there's class work too: machine learning, a Tableau project and an operations proposal. Which one should I open?`]],
     es: [[`Los principales, y qué es cada uno:`,
-          `<ul><li><b>Tenerife Next Academy</b> (web publicada): la web de un programa de estancias de entrenamiento de fútbol, que desarrolla y mantiene.</li><li><b>InvestCircles</b> (caso de producto, archivado): su idea para seguir inversiones en grupos privados, construida con desarrollo asistido por IA.</li><li><b>IMC Prosperity 4</b> (simulación): algoritmos de trading en una competición mundial, entre el 4 % mejor.</li><li><b>prosperity-fidelity</b> (open source): compara una ejecución oficial de la competición con su reproducción local.</li><li><b>Red de campus</b> (simulación académica): una red con nueve VLAN en Cisco Packet Tracer.</li></ul>`,
+          `<ul><li><b>Tenerife Next Academy</b> (web publicada): la web de un programa de estancias de entrenamiento de fútbol, que desarrolla y mantiene.</li><li><b>Title Odds</b> (publicado, open source): un modelo cuantitativo para el fantasy de baloncesto que valora jugadores y encuentra traspasos con ventaja.</li><li><b>InvestCircles</b> (caso de producto, archivado): su idea para seguir inversiones en grupos privados, construida con desarrollo asistido por IA.</li><li><b>IMC Prosperity 4</b> (simulación): algoritmos de trading en una competición mundial, entre el 4 % mejor.</li><li><b>prosperity-fidelity</b> (open source): compara una ejecución oficial de la competición con su reproducción local.</li><li><b>Red de campus</b> (simulación académica): una red con nueve VLAN en Cisco Packet Tracer.</li></ul>`,
           `Sus prácticas son otra historia, y también hay trabajo de clase: machine learning, un proyecto de Tableau y una propuesta de operaciones. ¿Cuál te abro?`]] },
   side: {
     en: [[`Two small ones he built for himself: ATLAS, which plans his running training and sends workouts to his watch, and Fantasy Quant Lab, a model for his LaLiga Fantasy league. There's also a private monitoring service on Google Cloud, and this chat.`,
@@ -126,9 +129,9 @@ const R = {
           `Su única regla: montar la sesión que pide, avisarle una vez si parece arriesgada y nunca cambiarle los números a escondidas.`]] },
   football: {
     en: [[`Yes. Football, the soccer kind, is the sport he really follows. It shows up in his work too: he builds the website for a football training programme, and he made a small model for his LaLiga Fantasy league with friends.`,
-          `He plays fantasy NBA as well, while admitting soccer is the only sport he really understands. His favourite team you'll have to ask him.`]],
+          `He plays fantasy NBA as well, while admitting soccer is the only sport he really understands; that league is where ${a(L.to, 'Title Odds')} came from. His favourite team you'll have to ask him.`]],
     es: [[`Sí. El fútbol es el deporte que sigue de verdad, y se nota en su trabajo: hace la web de un programa de estancias de fútbol y se hizo un pequeño modelo para su liga de LaLiga Fantasy con amigos.`,
-          `También juega al fantasy de la NBA, aunque reconoce que el fútbol es el único deporte que entiende de verdad. Su equipo, pregúntaselo a él.`]] },
+          `También juega al fantasy de la NBA, aunque reconoce que el fútbol es el único deporte que entiende de verdad; de esa liga salió ${a(L.to, 'Title Odds')}. Su equipo, pregúntaselo a él.`]] },
   why: {
     en: [[`Three concrete reasons:`,
           `<ul><li><b>He starts from the people.</b> In his internship he interviewed process owners in ten business functions before proposing any tool.</li><li><b>He builds and maintains things that are used.</b> He has looked after the Tenerife Next Academy website since November 2024.</li><li><b>He checks his work and says what's proven.</b> InvestCircles' build passed 194 automated tests, and prosperity-fidelity compares his own results against official runs.</li></ul>`,
@@ -165,9 +168,9 @@ const R = {
     es: [[`Los comprobables: entre el 4 % mejor de 18.803 entradas en IMC Prosperity 4, la web de Tenerife Next Academy publicada y mantenida (con 99/100 en Lighthouse móvil en septiembre de 2026), 194 pruebas aprobadas en InvestCircles, las certificaciones de HubSpot y la Dean's List dos veces.`,
           `No hay cifras medidas de ingresos, usuarios, horas ahorradas o ROI de su trabajo, así que no daré ninguna.`]] },
   liveall: {
-    en: [[`Live: ${a(L.tn, 'tenerifenextacademy.com')}. Case studies: ${a(L.icCase, 'InvestCircles')} (the app is retired; investcircles.com now hosts its archived case study), ${a(L.imc, 'IMC Prosperity 4')} and the ${a(L.cisco, 'campus network')}. Code: ${a(L.pf, 'prosperity-fidelity')}.`,
+    en: [[`Live: ${a(L.tn, 'tenerifenextacademy.com')} and ${a(L.to, 'Title Odds')}. Case studies: ${a(L.icCase, 'InvestCircles')} (the app is retired; investcircles.com now hosts its archived case study), ${a(L.imc, 'IMC Prosperity 4')} and the ${a(L.cisco, 'campus network')}. Code: ${a(L.pf, 'prosperity-fidelity')}.`,
           `His internship work is internal, so there's nothing public to show. Everything is also on the ${a(L.work, 'projects and experience')} page.`]],
-    es: [[`Publicado: ${a(L.tn, 'tenerifenextacademy.com')}. Estudios de caso: ${a(L.icCase, 'InvestCircles')} (la app está retirada; investcircles.com aloja ahora su caso archivado), ${a(L.imc, 'IMC Prosperity 4')} y la ${a(L.cisco, 'red de campus')}. Código: ${a(L.pf, 'prosperity-fidelity')}.`,
+    es: [[`Publicado: ${a(L.tn, 'tenerifenextacademy.com')} y ${a(L.to, 'Title Odds')}. Estudios de caso: ${a(L.icCase, 'InvestCircles')} (la app está retirada; investcircles.com aloja ahora su caso archivado), ${a(L.imc, 'IMC Prosperity 4')} y la ${a(L.cisco, 'red de campus')}. Código: ${a(L.pf, 'prosperity-fidelity')}.`,
           `El trabajo de las prácticas es interno, así que no hay nada público. Todo está también en la página de ${a(L.work, 'proyectos y experiencia')}.`]] },
   nomoney: {
     en: [[`No. None of his projects moved real money. InvestCircles only read data and never placed orders, IMC Prosperity was a simulated market, and his cloud monitor sent alerts without executing anything. The internship's finance workflows prepared files for staff to review; they didn't post transactions.`]],
@@ -203,8 +206,8 @@ const R = {
     en: [[`Nice{name}! If you're curious how a student builds real things with AI tools, start with his internship or prosperity-fidelity, or ask me how this chat works.`]],
     es: [[`¡Qué bien{name}! Si te interesa cómo un estudiante construye cosas reales con IA, empieza por sus prácticas o por prosperity-fidelity, o pregúntame cómo funciona este chat.`]] },
   dev: {
-    en: [[`Nice{name}. You'll probably like prosperity-fidelity, which replays official competition runs and compares them fill by fill, or how this chat works without any model.`]],
-    es: [[`¡Bien{name}! Seguramente te guste prosperity-fidelity, que reproduce ejecuciones oficiales de la competición y las compara operación a operación, o cómo funciona este chat sin ningún modelo.`]] },
+    en: [[`Nice{name}. You'll probably like prosperity-fidelity, which replays official competition runs and compares them fill by fill, Title Odds, a fantasy-basketball model with an 11-season backtest, or how this chat works without any model.`]],
+    es: [[`¡Bien{name}! Seguramente te guste prosperity-fidelity, que reproduce ejecuciones oficiales de la competición y las compara operación a operación, Title Odds, un modelo de fantasy de baloncesto con un backtest de 11 temporadas, o cómo funciona este chat sin ningún modelo.`]] },
   thanks: {
     en: [[`Anytime{name}!`], [`Glad it helped. If you want to talk to Daniel himself, he's on ${LI}.`]],
     es: [[`¡De nada{name}!`], [`Me alegro de que te sirva. Si quieres hablar con Daniel, está en ${LI}.`]] },
@@ -349,6 +352,52 @@ const E = {
       team: {
         en: [`He works with the academy team; he isn't its founder. The website is his part, along with outreach support and the HubSpot setup.`],
         es: [`Trabaja con el equipo de la academia; no es su fundador. La web es su parte, junto con el apoyo a la captación y la configuración de HubSpot.`] },
+    },
+  },
+  titleodds: {
+    name: { en: 'Title Odds', es: 'Title Odds' }, label: { en: 'Live · open source', es: 'Publicado · open source' }, repo: 'title-odds',
+    order: ['overview', 'results', 'latest', 'stack', 'learn', 'status'],
+    f: {
+      overview: {
+        en: [`${a(L.to, 'Title Odds')} is a quant model for fantasy basketball that Daniel built in December 2026. A fantasy league works like a small market: most managers price a player by his season average. Title Odds works out what each player is really worth from here to the playoffs, with injuries, opponents and the schedule priced in, plays the rest of the season 4,000 times and shows the trades that raise your chance of winning the title.`,
+             `It runs in the browser with a demo league or your own ESPN head-to-head points league. There's no sign-up, your league never leaves your browser, and it updates every morning of the season.`],
+        es: [`${a(L.to, 'Title Odds')} es un modelo cuantitativo para el fantasy de baloncesto que Daniel hizo en diciembre de 2026. Una liga de fantasy funciona como un mercado pequeño: casi todos valoran a un jugador por su media de la temporada. Title Odds calcula lo que vale de verdad de aquí a los playoffs, con lesiones, rivales y calendario, juega el resto de la temporada 4.000 veces y enseña los traspasos que suben tus opciones de ganar el título.`,
+             `Funciona en el navegador con una liga de prueba o con tu propia liga de ESPN de enfrentamientos por puntos. No hace falta registrarse, tu liga no sale de tu navegador y se actualiza cada mañana de la temporada.`] },
+      results: {
+        en: [`He tuned it on two seasons, froze it and ran it on 11 older NBA seasons with 1,320 made-up leagues and real box scores. Teams that made the trade it liked best won the title 12.2% of the time, against 9.1% with no trade and 10.5% with a simple rule: +3.2 points (95% range +1.4 to +4.9), better in 9 of 11 seasons.`,
+             `Only the first version saw those seasons fresh; what came later is a second look at the same data. The clean test is this season, which the page grades every morning.`],
+        es: [`Lo ajustó con dos temporadas, lo congeló y lo probó en 11 temporadas anteriores de la NBA, con 1.320 ligas inventadas y estadísticas reales. Los equipos que hicieron el traspaso que más le gustaba ganaron el título el 12,2 % de las veces, frente al 9,1 % sin traspaso y el 10,5 % con una regla simple: +3,2 puntos (rango del 95 %: de +1,4 a +4,9), y salió mejor en 9 de 11 temporadas.`,
+             `Solo la primera versión vio esas temporadas sin conocerlas; lo que se añadió después es una segunda mirada a los mismos datos. La prueba limpia es esta temporada, que la página puntúa cada mañana.`] },
+      proof: { alias: 'results' },
+      accuracy: { alias: 'results' },
+      stack: {
+        en: [`Python for the model and the backtest, plain JavaScript for the page, boosted trees that correct the formula's past mistakes, and a Monte Carlo simulation of the season. GitHub Actions add last night's games and publish the page every morning. It's open source under the MIT license.`],
+        es: [`Python para el modelo y el backtest, JavaScript sin frameworks para la página, árboles de decisión potenciados (boosted trees) que corrigen los fallos pasados de la fórmula y una simulación Monte Carlo de la temporada. GitHub Actions añade los partidos de anoche y publica la página cada mañana. Es open source, con licencia MIT.`] },
+      role: {
+        en: [`His idea and his design: what the model should price, how to test it and what the page should show. He built it with AI coding tools and checks each change with tests before it goes live.`],
+        es: [`Idea y diseño suyos: qué tiene que valorar el modelo, cómo probarlo y qué tiene que enseñar la página. Lo construyó con agentes de código y comprueba cada cambio con pruebas antes de publicarlo.`] },
+      learn: {
+        en: [`Where it can lose, as his README puts it: the best trades for you take 2.6 points from the other team, and the ones that help both teams add only 0.8. The edge may be shrinking: on the two most recent seasons a simple rule did almost as well (+2.6 against +2.8). Injuries are the biggest risk, and eleven seasons is a small sample.`],
+        es: [`Dónde puede fallar, según su propio README: los mejores traspasos para ti le quitan 2,6 puntos al otro equipo, y los que ayudan a los dos solo suman 0,8. La ventaja puede estar bajando: en las dos temporadas más recientes una regla simple lo hizo casi igual de bien (+2,6 frente a +2,8). Las lesiones son el mayor riesgo, y once temporadas son una muestra pequeña.`] },
+      status: {
+        en: [`It's live at ${a(L.to, 'daniph04.github.io/title-odds')} with a demo league, and the code is on ${a(L.toCode, 'GitHub')}.`],
+        es: [`Está publicado en ${a(L.to, 'daniph04.github.io/title-odds')} con una liga de prueba, y el código está en ${a(L.toCode, 'GitHub')}.`] },
+      problem: {
+        en: [`Most fantasy managers price a player by his season average, which ignores injuries, opponents and the schedule. He wanted to price players the way a trader prices an asset, and to see which trades really raise the chance of winning the title.`],
+        es: [`Casi todos valoran a un jugador por su media de la temporada, sin tener en cuenta lesiones, rivales ni calendario. Quería valorarlos como un trader valora un activo y ver qué traspasos suben de verdad las opciones de ganar el título.`] },
+      money: {
+        en: [`No. There's no betting and no money in it: it compares fantasy trades, and your league stays in your browser.`],
+        es: [`No. No hay apuestas ni dinero: compara traspasos de fantasy, y tu liga se queda en tu navegador.`] },
+      sim: {
+        en: [`It uses real NBA box scores. The leagues in the backtest are made up; the live test is this season.`],
+        es: [`Usa estadísticas reales de la NBA. Las ligas del backtest son inventadas; la prueba en directo es esta temporada.`] },
+      team: {
+        en: [`Yes, it's his own project, built with AI coding tools.`],
+        es: [`Sí, es un proyecto suyo, hecho con agentes de código.`] },
+      privacy: {
+        en: [`There's no sign-up. A public ESPN league is read from its link; for a private one, the page shows how to copy the data over without a password. Either way, the league stays in your browser.`],
+        es: [`No hace falta registrarse. Una liga pública de ESPN se lee desde su enlace; para una privada, la página explica cómo copiar los datos sin contraseña. En los dos casos, la liga se queda en tu navegador.`] },
+      data: { alias: 'privacy' },
     },
   },
   investcircles: {
@@ -582,8 +631,10 @@ const E = {
       overview: {
         en: [`That's me. I'm a chat Daniel built for his site, with no AI model behind me: a script in your browser that matches your question to what he wrote, copes with typos, and remembers the current topic so follow-ups work.`],
         es: [`Ese soy yo. Soy un chat que Daniel hizo para su web, sin ningún modelo de IA detrás: un script en tu navegador que relaciona tu pregunta con lo que él escribió, aguanta erratas y recuerda el tema para que puedas seguir preguntando.`] },
-      stack: { en: [`Plain HTML, CSS and JavaScript on GitHub Pages. No framework, no server and no API key. Typed messages stay in your browser.`],
-               es: [`HTML, CSS y JavaScript en GitHub Pages. Sin framework, sin servidor y sin clave de API. Lo que escribes se queda en tu navegador.`] },
+      stack: { en: [`Plain HTML, CSS and JavaScript on GitHub Pages. No framework, no server and no API key. Typed messages stay in your browser.`,
+                    `Every morning a GitHub Action reads his public repositories and refreshes what I know about their latest changes, so a new commit reaches me the next day without anyone rewriting me.`],
+               es: [`HTML, CSS y JavaScript en GitHub Pages. Sin framework, sin servidor y sin clave de API. Lo que escribes se queda en tu navegador.`,
+                    `Cada mañana una GitHub Action lee sus repositorios públicos y actualiza lo que sé de sus últimos cambios, así que un commit nuevo me llega al día siguiente sin que nadie me reescriba.`] },
       role: { en: [`Daniel decided what I know and how I should sound, and built me with Claude Code. He sent me back for a rewrite when my answers sounded like an NPC.`],
               es: [`Daniel decidió qué sé y cómo tengo que sonar, y me construyó con Claude Code. Me mandó rehacer cuando mis respuestas sonaban a NPC.`] },
       problem: { en: [`He wanted visitors to ask instead of scroll, without paying per message or sending what they type anywhere, and without a bot that makes things up.`],
@@ -593,8 +644,8 @@ const E = {
     },
   },
 };
-const ORDER = ['damecode', 'tenerife', 'investcircles', 'imc', 'fidelity', 'cisco', 'cloud', 'tableau', 'tracker', 'atlas', 'fantasy', 'dani'];
-const MAIN = ['damecode', 'tenerife', 'investcircles', 'imc', 'fidelity', 'cisco'];
+const ORDER = ['damecode', 'tenerife', 'titleodds', 'investcircles', 'imc', 'fidelity', 'cisco', 'cloud', 'tableau', 'tracker', 'atlas', 'fantasy', 'dani'];
+const MAIN = ['damecode', 'tenerife', 'titleodds', 'investcircles', 'imc', 'fidelity', 'cisco'];
 
 /* hand-written short versions, used for "shorter" and "in one sentence" */
 const SHORT = {
@@ -612,6 +663,8 @@ const SHORT = {
                            es: `En damecode (junio–julio de 2026) trabajó con diez funciones de negocio de Grupo Herencia en flujos de Excel/VBA para Finanzas, herramientas para documentos de licitaciones y RR. HH. e informes de soporte, siempre con revisión humana.` },
   'e:tenerife:overview': { en: `Since November 2024 he has developed and maintained Tenerife Next Academy's bilingual website, from structure and content to the enquiry journey, using AI coding tools.`,
                            es: `Desde noviembre de 2024 desarrolla y mantiene la web bilingüe de Tenerife Next Academy, desde la estructura y los contenidos hasta el recorrido de consulta, con agentes de código.` },
+  'e:titleodds:overview': { en: `Title Odds is his quant model for fantasy basketball: it prices players, plays the rest of the season thousands of times and shows the trades with an edge, live in the browser.`,
+                            es: `Title Odds es su modelo cuantitativo para el fantasy de baloncesto: valora a los jugadores, juega el resto de la temporada miles de veces y enseña los traspasos con ventaja, en el navegador.` },
   'e:investcircles:overview': { en: `InvestCircles was his idea for discussing investments in private groups; he defined the product and directed an AI-assisted web and iOS build, now archived as a case study.`,
                                 es: `InvestCircles fue su idea para comentar inversiones en grupos privados; definió el producto y dirigió un desarrollo web e iOS asistido por IA, hoy archivado como estudio de caso.` },
   'e:imc:overview': { en: `He entered IMC Prosperity 4 alone as Tomato Cartel and finished 750th of 18,803 entries (top 4%) in a simulated trading market.`,
@@ -646,6 +699,8 @@ const TOPICS = {
   damecode: ['damecode', 'dame code', 'grupo herencia', 'herencia', 'internship', 'internships', 'intern', 'interned', 'practicas', 'becario', 'aston herencia',
              'business functions', 'ten business functions', 'process owners', 'funciones de negocio', 'la empresa', 'in the company', 'at the company'],
   tenerife: ['tenerife', 'tenerifenextacademy.com', 'academy website', 'academy site', 'the academy', 'web de la academia', 'tenerife next academy', 'next academy', 'academy', 'football academy', 'soccer academy', 'academia', 'tna', 'tna website', 'web de tna'],
+  titleodds: ['title odds', 'title-odds', 'titleodds', 'fantasy basketball', 'fantasy basketball model', 'basketball model', 'nba model', 'quant model', 'title chances',
+              'espn league', 'fantasy de baloncesto', 'modelo de baloncesto', 'modelo de la nba', 'modelo nba'],
   investcircles: ['investcircles', 'investcircles.com', 'invest circles', 'investcircle', 'circles', 'portfolio app', 'investing app', 'investment app', 'app de inversion'],
   imc: ['imc', 'prosperity', 'prosperity 4', 'trading competition', 'competition', 'competicion', 'tomato cartel', 'algorithmic trading', 'trading algorithms', 'quant competition'],
   fidelity: ['prosperity-fidelity', 'prosperity fidelity', 'fidelity', 'open source', 'open-source', 'opensource', 'backtester', 'backtesters'],
@@ -672,7 +727,7 @@ const FACETS = {
           'quality', 'probado', 'pruebas', 'comprobo', 'como lo comprobo', 'evidencia', 'se comprobo'],
   results: ['find', 'found', 'findings', 'what did he find', 'what did it show', 'encontro', 'descubrio', 'returns', 'ranking', 'rank', 'ranked', 'final position', 'where did he finish', 'place did he', 'clasificacion', 'quedo', 'results', 'result', 'impact', 'revenue', 'users', 'customers', 'clients', 'traction', 'hours saved', 'time saved', 'roi', 'bookings', 'conversion', 'conversions',
             'metrics', 'ingresos', 'usuarios', 'clientes', 'resultados', 'resultado', 'impacto', 'ahorro', 'horas ahorradas', 'reservas', 'metricas', 'paying'],
-  money: ['trade', 'trades', 'customer money', 'money', 'payment', 'payments', 'take payments', 'charge', 'pagos', 'cobra', 'move money', 'moves money', 'moved money', 'place trades', 'place orders', 'placed orders', 'execute trades', 'execute orders', 'handle money', 'make trades', 'orders',
+  money: ['bet', 'bets', 'betting', 'gambling', 'apuesta', 'apuestas', 'trade', 'trades', 'customer money', 'money', 'payment', 'payments', 'take payments', 'charge', 'pagos', 'cobra', 'move money', 'moves money', 'moved money', 'place trades', 'place orders', 'placed orders', 'execute trades', 'execute orders', 'handle money', 'make trades', 'orders',
           'mueve dinero', 'movia dinero', 'ordenes', 'colocaba ordenes', 'ejecutaba ordenes'],
   sim: ['real', 'production', 'deployment', 'deployed', 'real-world', 'real world', 'simulation', 'simulated', 'real money', 'was it real', 'simulado', 'simulacion', 'dinero real', 'es real', 'job at imc', 'work at imc', 'real deployment', 'real network', 'real university'],
   team: ['alone', 'solo', 'by himself', 'on his own', 'teammates', 'with a team', 'his team', 'team', 'group', 'group project', 'solo el', 'en equipo', 'trabajo en grupo',
@@ -701,6 +756,9 @@ const FACETS = {
   oracle: ['oracle', 'oracle cloud', 'vm', 'virtual machine', 'maquina virtual'],
   gcp: ['cloud run', 'firestore', 'cloud scheduler', 'google cloud', 'gcp'],
   accuracy: ['accuracy', 'accurate', 'how close', 'gap', 'gaps', 'difference', 'differences', 'precision', 'diferencia', 'diferencias', 'exacto'],
+  latest: ['what s new', 'whats new', 'what is new', 'anything new', 'latest', 'latest update', 'last update', 'recent changes', 'recently', 'updated', 'update', 'updates',
+           'changelog', 'last commit', 'novedades', 'que hay de nuevo', 'algo nuevo', 'ultima actualizacion', 'actualizacion', 'actualizado', 'ultimos cambios', 'lo ultimo',
+           'que ha cambiado', 'cambios recientes'],
   more: ['more', 'tell me more', 'more detail', 'more details', 'details', 'go on', 'elaborate', 'continue', 'longer', 'mas', 'cuentame mas', 'mas detalles', 'detalles', 'sigue', 'que mas'],
   overview: ['tell me about it', 'what is it', 'what was it', 'what is that', 'what was that', 'explain it', 'cuentamelo', 'que es', 'que era', 'que es eso'],
   all: ['everything', 'all about', 'deep dive', 'in detail', 'full story', 'tell me everything', 'todo sobre', 'a fondo', 'historia completa', 'cuentamelo todo'],
@@ -741,6 +799,8 @@ const INTENTS = {   // order matters on ties: earlier wins
   about: ['who is', 'who is daniel', 'about daniel', 'about him', 'tell me about him', 'tell me about daniel', 'what does he do', 'background', 'summary', 'introduce', 'profile', 'who',
           'elevator pitch', 'in short', '30 seconds', 'quien es', 'quien', 'sobre daniel', 'sobre el', 'resumen', 'perfil', 'a que se dedica', 'que hace daniel', 'presentacion',
           'en resumen', 'daniel', 'about', 'tell', 'sobre'],
+  latest: ['what s new', 'whats new', 'what is new', 'anything new', 'latest', 'latest updates', 'last update', 'recent changes', 'recently', 'updates', 'changelog',
+           'novedades', 'que hay de nuevo', 'algo nuevo', 'ultimas novedades', 'ultimos cambios', 'lo ultimo', 'que ha cambiado', 'cambios recientes'],
   projects: ['projects', 'project', 'built', 'build', 'portfolio', 'shipped', 'worked on', 'other projects', 'what has he built', 'what has he made',
              'proyectos', 'proyecto', 'construido', 'que ha hecho', 'que ha construido', 'otros proyectos', 'trabajos'],
   side: ['side projects', 'side project', 'personal projects', 'personal project', 'for himself', 'just for himself', 'hobby projects',
@@ -793,7 +853,7 @@ const LOW = new Set(['daniel', 'about', 'tell', 'sobre', 'who', 'quien', 'team',
                      'herencia', 'la empresa', 'orders', 'status', 'estado', 'link', 'group', 'solo', 'gap', 'difference', 'pipeline', 'sales', 'encaja']);
 const BROAD = new Set(['experience', 'about', 'projects', 'skills', 'work', 'education', 'ai', 'contact', 'results']);
 const SPECIFIC = ['level', 'returns', 'forage', 'crm', 'ml', 'health', 'aidata', 'certs', 'sales', 'limits', 'languages'];
-const GENERIC = new Set(['projects', 'about', 'skills', 'contact', 'experience', 'results', 'certs', 'thanks']);
+const GENERIC = new Set(['latest', 'projects', 'about', 'skills', 'contact', 'experience', 'results', 'certs', 'thanks']);
 const YES = new Set(['yes', 'yeah', 'yep', 'yup', 'sure', 'ok', 'okay', 'go on', 'go ahead', 'please', 'yes please', 'si', 'claro', 'vale', 'venga', 'dale', 'por favor',
                      'si por favor', 'another', 'another one', 'otro', 'otra']);
 const NO = new Set(['no', 'nope', 'nah', 'no thanks', 'no thank you', 'no gracias', 'not now', 'ahora no']);
@@ -803,7 +863,7 @@ const PERSON = new Set(['about', 'hobbies', 'education', 'languages', 'work', 's
 const MORE = { about: 'experience', experience: 'projects', projects: 'side', side: 'favorite', work: 'why', why: 'howwork', howwork: 'personality', personality: 'hobbies',
                ai: 'aidata', aidata: 'howwork', skills: 'certs', certs: 'crm', crm: 'sales', sales: 'work', ml: 'skills', health: 'ml', education: 'ml', languages: 'hobbies',
                hobbies: 'running', running: 'football', football: 'side', goals: 'work', favorite: 'projects', funfact: 'funfact', joke: 'funfact', recruiter: 'why',
-               bot: 'capabilities', capabilities: 'projects', contact: 'work', liveall: 'projects', results: 'why', limits: 'goals', forage: 'experience' };
+               bot: 'capabilities', capabilities: 'projects', contact: 'work', liveall: 'projects', latest: 'projects', results: 'why', limits: 'goals', forage: 'experience' };
 
 /* ================================================================== text helpers */
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‐-―−]/g, '-')
@@ -909,6 +969,7 @@ function instructions(text) {
 
 /* ================================================================== resolving a question */
 function facetText(id, facet, lang, depth) {
+  if (facet === 'latest') return latestText(id, lang);
   const ent = E[id]; let f = ent.f[facet];
   if (!f) return null;
   if (f.alias) return depth > 3 ? null : facetText(id, f.alias, lang, (depth || 0) + 1);
@@ -932,6 +993,7 @@ function analyze(text) {
 }
 /* does the current entity answer this facet (directly or through a close one)? */
 function facetFor(id, fac) {
+  if (fac === 'latest') return 'latest';
   const f = E[id].f;
   if (f[fac]) return fac;
   if (FALLBACK[fac] && f[FALLBACK[fac]]) return FALLBACK[fac];
@@ -955,6 +1017,8 @@ function resolve(text, c) {
     if (!A.fac && told && /\b(how many|how much|when|where|which|who|why|what kind|cuantos|cuantas|cuando|donde|cual|cuales|quien)\b/.test(A.nq)) return { kind: 'clarify', id: A.ent, score: 1 };
     return { kind: 'ent', id: A.ent, facet: fac || (concrete ? null : A.fac), score: A.es + A.fs };
   }
+  /* "what's new in his projects?" is about all of them, even in the middle of one */
+  if (A.fac === 'latest' && /\b(projects|proyectos|all|todos|todo|everything|github)\b/.test(A.nq)) return { kind: 'gen', id: 'latest', score: A.fs };
   /* 2. a concrete question about the entity we are talking about */
   if (concrete && c.entity && (!A.gen || generic || A.fs > A.gs)) {
     const fac = facetFor(c.entity, A.fac);
@@ -974,7 +1038,7 @@ function resolve(text, c) {
   if ((A.fac === 'money' || A.fac === 'sim') && (!A.gen || generic)) return { kind: 'gen', id: 'nomoney', score: A.fs };
   if (A.gen && A.gs >= 1) return { kind: 'gen', id: A.gen, score: A.gs };
   if (concrete) return { kind: 'gen', id: { stack: 'skills', status: 'liveall', role: 'about', problem: 'about', learn: 'howwork', proof: 'howwork', results: 'results',
-    team: 'experience', money: 'nomoney', sim: 'nomoney', built: 'projects', certs: 'certs', overview: 'about' }[A.fac] || 'about', score: A.fs };
+    team: 'experience', money: 'nomoney', sim: 'nomoney', built: 'projects', certs: 'certs', overview: 'about', latest: 'latest' }[A.fac] || 'about', score: A.fs };
   return null;
 }
 const keyOf = r => r.kind === 'ent' ? `e:${r.id}:${r.facet && !['more', 'all'].includes(r.facet) ? r.facet : nextFacet(r.id) || 'done'}` : `g:${r.id}`;
@@ -1013,6 +1077,8 @@ function content(r, lang) {
     if (r.f < 0) return [FACTS.done[lang]];
     return [FACTS[lang][r.f] + (r.left > 1 ? ' ' + FACTS.more[lang] : '')];
   }
+  if (r.id === 'latest') return latestAll(lang);
+  if (r.id === 'projects' && DYN.length) return [...R.projects[lang][r.v || 0], newerOnGithub(lang)];
   return R[r.id][lang][r.v || 0];
 }
 function commit(r) {
@@ -1055,31 +1121,33 @@ const FCH = {
         privacy: 'How did privacy work?', data: 'How was the data protected?', brokers: 'Which brokers?', ios: 'Is there an iPhone app?', prs: 'Were his PRs merged?',
         seo: 'What about SEO?', news: 'How does the news section work?', excel: 'What about the Excel work?', pdf: 'And the tender PDFs?', hr: 'How did he handle HR documents?',
         reports: 'What reports did he build?', aston: 'What about the sales team?', delivered: 'What was delivered and what was proposed?', built: 'Was it built?',
-        certs: 'Any cloud certifications?', oracle: 'And Oracle Cloud?', gcp: 'What ran on Google Cloud?', accuracy: 'How close were the results?' },
+        certs: 'Any cloud certifications?', oracle: 'And Oracle Cloud?', gcp: 'What ran on Google Cloud?', accuracy: 'How close were the results?',
+        latest: 'What changed recently?' },
   es: { overview: 'Cuéntamelo', role: '¿Qué hizo él?', stack: '¿Con qué está hecho?', status: '¿Se puede ver?', problem: '¿Qué problema resolvía?',
         learn: '¿Qué aprendió?', proof: '¿Cómo se comprobó?', results: '¿Hay resultados medidos?', money: '¿Mueve dinero?', sim: '¿Era real?', team: '¿Lo hizo solo?',
         privacy: '¿Cómo funcionaba la privacidad?', data: '¿Cómo se protegieron los datos?', brokers: '¿Qué brókers?', ios: '¿Hay app de iPhone?', prs: '¿Le aceptaron las PR?',
         seo: '¿Y el SEO?', news: '¿Cómo funcionan las noticias?', excel: '¿Y lo de Excel?', pdf: '¿Y los PDF de licitaciones?', hr: '¿Cómo trató los documentos de RR. HH.?',
         reports: '¿Qué informes hizo?', aston: '¿Y el equipo comercial?', delivered: '¿Qué se entregó y qué se propuso?', built: '¿Se construyó?',
-        certs: '¿Tiene certificaciones de cloud?', oracle: '¿Y Oracle Cloud?', gcp: '¿Qué funcionaba en Google Cloud?', accuracy: '¿Cuánto se acercaban los resultados?' },
+        certs: '¿Tiene certificaciones de cloud?', oracle: '¿Y Oracle Cloud?', gcp: '¿Qué funcionaba en Google Cloud?', accuracy: '¿Cuánto se acercaban los resultados?',
+        latest: '¿Qué ha cambiado hace poco?' },
 };
 const ECH = {
-  en: { damecode: 'What did he do in his internship?', tenerife: 'Tell me about Tenerife Next Academy', investcircles: 'Tell me about InvestCircles', imc: 'What was IMC Prosperity?',
+  en: { damecode: 'What did he do in his internship?', tenerife: 'Tell me about Tenerife Next Academy', titleodds: 'What is Title Odds?', investcircles: 'Tell me about InvestCircles', imc: 'What was IMC Prosperity?',
         fidelity: 'What is prosperity-fidelity?', cisco: 'Tell me about the campus network', cloud: 'What cloud work has he done?', tableau: 'Tell me about the Tableau project',
-        tracker: 'What was the TNA Performance Tracker?', atlas: 'What is ATLAS?', fantasy: 'What about the fantasy model?', dani: 'How does this chat work?' },
-  es: { damecode: '¿Qué hizo en sus prácticas?', tenerife: 'Háblame de Tenerife Next Academy', investcircles: 'Háblame de InvestCircles', imc: '¿Qué fue IMC Prosperity?',
+        tracker: 'What was the TNA Performance Tracker?', atlas: 'What is ATLAS?', fantasy: 'What is Fantasy Quant Lab?', dani: 'How does this chat work?' },
+  es: { damecode: '¿Qué hizo en sus prácticas?', tenerife: 'Háblame de Tenerife Next Academy', titleodds: '¿Qué es Title Odds?', investcircles: 'Háblame de InvestCircles', imc: '¿Qué fue IMC Prosperity?',
         fidelity: '¿Qué es prosperity-fidelity?', cisco: 'Háblame de la red del campus', cloud: '¿Qué ha hecho en cloud?', tableau: 'Háblame del proyecto de Tableau',
-        tracker: '¿Qué era el TNA Performance Tracker?', atlas: '¿Qué es ATLAS?', fantasy: '¿Y el modelo de fantasy?', dani: '¿Cómo funciona este chat?' },
+        tracker: '¿Qué era el TNA Performance Tracker?', atlas: '¿Qué es ATLAS?', fantasy: '¿Qué es Fantasy Quant Lab?', dani: '¿Cómo funciona este chat?' },
 };
 const FOLLOW = {
-  start: ['exp', 'built', 'ai'], about: ['exp', 'built', 'job'], experience: ['e:damecode', 'e:tenerife', 'built'], projects: ['e:tenerife', 'e:investcircles', 'e:imc'],
+  start: ['exp', 'built', 'ai'], about: ['exp', 'built', 'job'], experience: ['e:damecode', 'e:tenerife', 'built'], projects: ['e:tenerife', 'e:titleodds', 'e:imc'], latest: ['e:titleodds', 'built', 'see'],
   side: ['e:atlas', 'e:fantasy', 'e:cloud'], work: ['hire', 'exp', 'reach'], contact: ['see', 'built'], ai: ['aidata', 'work', 'e:dani'], aidata: ['exp', 'ai', 'work'],
   skills: ['ai', 'certs', 'ml'], ml: ['skills', 'e:tableau'], health: ['ml', 'study'], crm: ['sales', 'certs', 'e:tenerife'], certs: ['skills', 'crm'], sales: ['exp', 'e:tenerife', 'job'],
   forage: ['exp', 'certs'], education: ['ml', 'langs', 'built'], languages: ['study', 'fun'], hobbies: ['run', 'foot', 'side'], running: ['e:atlas', 'foot', 'goals'],
-  football: ['e:fantasy', 'e:tenerife', 'fun'], why: ['exp', 'see', 'reach'], limits: ['goals', 'skills', 'exp'], howwork: ['exp', 'like', 'ai'], personality: ['work', 'fun', 'hire'],
+  football: ['e:titleodds', 'e:fantasy', 'e:tenerife'], why: ['exp', 'see', 'reach'], limits: ['goals', 'skills', 'exp'], howwork: ['exp', 'like', 'ai'], personality: ['work', 'fun', 'hire'],
   goals: ['job', 'run'], favorite: ['e:fidelity', 'exp'], results: ['see', 'exp'], liveall: ['e:tenerife', 'e:investcircles', 'exp'], funfact: ['fact2', 'joke', 'built'],
   joke: ['fact', 'who'], bot: ['e:dani', 'who', 'exp'], capabilities: ['exp', 'built', 'ai'], recruiter: ['exp', 'hire', 'see'], student: ['exp', 'e:fidelity', 'e:dani'],
-  dev: ['e:fidelity', 'e:dani', 'e:investcircles'], thanks: ['fun', 'reach'], bye: ['who'], private: ['job', 'exp'], unknown: ['exp', 'built', 'job'], lost: ['who', 'exp', 'built'],
+  dev: ['e:fidelity', 'e:titleodds', 'e:dani'], thanks: ['fun', 'reach'], bye: ['who'], private: ['job', 'exp'], unknown: ['exp', 'built', 'job'], lost: ['who', 'exp', 'built'],
   intro: ['who', 'exp', 'built'], greet: ['who', 'exp', 'built'], howareyou: ['who', 'exp', 'built'], ack: ['exp', 'built', 'job'], nothanks: [], langset: ['who', 'exp', 'built'],
   nolast: ['who', 'exp', 'built'],
 };
@@ -1114,6 +1182,68 @@ function chipsFor(follow, lang) {
   for (const k of follow) if (out.length < 3 && ok(k)) { out.push(k); used.add(k); }
   for (const k of POOL) if (out.length < 3 && ok(k)) { out.push(k); used.add(k); }
   return out.map(k => chipText(k, lang));
+}
+
+
+/* ================================================================== recent changes, from assets/projects.json
+   The page loads that file and hands it over with DANI.setProjects(). Entities below map to their public repository;
+   a repository on the list with no hand-written entry still gets a short answer from its own description. */
+const REPO = { titleodds: 'title-odds', tenerife: 'tenerife-next-academy-case-study', investcircles: 'investcircles-case-study',
+               imc: 'imc-prosperity-4-case-study', fidelity: 'prosperity-fidelity', cisco: 'cisco-campus-network-case-study' };
+const MON = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+              es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'] };
+let PROJ = null;
+const DYN = [];
+const h = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const day = (d, lang) => { const [y, m, dd] = String(d).split('-').map(Number); return `${dd} ${MON[lang][m - 1]} ${y}`; };
+const quote = (t, lang) => lang === 'es' ? `«${h(t)}»` : `“${h(t)}”`;
+const projOf = id => PROJ && PROJ.find(p => p.repo === (E[id].repo || REPO[id]));
+const NOFEED = { en: `I can't load his latest changes right now. You'll find them on ${GH}.`, es: `Ahora mismo no puedo cargar sus últimos cambios. Los tienes en ${GH}.` };
+function latestText(id, lang) {
+  const p = projOf(id);
+  if (!p || !p.commits || !p.commits.length) {
+    if (!PROJ && (E[id].repo || REPO[id])) return [NOFEED[lang]];
+    const n = E[id].name[lang];
+    return [lang === 'es' ? `Solo sigo los cambios con fecha de sus repositorios públicos, así que de ${n} no tengo nada más nuevo que lo que te he contado.`
+                          : `I only follow dated changes in his public repositories, so I have nothing newer on ${n} than what I've told you.`];
+  }
+  const [c0, ...rest] = p.commits, repo = a(p.url, h(p.repo));
+  const out = [lang === 'es' ? `Último cambio en el repositorio ${repo}, el ${day(c0.date, lang)}: ${quote(c0.title, lang)}.`
+                             : `Latest change in the ${repo} repository, on ${day(c0.date, lang)}: ${quote(c0.title, lang)}.`];
+  if (rest.length) out.push((lang === 'es' ? 'Antes: ' : 'Before that: ') + rest.slice(0, 2).map(c => `${day(c.date, lang)}, ${quote(c.title, lang)}`).join('; ') + '.');
+  return out;
+}
+function latestAll(lang) {
+  if (!PROJ) return [NOFEED[lang]];
+  const list = PROJ.filter(p => p.commits && p.commits.length).sort((x, y) => y.commits[0].date.localeCompare(x.commits[0].date)).slice(0, 4);
+  if (!list.length) return [NOFEED[lang]];
+  return [lang === 'es' ? 'Lo último en sus proyectos públicos:' : 'The latest in his public projects:',
+          '<ul>' + list.map(p => `<li><b>${a(p.url, h(p.name))}</b> (${day(p.commits[0].date, lang)}): ${quote(p.commits[0].title, lang)}</li>`).join('') + '</ul>',
+          lang === 'es' ? 'Pregúntame por cualquiera de ellos.' : 'Ask me about any of them.'];
+}
+function newerOnGithub(lang) {
+  const names = DYN.map(id => E[id].name[lang]);
+  const list = names.length > 1 ? names.slice(0, -1).join(', ') + (lang === 'es' ? ' y ' : ' and ') + names[names.length - 1] : names[0];
+  return lang === 'es' ? `Más reciente en GitHub: ${list}. Pregúntame por ${names.length > 1 ? 'ellos' : 'él'}.` : `Newer on GitHub: ${list}. Ask me about ${names.length > 1 ? 'them' : 'it'}.`;
+}
+function setProjects(data) {
+  if (!data || !Array.isArray(data.projects)) return;
+  PROJ = data.projects.filter(p => p && p.repo && p.url);
+  const known = new Set(Object.values(REPO));
+  for (const p of PROJ) {
+    if (known.has(p.repo)) continue;
+    const id = 'gh_' + p.repo.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (E[id]) continue;
+    const about = h(p.summary || p.description || ''), name = h(p.name || p.repo);
+    const site = p.homepage ? a(p.homepage, h(p.homepage.replace(/^https?:\/\//, '').replace(/\/$/, ''))) : null;
+    E[id] = { repo: p.repo, name: { en: name, es: name }, label: { en: 'Project', es: 'Proyecto' }, order: ['overview', 'latest', 'status'], f: {
+      overview: { en: [about || `${name} is one of his public projects.`], es: [about ? `${name}, con su propia descripción en inglés: «${about}»` : `${name} es uno de sus proyectos públicos.`] },
+      status: { en: [(site ? `You can see it at ${site}; the` : 'The') + ` code is on ${a(p.url, 'GitHub')}.`],
+                es: [(site ? `Se puede ver en ${site}, y el` : 'El') + ` código está en ${a(p.url, 'GitHub')}.`] } } };
+    TOPICS[id] = prep([p.name || p.repo, p.repo, p.repo.replace(/-/g, ' ')]);
+    ECH.en[id] = `Tell me about ${p.name || p.repo}`; ECH.es[id] = `Háblame de ${p.name || p.repo}`;
+    DYN.push(id);
+  }
 }
 
 /* ================================================================== one turn */
@@ -1220,5 +1350,5 @@ function reset(keepLang) {
 }
 function setLang(l) { ctx.pref = l; ctx.lang = l; }
 
-root.DANI = { reply, reset, setLang, get ctx() { return ctx; }, norm, resolve: t => resolve(t, ctx), E, R, FACTS, L };
+root.DANI = { reply, reset, setLang, setProjects, get ctx() { return ctx; }, norm, resolve: t => resolve(t, ctx), E, R, FACTS, L };
 })(typeof window !== 'undefined' ? window : globalThis);

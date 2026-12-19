@@ -1,0 +1,144 @@
+{
+ "generated": "2026-12-19",
+ "note": "Built every morning by .github/workflows/projects.yml from public repositories. Read by DANI, /work and /terminal.",
+ "projects": [
+  {
+   "repo": "title-odds",
+   "name": "Title Odds",
+   "url": "https://github.com/daniph04/title-odds",
+   "homepage": "https://daniph04.github.io/title-odds/",
+   "description": "A quant model for fantasy basketball. It prices players, simulates the season and finds trades with an edge.",
+   "summary": "A fantasy league is a small market. Most managers price a player by his season average. This model works out what he is really worth from here to the playoffs, plays the rest of the season thousands of times, and shows you the trades with an edge.",
+   "archived": false,
+   "commits": [
+    {
+     "date": "2026-12-19",
+     "title": "First game back from a long absence, and what a bad or a good week really means"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "Backtest the model the page runs, and a simpler README"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "Separate Pages build and deployment and isolate retry artifacts"
+    }
+   ]
+  },
+  {
+   "repo": "tenerife-next-academy-case-study",
+   "name": "Tenerife Next Academy",
+   "url": "https://github.com/daniph04/tenerife-next-academy-case-study",
+   "homepage": "https://www.tenerifenextacademy.com/",
+   "description": "The English and Spanish website I build and maintain for a football training-trip programme in Tenerife. Next.js and TypeScript.",
+   "summary": "I build and maintain the English and Spanish website for a football training-trip programme in Tenerife. It helps coaches, teams and families understand the facilities, accommodation and programme before sending an enquiry.",
+   "archived": false,
+   "commits": [
+    {
+     "date": "2026-12-18",
+     "title": "Clarify the project overview, status and supporting documentation"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "README banner and buttons in the style of the DANI site"
+    },
+    {
+     "date": "2026-08-11",
+     "title": "Restore the official Tenerife website link"
+    }
+   ]
+  },
+  {
+   "repo": "investcircles-case-study",
+   "name": "InvestCircles",
+   "url": "https://github.com/daniph04/investcircles-case-study",
+   "homepage": "https://investcircles.com",
+   "description": "An archived web and iOS app for discussing investments in private groups. Product decisions, synthetic demos and engineering notes.",
+   "summary": "A web and iOS product I developed for discussing investments in private groups while choosing which portfolio information each group can see.",
+   "archived": false,
+   "commits": [
+    {
+     "date": "2026-12-18",
+     "title": "Clarify the project overview, status and supporting documentation"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "README banner and buttons in the style of the DANI site"
+    },
+    {
+     "date": "2026-08-11",
+     "title": "Replace the portfolio graph screenshot (#1)"
+    }
+   ]
+  },
+  {
+   "repo": "imc-prosperity-4-case-study",
+   "name": "IMC Prosperity 4",
+   "url": "https://github.com/daniph04/imc-prosperity-4-case-study",
+   "homepage": "",
+   "description": "My solo IMC Prosperity 4 entry: 750th of 18,803. Python trading strategies, testing and lessons from five simulated-market rounds.",
+   "summary": "I entered IMC's five-round simulated trading competition solo as Tomato Cartel and finished 750th of 18,803 entries worldwide (top 4%). IMC labels each entry a team, including solo entries.",
+   "archived": false,
+   "commits": [
+    {
+     "date": "2026-12-18",
+     "title": "Clarify the project overview, status and supporting documentation"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "README banner and buttons in the style of the DANI site"
+    },
+    {
+     "date": "2026-12-11",
+     "title": "Describe the entry as solo; remove the outdated evidence brief"
+    }
+   ]
+  },
+  {
+   "repo": "prosperity-fidelity",
+   "name": "prosperity-fidelity",
+   "url": "https://github.com/daniph04/prosperity-fidelity",
+   "homepage": "",
+   "description": "Compare an official IMC Prosperity 4 run with a local backtest: fills, positions, profit and the first point they diverge.",
+   "summary": "I built this after my solo IMC Prosperity 4 entry. The case study explains the competition; this repository contains the reusable comparison tool. The upstream backtester remains a separate community project.",
+   "archived": false,
+   "commits": [
+    {
+     "date": "2026-12-18",
+     "title": "Clarify the project overview, status and supporting documentation"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "README banner and buttons in the style of the DANI site"
+    },
+    {
+     "date": "2026-12-11",
+     "title": "README: Tomato Cartel was a solo entry"
+    }
+   ]
+  },
+  {
+   "repo": "cisco-campus-network-case-study",
+   "name": "Campus network",
+   "url": "https://github.com/daniph04/cisco-campus-network-case-study",
+   "homepage": "",
+   "description": "A four-building campus network designed and tested in Cisco Packet Tracer: nine VLANs, DHCP, routing and connectivity checks.",
+   "summary": "An individual university project completed in December 2025. I designed and tested a network for a hypothetical four-building campus, starting with room and device requirements and working through addressing, configuration and connectivity checks.",
+   "archived": false,
+   "commits": [
+    {
+     "date": "2026-12-18",
+     "title": "Clarify the project overview, status and supporting documentation"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "README banner and buttons in the style of the DANI site"
+    },
+    {
+     "date": "2026-08-20",
+     "title": "Add Cisco case study social preview"
+    }
+   ]
+  }
+ ]
+}
