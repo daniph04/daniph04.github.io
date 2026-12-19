@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   actions: write
+  pages: write
 
 concurrency:
   group: projects
@@ -32,6 +33,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
       - name: Commit if it changed
+        id: commit
         run: |
           git add assets/projects.json
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
@@ -39,3 +41,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh the project list for DANI"
           git push
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+      # a push made by this workflow's token may not start a Pages build by itself, so ask for one
+      - name: Publish the site
+        if: steps.commit.outputs.pushed == '1' && github.ref == 'refs/heads/main'
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
+        env:
+          GH_TOKEN: ${{ github.token }}
