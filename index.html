@@ -79,6 +79,14 @@
   .card:hover{border-color:var(--line2);background:var(--panel);transform:translateY(-2px)}
   .card b{display:block;font-weight:500;font-size:14.5px}
   .card span{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+  .shelf-h{margin-top:26px;width:100%;text-align:left;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .shelf{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+  .tile{text-align:left;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(20,22,28,.6);transition:border-color .25s,transform .25s}
+  .tile:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .tile img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-bottom:1px solid var(--line);background:#0f1116}
+  .tile b{display:block;font-size:13px;font-weight:500;padding:8px 10px 0;line-height:1.35}
+  .tile span{display:block;font-size:12px;color:var(--mute);padding:1px 10px 9px;line-height:1.35}
+  @media (max-width:640px){.shelf{grid-template-columns:1fr 1fr}}
 
   /* messages */
   #log{padding:12px 0 24px}
@@ -95,6 +103,10 @@
   .text li{margin:4px 0}
   .text li::marker{color:var(--mute)}
   .text b{font-weight:600;color:#fff}
+  .shot{display:block;margin:12px 0 2px;max-width:460px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);animation:rise .4s}
+  .shot:hover{border-color:var(--line2)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot span{display:block;padding:7px 11px;font-size:12.5px;line-height:1.4;color:var(--mute);border-top:1px solid var(--line)}
   .caret{display:inline-block;width:7px;height:16px;vertical-align:-2px;margin-left:2px;border-radius:2px;background:var(--acc);animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
   .thinking{display:inline-block;font-size:14.5px;background:linear-gradient(90deg,var(--mute) 0%,var(--mute) 40%,#fff 50%,var(--mute) 60%,var(--mute) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 1.6s linear infinite}
@@ -158,6 +170,8 @@
         <h1 id="hero-h">Hi, I'm DANI.</h1>
         <p id="hero-p">Ask me about Daniel Peña Hartwig: his internship, what he's built, how he works with AI and the role he's looking for.</p>
         <div class="cards" id="cards"></div>
+        <div class="shelf-h" id="shelf-h">Projects</div>
+        <div class="shelf" id="shelf"></div>
         <p class="alt" id="hero-alt"><a href="work/">Prefer to read? See his projects and experience</a></p>
       </section>
       <div id="log" aria-live="polite" aria-label="Conversation"></div>
@@ -187,22 +201,32 @@ fetch('assets/projects.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() :
 const UI = {
   en: { h: "Hi, I'm DANI.", p: "Ask me about Daniel Peña Hartwig: his internship, what he's built, how he works with AI and the role he's looking for.",
         alt: 'Prefer to read? See his projects and experience', ph: 'Ask about Daniel…', work: 'Projects', neu: 'New chat', copy: 'Copy', copied: 'Copied', think: 'Thinking',
-        fine: "DANI is a script in your browser that answers from what Daniel wrote. Typed messages aren't sent anywhere; voice input uses your browser's speech service. Facts reviewed 19 Dec 2026; project updates refresh every morning.",
+        fine: "DANI is a script in your browser that answers from what Daniel wrote. Typed messages aren't sent anywhere; voice input uses your browser's speech service. Facts reviewed 20 Dec 2026; project updates refresh every morning.",
         err: 'Something went wrong on my side. Please ask again.',
         aria: { home: 'Start a new chat', mic: 'Dictate a message', micStop: 'Stop dictating', send: 'Send message', msg: 'Message', lang: 'Answer language', log: 'Conversation', copy: 'Copy answer' },
         mic: { denied: 'Microphone access was blocked. You can type your question instead.', none: "I didn't catch that. Try again or type your question.",
                fail: "Voice input isn't available right now. You can type your question instead.", review: 'Check the text, then press Enter to send.' },
         cards: [['What did he do in his internship?', 'Automation work with ten business functions'], ['What has he built?', 'His projects, and what each one is'],
-                ['How does he use AI?', 'His process, and how he handles data'], ['Where can I see his work?', 'Live site, case studies and code']] },
+                ['How does he use AI?', 'His process, and how he handles data'], ['Where can I see his work?', 'Live site, case studies and code']],
+        shelfH: 'Projects, with pictures',
+        shelf: [['title-odds', 'Title Odds', 'Fantasy basketball model', 'What is Title Odds?'],
+                ['csc307', 'Recovery test · CSC 307', 'Files back in 7 minutes', 'Tell me about the CSC 307 recovery project'],
+                ['tableau', 'H-1B pay · Tableau', 'Published dashboard', 'Tell me about the Tableau dashboard'],
+                ['tenerife', 'Tenerife Next Academy', 'Live website', 'Tell me about Tenerife Next Academy']] },
   es: { h: 'Hola, soy DANI.', p: 'Pregúntame por Daniel Peña Hartwig: sus prácticas, lo que ha construido, cómo trabaja con IA y el puesto que busca.',
         alt: '¿Prefieres leer? Mira sus proyectos y su experiencia', ph: 'Pregunta por Daniel…', work: 'Proyectos', neu: 'Nuevo chat', copy: 'Copiar', copied: 'Copiado', think: 'Pensando',
-        fine: 'DANI es un script que funciona en tu navegador y responde con lo que Daniel ha escrito. Lo que escribes no se envía a ningún sitio; el dictado usa el servicio de voz de tu navegador. Datos revisados el 19 dic 2026; las novedades de los proyectos se actualizan cada mañana.',
+        fine: 'DANI es un script que funciona en tu navegador y responde con lo que Daniel ha escrito. Lo que escribes no se envía a ningún sitio; el dictado usa el servicio de voz de tu navegador. Datos revisados el 20 dic 2026; las novedades de los proyectos se actualizan cada mañana.',
         err: 'Algo ha fallado por mi parte. Vuelve a preguntar, por favor.',
         aria: { home: 'Empezar un chat nuevo', mic: 'Dictar un mensaje', micStop: 'Dejar de dictar', send: 'Enviar mensaje', msg: 'Mensaje', lang: 'Idioma de las respuestas', log: 'Conversación', copy: 'Copiar respuesta' },
         mic: { denied: 'El micrófono está bloqueado. Puedes escribir tu pregunta.', none: 'No te he entendido. Prueba otra vez o escribe tu pregunta.',
                fail: 'El dictado no está disponible ahora mismo. Puedes escribir tu pregunta.', review: 'Revisa el texto y pulsa Intro para enviarlo.' },
         cards: [['¿Qué hizo en sus prácticas?', 'Automatización con diez funciones de negocio'], ['¿Qué ha hecho?', 'Sus proyectos, y qué es cada uno'],
-                ['¿Cómo usa la IA?', 'Su proceso, y cómo trata los datos'], ['¿Dónde puedo ver su trabajo?', 'Web publicada, estudios de caso y código']] },
+                ['¿Cómo usa la IA?', 'Su proceso, y cómo trata los datos'], ['¿Dónde puedo ver su trabajo?', 'Web publicada, estudios de caso y código']],
+        shelfH: 'Proyectos, con imágenes',
+        shelf: [['title-odds', 'Title Odds', 'Modelo de fantasy NBA', '¿Qué es Title Odds?'],
+                ['csc307', 'Prueba de recuperación · CSC 307', 'Archivos de vuelta en 7 minutos', 'Háblame del proyecto de recuperación de CSC 307'],
+                ['tableau', 'Sueldos H-1B · Tableau', 'Dashboard publicado', 'Háblame del dashboard de Tableau'],
+                ['tenerife', 'Tenerife Next Academy', 'Web publicada', 'Háblame de Tenerife Next Academy']] },
 };
 
 const $ = s => document.querySelector(s);
@@ -231,6 +255,23 @@ function paintUI() {
     b.style.animation = `rise .45s ${80 + i * 70}ms both`;
     b.onclick = () => ask(title); cards.appendChild(b);
   });
+  $('#shelf-h').textContent = t.shelfH;
+  const shelf = $('#shelf'); shelf.innerHTML = '';
+  t.shelf.forEach(([img, title, sub, question], i) => {
+    const b = document.createElement('button'); b.className = 'tile'; b.type = 'button';
+    b.innerHTML = '<img alt="" loading="lazy" width="320" height="200"><b></b><span></span>';
+    b.querySelector('img').src = `assets/work/${img}.jpg`; b.querySelector('b').textContent = title; b.querySelector('span').textContent = sub;
+    b.setAttribute('aria-label', question);
+    b.style.animation = `rise .45s ${360 + i * 70}ms both`;
+    b.onclick = () => ask(question); shelf.appendChild(b);
+  });
+}
+function picture(target, m) {
+  const link = document.createElement('a'); link.className = 'shot'; link.href = m.href;
+  if (/^https?:/.test(m.href)) { link.target = '_blank'; link.rel = 'noopener'; }
+  link.innerHTML = '<img alt=""><span></span>';
+  link.querySelector('img').src = m.src; link.querySelector('span').textContent = m.cap;
+  target.appendChild(link); toBottom();
 }
 
 let noteTimer = null;
@@ -316,6 +357,7 @@ async function ask(text) {
       if (my !== gen) return;
       body.innerHTML = '';
       for (const p of r.paras) { await stream(body, p, my); if (my !== gen) return; }
+      if (r.media) picture(body, r.media);
       tools(row, r.lang); chips(row, r.chips);
     } catch (e) {
       console.error(e);

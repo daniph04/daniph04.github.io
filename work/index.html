@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daniel Peña Hartwig · Projects and experience</title>
-<meta name="description" content="Daniel Peña Hartwig: IT and AI double major at Carroll University (May 2027). His automation internship, the Tenerife Next Academy website, Title Odds, IMC Prosperity 4 and coursework, with what he did and where to see it.">
+<meta name="description" content="Daniel Peña Hartwig: IT and AI double major at Carroll University (May 2027). His automation internship, the Tenerife Next Academy website, Title Odds, a Linux recovery project, a Tableau dashboard and IMC Prosperity 4, with what he did and where to see it.">
 <link rel="canonical" href="https://daniph04.github.io/work/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://daniph04.github.io/work/">
 <meta property="og:title" content="Daniel Peña Hartwig · Projects and experience">
-<meta property="og:description" content="His automation internship, the Tenerife Next Academy website, Title Odds and IMC Prosperity 4: the problem, his part, the evidence and the link.">
+<meta property="og:description" content="His automation internship, the Tenerife Next Academy website, Title Odds, a Linux recovery project, a Tableau dashboard and IMC Prosperity 4: the problem, his part, the evidence and the link.">
 <meta property="og:image" content="https://daniph04.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -56,6 +56,14 @@
   dd{color:var(--soft);font-size:14.5px}
   .card ul{margin:6px 0 0 18px;color:var(--soft);font-size:14.5px}
   .card li{margin:3px 0}
+  .thumb{display:block;margin:-18px -18px 14px;aspect-ratio:16/9;overflow:hidden;border-radius:14px 14px 0 0;border:0;border-bottom:1px solid var(--line);background:#0f1116}
+  a.thumb:hover{border-color:var(--line)}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block;transition:transform .5s}
+  .thumb.fit img{object-fit:contain;object-position:center;padding:10px}
+  .card:hover .thumb img{transform:scale(1.025)}
+  .stat{margin-top:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .stat b{font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#bdf4ff,#7dd3fc 45%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--mute);font-size:13px;line-height:1.4;flex:1;min-width:160px}
   .upd{margin-top:10px;color:var(--mute);font-size:12.5px}
   .upd:empty{display:none}
   .links{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
@@ -110,9 +118,11 @@
       </article>
 
       <article class="card">
+        <a class="thumb" href="https://www.tenerifenextacademy.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="../assets/work/tenerife.jpg" alt="" loading="lazy" width="1200" height="674"></a>
         <h3>Website · Tenerife Next Academy</h3>
         <div class="meta">Since November 2024 · football training trips to Tenerife</div>
         <span class="tag live">Live website</span>
+        <div class="stat"><b>99/100</b><span>mobile Lighthouse score, September 2026</span></div>
         <dl>
           <dt>Problem</dt><dd>Coaches, players and families need different answers before they enquire.</dd>
           <dt>His part</dt><dd>Information structure, content, enquiry journey, build and testing with AI coding tools, SEO and maintenance; outreach support and a HubSpot follow-up setup. He isn't the founder.</dd>
@@ -135,29 +145,74 @@
     <h2 id="projects">Projects</h2>
     <div class="grid">
       <article class="card">
+        <a class="thumb" href="https://daniph04.github.io/title-odds/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="../assets/work/title-odds.jpg" alt="" loading="lazy" width="1200" height="806"></a>
         <h3>Title Odds</h3>
-        <div class="meta">December 2026 · Python and JavaScript</div>
+        <div class="meta">Since December 2026 · Python and JavaScript · updated every morning</div>
         <span class="tag live">Live · open source</span>
+        <div class="stat"><b>9.1% → 12.2%</b><span>titles won with its best trade, in a backtest on 11 NBA seasons</span></div>
         <dl>
           <dt>Problem</dt><dd>Most fantasy managers price a player by his season average. What is he really worth from here to the playoffs, and which trades raise the chance of winning the title?</dd>
-          <dt>His part</dt><dd>His idea and design: the model, the backtest and the page, built with AI coding tools. It prices players with injuries, opponents and schedule, plays the rest of the season 4,000 times and ranks trades.</dd>
-          <dt>Evidence</dt><dd>Backtested on 11 NBA seasons with 1,320 made-up leagues: the trades it liked best took title odds from 9.1% to 12.2% (+3.2 points, 95% range +1.4 to +4.9), against +1.4 for a simple rule. Only the first version saw those seasons fresh; this season is the live test.</dd>
+          <dt>His part</dt><dd>His idea and design: the model, the backtest and the page, built with AI coding agents. It prices every player with injuries, rest, opponents and missing teammates, plays the rest of the season 4,000 times, ranks trades and plans pickups. You can ask it about your league in plain words.</dd>
+          <dt>Evidence</dt><dd>Backtest on 11 NBA seasons with 1,320 made-up leagues: teams that made its best trade won 12.2% of titles, against 9.1% with no trade and 10.5% with a simple rule (+3.2 points, 95% range +1.4 to +4.9; better in 9 of 11 seasons). When it says 34%, the team wins 34% of the time. Only the first version saw those seasons fresh, so the clean test is this season, which the page grades every morning.</dd>
         </dl>
         <p class="upd" data-repo="title-odds"></p>
         <div class="links"><a href="https://daniph04.github.io/title-odds/" target="_blank" rel="noopener">Open it</a><a href="https://github.com/daniph04/title-odds" target="_blank" rel="noopener">Repository</a></div>
       </article>
 
       <article class="card">
+        <div class="thumb"><img src="../assets/work/csc307.jpg" alt="Terminal at the end of the recorded test: recovery time 427 seconds, recovered-data age 589 seconds" loading="lazy" width="1200" height="852"></div>
+        <h3>Business continuity &amp; recovery · CSC 307</h3>
+        <div class="meta">Fall 2026 · Systems Administration · team of three, which he led</div>
+        <span class="tag">Class project · recorded test</span>
+        <div class="stat"><b>7 min</b><span>until users had their files back. The target was 4 hours</span></div>
+        <dl>
+          <dt>Problem</dt><dd>A small company's shared Linux file server goes down. How fast can people get back to work, and do the right people, and only them, get their files back?</dd>
+          <dt>His part</dt><dd>Led the team. Set up Fedora Linux with SELinux, a firewall, group permissions and a backup every two hours to a separate disk, planned the recovery steps, and ran and recorded the test on his virtual machine. Scripts and commands were written with help from AI tools.</dd>
+          <dt>Evidence</dt><dd>In the recorded outage test, files were back 427 seconds after the outage, and the restored data was 589 seconds old. The backup passed its checksum check before the restore, and a user outside the group was still refused. A course simulation on a virtual machine, not a company server.</dd>
+        </dl>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="https://public.tableau.com/app/profile/daniel.pena.hartwig/viz/H-1BSponsorshipExplorer-WisconsinandChicago-Jul-Sep2025/LocalvsU_S_" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="../assets/work/tableau.jpg" alt="" loading="lazy" width="1150" height="620"></a>
+        <h3>H-1B Sponsorship Explorer · Tableau</h3>
+        <div class="meta">Fall 2026 · Data Visualization (BUS 307) · published 10 December 2026</div>
+        <span class="tag live">Live on Tableau Public</span>
+        <div class="stat"><b>−$20,470</b><span>median pay offer in Wisconsin against the U.S., IT and business jobs</span></div>
+        <dl>
+          <dt>Problem</dt><dd>Employers that hire on H-1B visas file the pay they offer with the U.S. Department of Labor. Do IT and business jobs in Wisconsin and Chicago pay less than the rest of the country for the same work, and who files the most?</dd>
+          <dt>His part</dt><dd>Built and published an interactive dashboard on 65,620 certified filings decided July–September 2025: local pay against the U.S. median for the same job, a map of where the jobs are, and the employers behind them.</dd>
+          <dt>Evidence</dt><dd>Live, with a Sources &amp; Notes page. Across these jobs the median yearly offer was $111,530 in Wisconsin and $130,710 in Chicago, against $132,000 for the U.S. A class project, not immigration advice.</dd>
+        </dl>
+        <div class="links"><a href="https://public.tableau.com/app/profile/daniel.pena.hartwig/viz/H-1BSponsorshipExplorer-WisconsinandChicago-Jul-Sep2025/LocalvsU_S_" target="_blank" rel="noopener">Open the dashboard</a></div>
+      </article>
+
+      <article class="card">
+        <a class="thumb fit" href="https://github.com/daniph04/imc-prosperity-4-case-study" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="../assets/work/imc.jpg" alt="" loading="lazy" width="970" height="264"></a>
         <h3>IMC Prosperity 4</h3>
         <div class="meta">2026 · global trading competition</div>
-        <span class="tag">Simulation · top 4%</span>
+        <span class="tag">Simulation · solo entry</span>
+        <div class="stat"><b>Top 4%</b><span>750th of 18,803 entries, and qualified for the finals</span></div>
         <dl>
           <dt>Problem</dt><dd>Write trading algorithms for five rounds of a simulated market, under position limits.</dd>
           <dt>His part</dt><dd>Entered solo as Tomato Cartel. Strategy research, testing and cost checks in Python with AI help; in the last round he dropped six of ten product categories that failed robustness checks.</dd>
-          <dt>Evidence</dt><dd>750th of 18,803 entries. Scores in the game's currency, not real money.</dd>
+          <dt>Evidence</dt><dd>750th of 18,803 entries; it qualified for the second, final phase on 20 April 2026. Scores in the game's currency, not real money.</dd>
         </dl>
         <p class="upd" data-repo="imc-prosperity-4-case-study"></p>
         <div class="links"><a href="https://github.com/daniph04/imc-prosperity-4-case-study" target="_blank" rel="noopener">Case study</a></div>
+      </article>
+
+      <article class="card">
+        <a class="thumb fit" href="https://github.com/daniph04/cisco-campus-network-case-study" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="../assets/work/cisco.jpg" alt="" loading="lazy" width="1200" height="502"></a>
+        <h3>Campus network</h3>
+        <div class="meta">December 2025 · Network Protocols course</div>
+        <span class="tag">Academic simulation</span>
+        <dl>
+          <dt>Problem</dt><dd>Design the network for a fictional four-building university.</dd>
+          <dt>His part</dt><dd>Individual project in Cisco Packet Tracer: nine VLANs, an IPv4 plan for about 520 connections, trunks, DHCP and routing between VLANs.</dd>
+          <dt>Evidence</dt><dd>Checked with switch output and ping tests. A simulation, not a real deployment.</dd>
+        </dl>
+        <p class="upd" data-repo="cisco-campus-network-case-study"></p>
+        <div class="links"><a href="https://github.com/daniph04/cisco-campus-network-case-study" target="_blank" rel="noopener">Case study</a></div>
       </article>
 
       <article class="card">
@@ -172,19 +227,6 @@
         <p class="upd" data-repo="prosperity-fidelity"></p>
         <div class="links"><a href="https://github.com/daniph04/prosperity-fidelity" target="_blank" rel="noopener">Repository</a><a href="https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04" target="_blank" rel="noopener">Pull requests</a></div>
       </article>
-
-      <article class="card">
-        <h3>Campus network</h3>
-        <div class="meta">December 2025 · Network Protocols course</div>
-        <span class="tag">Academic simulation</span>
-        <dl>
-          <dt>Problem</dt><dd>Design the network for a fictional four-building university.</dd>
-          <dt>His part</dt><dd>Individual project in Cisco Packet Tracer: nine VLANs, an IPv4 plan for about 520 connections, trunks, DHCP and routing between VLANs.</dd>
-          <dt>Evidence</dt><dd>Checked with switch output and ping tests. A simulation, not a real deployment.</dd>
-        </dl>
-        <p class="upd" data-repo="cisco-campus-network-case-study"></p>
-        <div class="links"><a href="https://github.com/daniph04/cisco-campus-network-case-study" target="_blank" rel="noopener">Case study</a></div>
-      </article>
     </div>
 
     <h2 id="coursework">Coursework and class projects</h2>
@@ -193,11 +235,6 @@
         <h3>Applied Machine Learning · Human-AI Interaction</h3>
         <span class="tag">Coursework</span>
         <dl><dd>Linear, Ridge and Lasso regression and logistic classification with Python, pandas and scikit-learn, evaluated with train/test splits, confusion matrices and ROC/AUC. NLP, text representation and embeddings in Human-AI Interaction. Course assignments, not research.</dd></dl>
-      </article>
-      <article class="card">
-        <h3>Tableau: H-1B labour data</h3>
-        <span class="tag warn">Class project · in progress</span>
-        <dl><dd>Analysis of public fiscal 2025 Q4 data on cases, wage offers and employers, built with AI help and checked against the source. Reviewed, not yet published, so there's no link yet.</dd></dl>
       </article>
       <article class="card">
         <h3>TNA Performance Tracker</h3>
@@ -242,7 +279,7 @@
       <p>The best way to reach Daniel is <a href="https://www.linkedin.com/in/daniel-pena-hartwig/" target="_blank" rel="noopener">LinkedIn</a>. There's no public CV on this site; ask him there for the current version. Code and case studies are on <a href="https://github.com/daniph04" target="_blank" rel="noopener">GitHub</a>.</p>
     </div>
 
-    <p class="foot">Facts reviewed on 10 December 2026. Internship work is internal and is described without company documents or names of people.</p>
+    <p class="foot">Facts reviewed on 20 December 2026. Internship work is internal and is described without company documents or names of people.</p>
   </main>
 </div>
 <script>

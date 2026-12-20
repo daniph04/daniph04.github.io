@@ -14,6 +14,7 @@ const L = {
   tn: 'https://www.tenerifenextacademy.com', tnCase: 'https://github.com/daniph04/tenerife-next-academy-case-study',
   cisco: 'https://github.com/daniph04/cisco-campus-network-case-study', imc: 'https://github.com/daniph04/imc-prosperity-4-case-study',
   to: 'https://daniph04.github.io/title-odds/', toCode: 'https://github.com/daniph04/title-odds',
+  tab: 'https://public.tableau.com/app/profile/daniel.pena.hartwig/viz/H-1BSponsorshipExplorer-WisconsinandChicago-Jul-Sep2025/LocalvsU_S_',
   pf: 'https://github.com/daniph04/prosperity-fidelity', prs: 'https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04',
 };
 const a = (h, t) => `<a href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
@@ -46,11 +47,11 @@ const R = {
           `Desde noviembre de 2024 también desarrolla y mantiene la web de Tenerife Next Academy y apoya su captación. Antes, de 2023 a 2025, trabajó para Carroll University Athletics en eventos, recepción y socorrismo mientras competía como nadador de la NCAA Division III.`]] },
   projects: {
     en: [[`The main ones, with what each one is:`,
-          `<ul><li><b>Tenerife Next Academy</b> (live website): the site for a football training-trip programme, which he develops and maintains.</li><li><b>Title Odds</b> (live, open source): a quant model for fantasy basketball that prices players and finds trades with an edge.</li><li><b>IMC Prosperity 4</b> (simulation): trading algorithms in a worldwide competition, top 4%.</li><li><b>prosperity-fidelity</b> (open source): compares an official competition run with a local replay.</li><li><b>Campus network</b> (academic simulation): a nine-VLAN network in Cisco Packet Tracer.</li></ul>`,
-          `His internship work is a separate story, and there's class work too: machine learning, a Tableau project and an operations proposal. Which one should I open?`]],
+          `<ul><li><b>Tenerife Next Academy</b> (live website): the site for a football training-trip programme, which he develops and maintains.</li><li><b>Title Odds</b> (live, open source): a quant model for fantasy basketball that prices players and finds trades with an edge.</li><li><b>Business continuity &amp; recovery</b> (CSC 307, class project): he led a team of three; in a recorded outage test users had their files back in 7 minutes, against a 4-hour target.</li><li><b>H-1B Sponsorship Explorer</b> (Tableau, published): pay offers for IT and business jobs in Wisconsin and Chicago against the U.S.</li><li><b>IMC Prosperity 4</b> (simulation): trading algorithms in a worldwide competition, top 4%.</li><li><b>prosperity-fidelity</b> (open source): compares an official competition run with a local replay.</li><li><b>Campus network</b> (academic simulation): a nine-VLAN network in Cisco Packet Tracer.</li></ul>`,
+          `His internship work is a separate story, and there's more class work too: machine learning and an operations proposal. Which one should I open?`]],
     es: [[`Los principales, y qué es cada uno:`,
-          `<ul><li><b>Tenerife Next Academy</b> (web publicada): la web de un programa de estancias de entrenamiento de fútbol, que desarrolla y mantiene.</li><li><b>Title Odds</b> (publicado, open source): un modelo cuantitativo para el fantasy de baloncesto que valora jugadores y encuentra traspasos con ventaja.</li><li><b>IMC Prosperity 4</b> (simulación): algoritmos de trading en una competición mundial, entre el 4 % mejor.</li><li><b>prosperity-fidelity</b> (open source): compara una ejecución oficial de la competición con su reproducción local.</li><li><b>Red de campus</b> (simulación académica): una red con nueve VLAN en Cisco Packet Tracer.</li></ul>`,
-          `Sus prácticas son otra historia, y también hay trabajo de clase: machine learning, un proyecto de Tableau y una propuesta de operaciones. ¿Cuál te abro?`]] },
+          `<ul><li><b>Tenerife Next Academy</b> (web publicada): la web de un programa de estancias de entrenamiento de fútbol, que desarrolla y mantiene.</li><li><b>Title Odds</b> (publicado, open source): un modelo cuantitativo para el fantasy de baloncesto que valora jugadores y encuentra traspasos con ventaja.</li><li><b>Continuidad y recuperación</b> (CSC 307, proyecto de clase): dirigió un equipo de tres; en una prueba de caída grabada, los usuarios recuperaron sus archivos en 7 minutos, con un objetivo de 4 horas.</li><li><b>H-1B Sponsorship Explorer</b> (Tableau, publicado): ofertas salariales de empleos de IT y negocio en Wisconsin y Chicago frente a EE. UU.</li><li><b>IMC Prosperity 4</b> (simulación): algoritmos de trading en una competición mundial, entre el 4 % mejor.</li><li><b>prosperity-fidelity</b> (open source): compara una ejecución oficial de la competición con su reproducción local.</li><li><b>Red de campus</b> (simulación académica): una red con nueve VLAN en Cisco Packet Tracer.</li></ul>`,
+          `Sus prácticas son otra historia, y hay más trabajo de clase: machine learning y una propuesta de operaciones. ¿Cuál te abro?`]] },
   side: {
     en: [[`Two small ones he built for himself: ATLAS, which plans his running training and sends workouts to his watch, and Fantasy Quant Lab, a model for his LaLiga Fantasy league. There's also a private monitoring service on Google Cloud, and this chat.`,
           `They're personal projects, so they show how he likes to build rather than professional results.`]],
@@ -358,13 +359,13 @@ const E = {
     f: {
       overview: {
         en: [`${a(L.to, 'Title Odds')} is a quant model for fantasy basketball that Daniel built in December 2026. A fantasy league works like a small market: most managers price a player by his season average. Title Odds works out what each player is really worth from here to the playoffs, with injuries, opponents and the schedule priced in, plays the rest of the season 4,000 times and shows the trades that raise your chance of winning the title.`,
-             `It runs in the browser with a demo league or your own ESPN head-to-head points league. There's no sign-up, your league never leaves your browser, and it updates every morning of the season.`],
+             `It runs in the browser with a demo league or your own ESPN head-to-head points league: you can ask about your league in plain words, test a trade or plan this week's pickups. There's no sign-up, your league never leaves your browser, and every morning of the season it adds last night's games and grades its own forecasts.`],
         es: [`${a(L.to, 'Title Odds')} es un modelo cuantitativo para el fantasy de baloncesto que Daniel hizo en diciembre de 2026. Una liga de fantasy funciona como un mercado pequeño: casi todos valoran a un jugador por su media de la temporada. Title Odds calcula lo que vale de verdad de aquí a los playoffs, con lesiones, rivales y calendario, juega el resto de la temporada 4.000 veces y enseña los traspasos que suben tus opciones de ganar el título.`,
-             `Funciona en el navegador con una liga de prueba o con tu propia liga de ESPN de enfrentamientos por puntos. No hace falta registrarse, tu liga no sale de tu navegador y se actualiza cada mañana de la temporada.`] },
+             `Funciona en el navegador con una liga de prueba o con tu propia liga de ESPN de enfrentamientos por puntos: puedes preguntarle por tu liga con tus palabras, probar un traspaso o planear los fichajes de la semana. No hace falta registrarse, tu liga no sale de tu navegador y cada mañana de la temporada añade los partidos de anoche y puntúa sus propios pronósticos.`] },
       results: {
-        en: [`He tuned it on two seasons, froze it and ran it on 11 older NBA seasons with 1,320 made-up leagues and real box scores. Teams that made the trade it liked best won the title 12.2% of the time, against 9.1% with no trade and 10.5% with a simple rule: +3.2 points (95% range +1.4 to +4.9), better in 9 of 11 seasons.`,
+        en: [`He tuned it on two seasons, froze it and ran it on 11 older NBA seasons with 1,320 made-up leagues and real box scores. Teams that made the trade it liked best won the title 12.2% of the time, against 9.1% with no trade and 10.5% with a simple rule: +3.2 points (95% range +1.4 to +4.9), better in 9 of 11 seasons. Its odds are honest too: when it says 34%, the team wins the title 34% of the time.`,
              `Only the first version saw those seasons fresh; what came later is a second look at the same data. The clean test is this season, which the page grades every morning.`],
-        es: [`Lo ajustó con dos temporadas, lo congeló y lo probó en 11 temporadas anteriores de la NBA, con 1.320 ligas inventadas y estadísticas reales. Los equipos que hicieron el traspaso que más le gustaba ganaron el título el 12,2 % de las veces, frente al 9,1 % sin traspaso y el 10,5 % con una regla simple: +3,2 puntos (rango del 95 %: de +1,4 a +4,9), y salió mejor en 9 de 11 temporadas.`,
+        es: [`Lo ajustó con dos temporadas, lo congeló y lo probó en 11 temporadas anteriores de la NBA, con 1.320 ligas inventadas y estadísticas reales. Los equipos que hicieron el traspaso que más le gustaba ganaron el título el 12,2 % de las veces, frente al 9,1 % sin traspaso y el 10,5 % con una regla simple: +3,2 puntos (rango del 95 %: de +1,4 a +4,9), y salió mejor en 9 de 11 temporadas. Y sus probabilidades son fiables: cuando dice 34 %, el equipo gana el título el 34 % de las veces.`,
              `Solo la primera versión vio esas temporadas sin conocerlas; lo que se añadió después es una segunda mirada a los mismos datos. La prueba limpia es esta temporada, que la página puntúa cada mañana.`] },
       proof: { alias: 'results' },
       accuracy: { alias: 'results' },
@@ -558,17 +559,50 @@ const E = {
     },
   },
   tableau: {
-    name: { en: 'the Tableau project', es: 'el proyecto de Tableau' }, label: { en: 'Class project · in progress', es: 'Proyecto de clase · en curso' },
-    order: ['overview', 'status'],
+    name: { en: 'the Tableau dashboard', es: 'el dashboard de Tableau' }, label: { en: 'Class project · published', es: 'Proyecto de clase · publicado' },
+    order: ['overview', 'results', 'stack', 'status'],
     f: {
       overview: {
-        en: [`For his Data Visualization class he's working on a Tableau analysis of public H-1B labour data for fiscal 2025 Q4: cases, wage offers and employers, with filters, empty states and checks against the source data. It was built with AI assistance.`,
-             `As of 10 December the workbook has been reviewed, but it isn't published on Tableau Public yet and his individual contribution for the presentation is still being finalised, so there's no demo link.`],
-        es: [`Para su asignatura de Data Visualization trabaja en un análisis en Tableau de datos públicos H-1B del año fiscal 2025 T4: casos, ofertas salariales y empleadores, con filtros, estados vacíos y controles contra los datos de origen. Se construyó con ayuda de IA.`,
-             `A 10 de diciembre el workbook está revisado, pero aún no está publicado en Tableau Public y su contribución individual para la presentación se está cerrando, así que no hay enlace de demo.`] },
-      status: { en: [`Not published yet, so there's no link. It isn't immigration advice either; it's a data visualisation exercise.`],
-                es: [`Todavía no está publicado, así que no hay enlace. Tampoco es asesoramiento migratorio; es un ejercicio de visualización de datos.`] },
-      role: { alias: 'overview' }, stack: { alias: 'overview' },
+        en: [`For his Data Visualization class (BUS 307, fall 2026) he built and published ${a(L.tab, 'H-1B Sponsorship Explorer')}, an interactive Tableau dashboard. Employers that hire on H-1B visas file the pay they offer with the U.S. Department of Labor; the dashboard uses 65,620 certified filings for IT and business jobs, decided July–September 2025.`,
+             `It compares pay offers in Wisconsin and Chicago with the U.S. median for the same job, maps where the jobs are and shows which employers file the most.`],
+        es: [`Para su asignatura de Data Visualization (BUS 307, otoño de 2026) hizo y publicó ${a(L.tab, 'H-1B Sponsorship Explorer')}, un dashboard interactivo de Tableau. Las empresas que contratan con visado H-1B declaran al Departamento de Trabajo de EE. UU. el sueldo que ofrecen; el dashboard usa 65.620 de esas solicitudes aprobadas para empleos de IT y de negocio, decididas entre julio y septiembre de 2025.`,
+             `Compara las ofertas salariales de Wisconsin y Chicago con la mediana de EE. UU. para el mismo puesto, enseña en un mapa dónde están los empleos y qué empresas presentan más solicitudes.`] },
+      results: {
+        en: [`Across these jobs the median yearly offer was $111,530 in Wisconsin and $130,710 in Chicago, against $132,000 for the whole U.S.: Wisconsin $20,470 below, Chicago only $1,290 below. Software developers are the biggest group in both places, 751 of 1,687 cases.`],
+        es: [`En estos empleos, la oferta anual mediana fue de 111.530 $ en Wisconsin y 130.710 $ en Chicago, frente a 132.000 $ en todo EE. UU.: Wisconsin, 20.470 $ por debajo; Chicago, solo 1.290 $. Los desarrolladores de software son el grupo más grande en los dos sitios, 751 de 1.687 casos.`] },
+      stack: {
+        en: [`Tableau, with the Department of Labor's public LCA disclosure file for fiscal 2025, Q4. Four pages: Local vs U.S., Jobs & Pay, Companies, and Sources & Notes, with filters by job group, job and place.`],
+        es: [`Tableau, con el archivo público de solicitudes LCA del Departamento de Trabajo del año fiscal 2025, T4. Cuatro páginas: Local vs U.S., Jobs & Pay, Companies y Sources & Notes, con filtros por grupo de empleo, puesto y lugar.`] },
+      status: { en: [`It's live on ${a(L.tab, 'Tableau Public')}. It's a data visualisation project, not immigration advice.`],
+                es: [`Está publicado en ${a(L.tab, 'Tableau Public')}. Es un proyecto de visualización de datos, no asesoramiento migratorio.`] },
+      team: { en: [`It was his own project for the class.`], es: [`Fue un proyecto suyo para la asignatura.`] },
+      role: { alias: 'overview' }, proof: { alias: 'results' },
+    },
+  },
+  csc307: {
+    name: { en: 'the CSC 307 recovery project', es: 'el proyecto de recuperación de CSC 307' }, label: { en: 'Class project · team of three', es: 'Proyecto de clase · equipo de tres' },
+    order: ['overview', 'results', 'stack', 'role', 'status'],
+    f: {
+      overview: {
+        en: [`For his Systems Administration class (CSC 307, fall 2026) Daniel led a team of three on a business continuity and recovery plan for a small company's shared Linux file server: if the team's folder disappears, how fast can people get back to work, and do only the right people get their files back?`,
+             `They set up Fedora Linux with SELinux, a firewall, group permissions and a backup every two hours to a separate disk, then recorded a full outage test, step by step.`],
+        es: [`Para su asignatura de Administración de Sistemas (CSC 307, otoño de 2026) Daniel dirigió un equipo de tres en un plan de continuidad y recuperación para el servidor de archivos Linux de una pequeña empresa: si desaparece la carpeta del equipo, ¿cuánto se tarda en volver a trabajar, y recuperan sus archivos solo las personas que deben?`,
+             `Montaron Fedora Linux con SELinux, cortafuegos, permisos por grupo y una copia de seguridad cada dos horas en otro disco, y grabaron una prueba de caída completa, paso a paso.`] },
+      results: {
+        en: [`In the recorded test the files were back 427 seconds (about 7 minutes) after the outage, against a 4-hour target, and the restored data was 589 seconds old. The backup passed its checksum check before the restore, owners and permissions matched, and a user outside the group was still refused.`],
+        es: [`En la prueba grabada, los archivos volvieron 427 segundos (unos 7 minutos) después de la caída, con un objetivo de 4 horas, y los datos recuperados tenían 589 segundos de antigüedad. La copia pasó la comprobación de checksums antes de restaurar, propietarios y permisos coincidían, y un usuario de fuera del grupo seguía sin acceso.`] },
+      stack: {
+        en: [`Fedora Linux on a virtual machine, systemd timers for the backups, rsync, SHA-256 checksums to check the copy, SELinux labels restored with restorecon, firewalld and group permissions, and the system log to record the exercise.`],
+        es: [`Fedora Linux en una máquina virtual, temporizadores de systemd para las copias, rsync, checksums SHA-256 para comprobar la copia, etiquetas de SELinux restauradas con restorecon, firewalld y permisos por grupo, y el registro del sistema para dejar constancia.`] },
+      role: {
+        en: [`He led the team, planned the recovery steps, and ran and recorded the test on his own virtual machine. The scripts and commands were written with help from AI tools; he checked each step in the recording.`],
+        es: [`Dirigió el equipo, planeó los pasos de recuperación, y ejecutó y grabó la prueba en su propia máquina virtual. Los scripts y comandos se escribieron con ayuda de IA; él comprobó cada paso en la grabación.`] },
+      status: {
+        en: [`It was a course simulation on a virtual machine, not a company server. The recording and the report are team work, so they aren't public, but he can walk through them in an interview.`],
+        es: [`Fue una simulación de clase en una máquina virtual, no el servidor de una empresa. La grabación y el informe son trabajo del equipo, así que no son públicos, pero puede enseñarlos en una entrevista.`] },
+      sim: { alias: 'status' },
+      team: { en: [`A team of three, which he led.`], es: [`Un equipo de tres, que dirigió él.`] },
+      proof: { alias: 'results' }, accuracy: { alias: 'results' },
     },
   },
   cloud: {
@@ -642,8 +676,8 @@ const E = {
     },
   },
 };
-const ORDER = ['damecode', 'tenerife', 'titleodds', 'imc', 'fidelity', 'cisco', 'cloud', 'tableau', 'tracker', 'atlas', 'fantasy', 'dani'];
-const MAIN = ['damecode', 'tenerife', 'titleodds', 'imc', 'fidelity', 'cisco'];
+const ORDER = ['damecode', 'tenerife', 'titleodds', 'csc307', 'imc', 'fidelity', 'cisco', 'cloud', 'tableau', 'tracker', 'atlas', 'fantasy', 'dani'];
+const MAIN = ['damecode', 'tenerife', 'titleodds', 'csc307', 'imc', 'fidelity', 'cisco'];
 
 /* hand-written short versions, used for "shorter" and "in one sentence" */
 const SHORT = {
@@ -669,6 +703,10 @@ const SHORT = {
                       es: `Participó solo en IMC Prosperity 4 como Tomato Cartel y quedó 750 de 18.803 entradas (top 4 %) en un mercado de trading simulado.` },
   'e:fidelity:overview': { en: `prosperity-fidelity is his open-source tool that compares an official IMC Prosperity run with a local replay to show where they diverge.`,
                            es: `prosperity-fidelity es su herramienta open source que compara una ejecución oficial de IMC Prosperity con su reproducción local para ver dónde difieren.` },
+  'e:csc307:overview': { en: `In his Systems Administration class he led a team of three on a recovery plan for a Linux file server; in the recorded outage test users had their files back in 7 minutes, against a 4-hour target.`,
+                         es: `En Administración de Sistemas dirigió un equipo de tres en un plan de recuperación para un servidor de archivos Linux; en la prueba de caída grabada, los usuarios recuperaron sus archivos en 7 minutos, con un objetivo de 4 horas.` },
+  'e:tableau:overview': { en: `H-1B Sponsorship Explorer is his published Tableau dashboard: pay offers for IT and business jobs in Wisconsin and Chicago against the U.S., from 65,620 Department of Labor filings.`,
+                          es: `H-1B Sponsorship Explorer es su dashboard publicado en Tableau: ofertas salariales de IT y negocio en Wisconsin y Chicago frente a EE. UU., con 65.620 solicitudes del Departamento de Trabajo.` },
   'e:cisco:overview': { en: `An academic Cisco Packet Tracer design of a four-building campus network with nine VLANs, checked with switch output and ping tests.`,
                         es: `Un diseño académico en Cisco Packet Tracer de la red de un campus con cuatro edificios y nueve VLAN, comprobado con la salida de los switches y pruebas de ping.` },
 };
@@ -704,7 +742,11 @@ const TOPICS = {
   fidelity: ['prosperity-fidelity', 'prosperity fidelity', 'fidelity', 'open source', 'open-source', 'opensource', 'backtester', 'backtesters'],
   cisco: ['cisco', 'packet tracer', 'campus network', 'campus', 'vlan', 'vlans', 'network design', 'red del campus', 'red de campus', 'network protocols', 'university network'],
   tracker: ['performance tracker', 'tna performance tracker', 'tracker', 'bus305', 'bus 305', 'gps device', 'dispositivo gps', 'operations proposal', 'propuesta de operaciones'],
-  tableau: ['tableau', 'h-1b', 'h1b', 'data visualization', 'data visualisation', 'visualizacion de datos', 'data analysis project', 'proyecto de analisis de datos'],
+  tableau: ['tableau', 'h-1b', 'h1b', 'data visualization', 'data visualisation', 'visualizacion de datos', 'data analysis project', 'proyecto de analisis de datos',
+            'dashboard', 'bus 307', 'bus307', 'sponsorship explorer', 'tableau public', 'pay offers', 'wage data'],
+  csc307: ['csc 307', 'csc307', 'systems administration', 'sysadmin', 'business continuity', 'disaster recovery', 'recovery plan', 'recovery project', 'recovery test',
+           'backup', 'backups', 'linux', 'fedora', 'selinux', 'file server', 'outage', 'administracion de sistemas', 'copia de seguridad', 'copias de seguridad',
+           'recuperacion', 'servidor de archivos', 'continuidad de negocio'],
   cloud: ['cloud', 'cloud services', 'oracle', 'oracle cloud', 'google cloud', 'cloud run', 'firestore', 'cloud scheduler', 'gcp', 'aws', 'amazon web services', 'nube'],
   atlas: ['atlas', 'garmin', 'running coach', 'coaching assistant', 'training plan', 'plan de entrenamiento'],
   fantasy: ['fantasy quant lab', 'fantasy quant', 'laliga fantasy', 'fantasy football', 'fantasy league', 'fantasy model', 'modelo de fantasy', 'liga fantasy', 'fantasy'],
@@ -1131,14 +1173,14 @@ const FCH = {
 };
 const ECH = {
   en: { damecode: 'What did he do in his internship?', tenerife: 'Tell me about Tenerife Next Academy', titleodds: 'What is Title Odds?', investcircles: 'Tell me about InvestCircles', imc: 'What was IMC Prosperity?',
-        fidelity: 'What is prosperity-fidelity?', cisco: 'Tell me about the campus network', cloud: 'What cloud work has he done?', tableau: 'Tell me about the Tableau project',
+        fidelity: 'What is prosperity-fidelity?', cisco: 'Tell me about the campus network', cloud: 'What cloud work has he done?', tableau: 'Tell me about the Tableau dashboard', csc307: 'Tell me about the CSC 307 recovery project',
         tracker: 'What was the TNA Performance Tracker?', atlas: 'What is ATLAS?', fantasy: 'What is Fantasy Quant Lab?', dani: 'How does this chat work?' },
   es: { damecode: '¿Qué hizo en sus prácticas?', tenerife: 'Háblame de Tenerife Next Academy', titleodds: '¿Qué es Title Odds?', investcircles: 'Háblame de InvestCircles', imc: '¿Qué fue IMC Prosperity?',
-        fidelity: '¿Qué es prosperity-fidelity?', cisco: 'Háblame de la red del campus', cloud: '¿Qué ha hecho en cloud?', tableau: 'Háblame del proyecto de Tableau',
+        fidelity: '¿Qué es prosperity-fidelity?', cisco: 'Háblame de la red del campus', cloud: '¿Qué ha hecho en cloud?', tableau: 'Háblame del dashboard de Tableau', csc307: 'Háblame del proyecto de recuperación de CSC 307',
         tracker: '¿Qué era el TNA Performance Tracker?', atlas: '¿Qué es ATLAS?', fantasy: '¿Qué es Fantasy Quant Lab?', dani: '¿Cómo funciona este chat?' },
 };
 const FOLLOW = {
-  start: ['exp', 'built', 'ai'], about: ['exp', 'built', 'job'], experience: ['e:damecode', 'e:tenerife', 'built'], projects: ['e:tenerife', 'e:titleodds', 'e:imc'], latest: ['e:titleodds', 'built', 'see'],
+  start: ['exp', 'built', 'ai'], about: ['exp', 'built', 'job'], experience: ['e:damecode', 'e:tenerife', 'built'], projects: ['e:titleodds', 'e:csc307', 'e:tableau'], latest: ['e:titleodds', 'built', 'see'],
   side: ['e:atlas', 'e:fantasy', 'e:cloud'], work: ['hire', 'exp', 'reach'], contact: ['see', 'built'], ai: ['aidata', 'work', 'e:dani'], aidata: ['exp', 'ai', 'work'],
   skills: ['ai', 'certs', 'ml'], ml: ['skills', 'e:tableau'], health: ['ml', 'study'], crm: ['sales', 'certs', 'e:tenerife'], certs: ['skills', 'crm'], sales: ['exp', 'e:tenerife', 'job'],
   forage: ['exp', 'certs'], education: ['ml', 'langs', 'built'], languages: ['study', 'fun'], hobbies: ['run', 'foot', 'side'], running: ['e:atlas', 'foot', 'goals'],
@@ -1244,6 +1286,30 @@ function setProjects(data) {
   }
 }
 
+/* ================================================================== pictures
+   A real screenshot under the first overview of a project in a chat. */
+const MEDIA = {
+  titleodds: { src: 'assets/work/title-odds.jpg', href: L.to, en: 'Title Odds with its demo league. Open it', es: 'Title Odds con su liga de prueba. Ábrelo' },
+  csc307: { src: 'assets/work/csc307-wide.jpg', href: L.work + '#projects', en: 'The end of the recorded test: recovery time 427 seconds', es: 'El final de la prueba grabada: 427 segundos para recuperar' },
+  tableau: { src: 'assets/work/tableau.jpg', href: L.tab, en: 'The Local vs U.S. page. Open the dashboard', es: 'La página Local vs U.S. Abre el dashboard' },
+  imc: { src: 'assets/work/imc.jpg', href: L.imc, en: 'Final leaderboard: Tomato Cartel, 750th', es: 'Clasificación final: Tomato Cartel, puesto 750' },
+  tenerife: { src: 'assets/work/tenerife.jpg', href: L.tn, en: 'tenerifenextacademy.com', es: 'tenerifenextacademy.com' },
+  cisco: { src: 'assets/work/cisco.jpg', href: L.cisco, en: 'The campus topology in Packet Tracer', es: 'La topología del campus en Packet Tracer' },
+};
+function mediaFor(results, lang, short) {
+  if (short) return null;
+  for (const r0 of results) {
+    const r = r0._c || r0;
+    if (r.kind !== 'ent' || !MEDIA[r.id] || !['overview', 'all'].includes(r.facet)) continue;
+    if (!ctx.pics) ctx.pics = new Set();
+    if (ctx.pics.has(r.id)) continue;
+    ctx.pics.add(r.id);
+    const m = MEDIA[r.id];
+    return { src: m.src, href: m.href, cap: m[lang] };
+  }
+  return null;
+}
+
 /* ================================================================== one turn */
 function splitClauses(text) {
   return text.split(/\?+|;|\.\s+|,?\s+(?:and also|and|also|plus|y también|y tambien|y|además|ademas)\s+/i).map(s => s.trim()).filter(s => s.length > 2);
@@ -1339,7 +1405,8 @@ function finish(results, lang, short, small, replay, nq) {
   paras = paras.map(p => fill(p, lang));
   if (!replay && !small) ctx.last = { results: results.map(r => r._c || r), follow };
   ctx.lastQ = /\?$/.test((paras[paras.length - 1] || '').replace(/<[^>]+>/g, '').trim());
-  return { lang, paras, chips: chipsFor(follow, lang), route: results.map(r => (r._c || r).kind === 'ent' ? `ent:${(r._c || r).id}:${(r._c || r).facet}` : `${(r._c || r).kind}:${(r._c || r).id}`) };
+  const media = replay ? null : mediaFor(results, lang, short);
+  return { lang, paras, media, chips: chipsFor(follow, lang), route: results.map(r => (r._c || r).kind === 'ent' ? `ent:${(r._c || r).id}:${(r._c || r).facet}` : `${(r._c || r).kind}:${(r._c || r).id}`) };
 }
 
 function reset(keepLang) {
