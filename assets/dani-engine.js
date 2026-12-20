@@ -10,7 +10,7 @@
 /* ================================================================== links */
 const L = {
   li: 'https://www.linkedin.com/in/daniel-pena-hartwig/', gh: 'https://github.com/daniph04', work: 'work/', term: 'terminal/',
-  ic: 'https://investcircles.com', icCase: 'https://github.com/daniph04/investcircles-case-study',
+  ic: 'https://investcircles.com',
   tn: 'https://www.tenerifenextacademy.com', tnCase: 'https://github.com/daniph04/tenerife-next-academy-case-study',
   cisco: 'https://github.com/daniph04/cisco-campus-network-case-study', imc: 'https://github.com/daniph04/imc-prosperity-4-case-study',
   to: 'https://daniph04.github.io/title-odds/', toCode: 'https://github.com/daniph04/title-odds',
@@ -36,9 +36,9 @@ const R = {
 
   about: {
     en: [[`Daniel Peña Hartwig is finishing a double major in Information Technology and Artificial Intelligence at Carroll University, graduating in May 2027. He likes work where he can understand how people do their tasks and turn a practical problem into something they can use.`,
-          `During his internship with damecode, he worked with ten business functions on Excel automation, document workflows and support reporting. He also develops and maintains Tenerife Next Academy's website, directed the InvestCircles product project, and finished in the top 4% of IMC Prosperity 4. AI coding tools are part of how he builds; he defines the requirements, reviews the results and tests the work.`]],
+          `During his internship with damecode, he worked with ten business functions on Excel automation, document workflows and support reporting. He also develops and maintains Tenerife Next Academy's website and finished in the top 4% of IMC Prosperity 4. AI coding tools are part of how he builds; he defines the requirements, reviews the results and tests the work.`]],
     es: [[`Daniel Peña Hartwig está terminando un doble major en Tecnologías de la Información e Inteligencia Artificial en Carroll University y se gradúa en mayo de 2027. Le interesa entender cómo trabaja la gente y convertir problemas concretos en herramientas útiles.`,
-          `En sus prácticas con damecode trabajó con diez funciones de negocio en automatización con Excel, documentos e informes de soporte. También desarrolla y mantiene la web de Tenerife Next Academy, dirigió el proyecto de producto InvestCircles y terminó entre el 4 % mejor de IMC Prosperity 4. Usa agentes de código y se ocupa de definir lo que necesita, revisar el resultado y comprobar que cumple lo previsto.`]] },
+          `En sus prácticas con damecode trabajó con diez funciones de negocio en automatización con Excel, documentos e informes de soporte. También desarrolla y mantiene la web de Tenerife Next Academy y terminó entre el 4 % mejor de IMC Prosperity 4. Usa agentes de código y se ocupa de definir lo que necesita, revisar el resultado y comprobar que cumple lo previsto.`]] },
   experience: {
     en: [[`His main professional experience is an IT & AI internship at damecode, from June to July 2026, on automation projects for Grupo Herencia: Excel/VBA workflows for finance, document tools for tenders and HR, and support reports.`,
           `Since November 2024 he has also developed and maintained the Tenerife Next Academy website and supported its outreach. Before that, from 2023 to 2025, he worked for Carroll University Athletics on events, reception and lifeguarding while competing as an NCAA Division III swimmer.`]],
@@ -46,10 +46,10 @@ const R = {
           `Desde noviembre de 2024 también desarrolla y mantiene la web de Tenerife Next Academy y apoya su captación. Antes, de 2023 a 2025, trabajó para Carroll University Athletics en eventos, recepción y socorrismo mientras competía como nadador de la NCAA Division III.`]] },
   projects: {
     en: [[`The main ones, with what each one is:`,
-          `<ul><li><b>Tenerife Next Academy</b> (live website): the site for a football training-trip programme, which he develops and maintains.</li><li><b>Title Odds</b> (live, open source): a quant model for fantasy basketball that prices players and finds trades with an edge.</li><li><b>InvestCircles</b> (product case, archived): his idea for following investments in private groups, built with AI-assisted development.</li><li><b>IMC Prosperity 4</b> (simulation): trading algorithms in a worldwide competition, top 4%.</li><li><b>prosperity-fidelity</b> (open source): compares an official competition run with a local replay.</li><li><b>Campus network</b> (academic simulation): a nine-VLAN network in Cisco Packet Tracer.</li></ul>`,
+          `<ul><li><b>Tenerife Next Academy</b> (live website): the site for a football training-trip programme, which he develops and maintains.</li><li><b>Title Odds</b> (live, open source): a quant model for fantasy basketball that prices players and finds trades with an edge.</li><li><b>IMC Prosperity 4</b> (simulation): trading algorithms in a worldwide competition, top 4%.</li><li><b>prosperity-fidelity</b> (open source): compares an official competition run with a local replay.</li><li><b>Campus network</b> (academic simulation): a nine-VLAN network in Cisco Packet Tracer.</li></ul>`,
           `His internship work is a separate story, and there's class work too: machine learning, a Tableau project and an operations proposal. Which one should I open?`]],
     es: [[`Los principales, y qué es cada uno:`,
-          `<ul><li><b>Tenerife Next Academy</b> (web publicada): la web de un programa de estancias de entrenamiento de fútbol, que desarrolla y mantiene.</li><li><b>Title Odds</b> (publicado, open source): un modelo cuantitativo para el fantasy de baloncesto que valora jugadores y encuentra traspasos con ventaja.</li><li><b>InvestCircles</b> (caso de producto, archivado): su idea para seguir inversiones en grupos privados, construida con desarrollo asistido por IA.</li><li><b>IMC Prosperity 4</b> (simulación): algoritmos de trading en una competición mundial, entre el 4 % mejor.</li><li><b>prosperity-fidelity</b> (open source): compara una ejecución oficial de la competición con su reproducción local.</li><li><b>Red de campus</b> (simulación académica): una red con nueve VLAN en Cisco Packet Tracer.</li></ul>`,
+          `<ul><li><b>Tenerife Next Academy</b> (web publicada): la web de un programa de estancias de entrenamiento de fútbol, que desarrolla y mantiene.</li><li><b>Title Odds</b> (publicado, open source): un modelo cuantitativo para el fantasy de baloncesto que valora jugadores y encuentra traspasos con ventaja.</li><li><b>IMC Prosperity 4</b> (simulación): algoritmos de trading en una competición mundial, entre el 4 % mejor.</li><li><b>prosperity-fidelity</b> (open source): compara una ejecución oficial de la competición con su reproducción local.</li><li><b>Red de campus</b> (simulación académica): una red con nueve VLAN en Cisco Packet Tracer.</li></ul>`,
           `Sus prácticas son otra historia, y también hay trabajo de clase: machine learning, un proyecto de Tableau y una propuesta de operaciones. ¿Cuál te abro?`]] },
   side: {
     en: [[`Two small ones he built for himself: ATLAS, which plans his running training and sends workouts to his watch, and Fantasy Quant Lab, a model for his LaLiga Fantasy league. There's also a private monitoring service on Google Cloud, and this chat.`,
@@ -134,10 +134,10 @@ const R = {
           `También juega al fantasy de la NBA, aunque reconoce que el fútbol es el único deporte que entiende de verdad; de esa liga salió ${a(L.to, 'Title Odds')}. Su equipo, pregúntaselo a él.`]] },
   why: {
     en: [[`Three concrete reasons:`,
-          `<ul><li><b>He starts from the people.</b> In his internship he interviewed process owners in ten business functions before proposing any tool.</li><li><b>He builds and maintains things that are used.</b> He has looked after the Tenerife Next Academy website since November 2024.</li><li><b>He checks his work and says what's proven.</b> InvestCircles' build passed 194 automated tests, and prosperity-fidelity compares his own results against official runs.</li></ul>`,
+          `<ul><li><b>He starts from the people.</b> In his internship he interviewed process owners in ten business functions before proposing any tool.</li><li><b>He builds and maintains things that are used.</b> He has looked after the Tenerife Next Academy website since November 2024.</li><li><b>He checks his work and says what's proven.</b> prosperity-fidelity compares his own results against official runs.</li></ul>`,
           `He also works comfortably in English, Spanish and German.`]],
     es: [[`Tres motivos concretos:`,
-          `<ul><li><b>Empieza por las personas.</b> En sus prácticas entrevistó a responsables de diez funciones de negocio antes de proponer ninguna herramienta.</li><li><b>Construye y mantiene cosas que se usan.</b> Lleva la web de Tenerife Next Academy desde noviembre de 2024.</li><li><b>Comprueba su trabajo y dice qué está demostrado.</b> La versión de InvestCircles pasó 194 pruebas automáticas, y prosperity-fidelity compara sus propios resultados con las ejecuciones oficiales.</li></ul>`,
+          `<ul><li><b>Empieza por las personas.</b> En sus prácticas entrevistó a responsables de diez funciones de negocio antes de proponer ninguna herramienta.</li><li><b>Construye y mantiene cosas que se usan.</b> Lleva la web de Tenerife Next Academy desde noviembre de 2024.</li><li><b>Comprueba su trabajo y dice qué está demostrado.</b> prosperity-fidelity compara sus propios resultados con las ejecuciones oficiales.</li></ul>`,
           `Además trabaja con soltura en inglés, español y alemán.`]] },
   limits: {
     en: [[`His experience is early-career: one internship, a website collaboration since 2024, projects and coursework. SQL is at a foundational level, his cloud work is personal projects plus introductory training, and he hasn't carried a sales quota or run enterprise systems.`,
@@ -163,14 +163,14 @@ const R = {
     es: [[`Mi favorito es prosperity-fidelity: pequeño, pero parte de una duda real sobre sus propios resultados y acaba en código que cualquiera puede revisar.`,
           `Para entender cómo trabaja con personas, eso sí, empieza por sus prácticas.`]] },
   results: {
-    en: [[`The verifiable ones: top 4% of 18,803 entries in IMC Prosperity 4, the Tenerife Next Academy site live and maintained (with a 99/100 mobile Lighthouse score in September 2026), 194 passing tests on the InvestCircles build, HubSpot certifications and the Dean's List twice.`,
+    en: [[`The verifiable ones: top 4% of 18,803 entries in IMC Prosperity 4, the Tenerife Next Academy site live and maintained (with a 99/100 mobile Lighthouse score in September 2026), HubSpot certifications and the Dean's List twice.`,
           `There are no measured revenue, user, time-saved or ROI figures from his work, so I won't give any.`]],
-    es: [[`Los comprobables: entre el 4 % mejor de 18.803 entradas en IMC Prosperity 4, la web de Tenerife Next Academy publicada y mantenida (con 99/100 en Lighthouse móvil en septiembre de 2026), 194 pruebas aprobadas en InvestCircles, las certificaciones de HubSpot y la Dean's List dos veces.`,
+    es: [[`Los comprobables: entre el 4 % mejor de 18.803 entradas en IMC Prosperity 4, la web de Tenerife Next Academy publicada y mantenida (con 99/100 en Lighthouse móvil en septiembre de 2026), las certificaciones de HubSpot y la Dean's List dos veces.`,
           `No hay cifras medidas de ingresos, usuarios, horas ahorradas o ROI de su trabajo, así que no daré ninguna.`]] },
   liveall: {
-    en: [[`Live: ${a(L.tn, 'tenerifenextacademy.com')} and ${a(L.to, 'Title Odds')}. Case studies: ${a(L.icCase, 'InvestCircles')} (the app is retired; investcircles.com now hosts its archived case study), ${a(L.imc, 'IMC Prosperity 4')} and the ${a(L.cisco, 'campus network')}. Code: ${a(L.pf, 'prosperity-fidelity')}.`,
+    en: [[`Live: ${a(L.tn, 'tenerifenextacademy.com')} and ${a(L.to, 'Title Odds')}. Case studies: ${a(L.imc, 'IMC Prosperity 4')} and the ${a(L.cisco, 'campus network')}. Code: ${a(L.pf, 'prosperity-fidelity')}.`,
           `His internship work is internal, so there's nothing public to show. Everything is also on the ${a(L.work, 'projects and experience')} page.`]],
-    es: [[`Publicado: ${a(L.tn, 'tenerifenextacademy.com')} y ${a(L.to, 'Title Odds')}. Estudios de caso: ${a(L.icCase, 'InvestCircles')} (la app está retirada; investcircles.com aloja ahora su caso archivado), ${a(L.imc, 'IMC Prosperity 4')} y la ${a(L.cisco, 'red de campus')}. Código: ${a(L.pf, 'prosperity-fidelity')}.`,
+    es: [[`Publicado: ${a(L.tn, 'tenerifenextacademy.com')} y ${a(L.to, 'Title Odds')}. Estudios de caso: ${a(L.imc, 'IMC Prosperity 4')} y la ${a(L.cisco, 'red de campus')}. Código: ${a(L.pf, 'prosperity-fidelity')}.`,
           `El trabajo de las prácticas es interno, así que no hay nada público. Todo está también en la página de ${a(L.work, 'proyectos y experiencia')}.`]] },
   nomoney: {
     en: [[`No. None of his projects moved real money. InvestCircles only read data and never placed orders, IMC Prosperity was a simulated market, and his cloud monitor sent alerts without executing anything. The internship's finance workflows prepared files for staff to review; they didn't post transactions.`]],
@@ -197,10 +197,10 @@ const R = {
           `Puedes preguntar sin repetir el nombre del proyecto, escribir en español o en inglés, o pedirme una respuesta más corta.`]] },
   recruiter: {
     en: [[`Nice to meet you{name}. The short version:`,
-          `<ul><li>Double major in IT and AI at Carroll University, graduating May 2027.</li><li>IT & AI internship at damecode: automation work with ten business functions.</li><li>Develops and maintains the Tenerife Next Academy website; directed the InvestCircles product project; top 4% in IMC Prosperity 4.</li><li>English, Spanish and German.</li></ul>`,
+          `<ul><li>Double major in IT and AI at Carroll University, graduating May 2027.</li><li>IT & AI internship at damecode: automation work with ten business functions.</li><li>Develops and maintains the Tenerife Next Academy website; top 4% in IMC Prosperity 4.</li><li>English, Spanish and German.</li></ul>`,
           `He's looking at solutions, implementation, consulting, applied AI, product/operations and tech sales roles. ${LI} is the next step, or ask me anything first.`]],
     es: [[`Encantado{name}. En corto:`,
-          `<ul><li>Doble major en IT e IA en Carroll University, se gradúa en mayo de 2027.</li><li>Prácticas de IT e IA en damecode: automatización con diez funciones de negocio.</li><li>Desarrolla y mantiene la web de Tenerife Next Academy; dirigió el proyecto de producto InvestCircles; top 4 % en IMC Prosperity 4.</li><li>Inglés, español y alemán.</li></ul>`,
+          `<ul><li>Doble major en IT e IA en Carroll University, se gradúa en mayo de 2027.</li><li>Prácticas de IT e IA en damecode: automatización con diez funciones de negocio.</li><li>Desarrolla y mantiene la web de Tenerife Next Academy; top 4 % en IMC Prosperity 4.</li><li>Inglés, español y alemán.</li></ul>`,
           `Le interesan puestos de soluciones, implantación, consultoría, IA aplicada, producto/operaciones y ventas tecnológicas. El siguiente paso es ${LI}, o pregúntame antes lo que quieras.`]] },
   student: {
     en: [[`Nice{name}! If you're curious how a student builds real things with AI tools, start with his internship or prosperity-fidelity, or ask me how this chat works.`]],
@@ -231,13 +231,11 @@ const FACTS = {
        `In the last round of IMC Prosperity, the best move was not trading: he tested ten product categories and kept four.`,
        `This chat has no AI model behind it. It's a script Daniel made that runs in your browser.`,
        `He plays fantasy NBA even though soccer is the only sport he really follows.`,
-       `InvestCircles was designed not to invent explanations: if a price move had no confirmed cause, it said so.`,
        `His running plans go straight from a tool he built to his watch.`],
   es: [`Su entrada en IMC Prosperity se llamaba Tomato Cartel. Era solo él.`,
        `En la última ronda de IMC Prosperity, lo mejor fue no operar: probó diez categorías de producto y se quedó con cuatro.`,
        `Detrás de este chat no hay ningún modelo de IA. Es un script que hizo Daniel y que funciona en tu navegador.`,
        `Juega al fantasy de la NBA aunque el fútbol es el único deporte que sigue de verdad.`,
-       `InvestCircles se diseñó para no inventar explicaciones: si un movimiento de precio no tenía causa confirmada, lo decía.`,
        `Sus planes de carrera van directos de una herramienta que hizo él a su reloj.`],
   done: { en: `That's all my fun facts.`, es: `Se me acabaron los datos curiosos.` },
   more: { en: `Want another one?`, es: `¿Quieres otro?` },
@@ -406,9 +404,9 @@ const E = {
     f: {
       overview: {
         en: [`InvestCircles was Daniel's idea for following investments and discussing them in private groups, with control over what each group could see. Between March and August 2026 he defined the product rules and directed an AI-assisted web and iOS build using Next.js, Supabase and Capacitor.`,
-             `Two decisions make it interesting: privacy was enforced in the data layer, and incomplete broker histories were handled explicitly rather than turned into confident performance figures. The app is now retired, and its ${a(L.icCase, 'case study')} documents the build.`],
+             `Two decisions make it interesting: privacy was enforced in the data layer, and incomplete broker histories were handled explicitly rather than turned into confident performance figures. The app is now retired, and its ${a(L.ic, 'case study')} documents the build.`],
         es: [`InvestCircles fue la idea de Daniel para seguir inversiones y comentarlas en grupos privados, controlando qué veía cada grupo. Entre marzo y agosto de 2026 definió las reglas de producto y dirigió un desarrollo web e iOS asistido por IA con Next.js, Supabase y Capacitor.`,
-             `Dos decisiones lo hacen interesante: la privacidad se aplicaba en la capa de datos y los historiales incompletos de los brókers se trataban de forma explícita, sin convertirlos en cifras de rentabilidad falsamente precisas. La app ya está retirada y su ${a(L.icCase, 'estudio de caso')} documenta cómo se hizo.`] },
+             `Dos decisiones lo hacen interesante: la privacidad se aplicaba en la capa de datos y los historiales incompletos de los brókers se trataban de forma explícita, sin convertirlos en cifras de rentabilidad falsamente precisas. La app ya está retirada y su ${a(L.ic, 'estudio de caso')} documenta cómo se hizo.`] },
       role: {
         en: [`He came up with the idea and defined the product rules, user flows, privacy boundaries, how to treat incomplete histories and the acceptance criteria, then directed the build. AI coding tools did a substantial part of the implementation; he reviewed it, tested it and decided when something met the criteria.`],
         es: [`Tuvo la idea y definió las reglas de producto, los flujos, los límites de privacidad, el tratamiento de historiales incompletos y los criterios de aceptación, y después dirigió el desarrollo. Los agentes de código hicieron una parte importante de la implementación; él la revisó, la probó y decidió cuándo cumplía los criterios.`] },
@@ -427,8 +425,8 @@ const E = {
         en: [`In August 2026 the build passed 194 TypeScript tests, type and lint checks, browser journeys and unsigned iOS simulator builds. Those are dated checks, not proof of an App Store release, certified security or production performance.`],
         es: [`En agosto de 2026 la versión pasó 194 pruebas de TypeScript, controles de tipos y lint, recorridos en navegador y compilaciones iOS sin firma para simulador. Son comprobaciones fechadas, no prueban una publicación en App Store, seguridad certificada ni rendimiento en producción.`] },
       status: {
-        en: [`The app is retired. Since August 2026 investcircles.com hosts a static, archived case study, and the full write-up is ${a(L.icCase, 'on GitHub')}. The iOS version was never published on the App Store.`],
-        es: [`La app está retirada. Desde agosto de 2026 investcircles.com aloja un estudio de caso estático y archivado, y la explicación completa está ${a(L.icCase, 'en GitHub')}. La versión iOS nunca se publicó en la App Store.`] },
+        en: [`The app is retired. Since August 2026 ${a(L.ic, 'investcircles.com')} hosts a static, archived case study. The iOS version was never published on the App Store.`],
+        es: [`La app está retirada. Desde agosto de 2026 ${a(L.ic, 'investcircles.com')} aloja un estudio de caso estático y archivado. La versión iOS nunca se publicó en la App Store.`] },
       ios: { alias: 'status' },
       sim: { alias: 'money' },
       results: {
@@ -644,8 +642,8 @@ const E = {
     },
   },
 };
-const ORDER = ['damecode', 'tenerife', 'titleodds', 'investcircles', 'imc', 'fidelity', 'cisco', 'cloud', 'tableau', 'tracker', 'atlas', 'fantasy', 'dani'];
-const MAIN = ['damecode', 'tenerife', 'titleodds', 'investcircles', 'imc', 'fidelity', 'cisco'];
+const ORDER = ['damecode', 'tenerife', 'titleodds', 'imc', 'fidelity', 'cisco', 'cloud', 'tableau', 'tracker', 'atlas', 'fantasy', 'dani'];
+const MAIN = ['damecode', 'tenerife', 'titleodds', 'imc', 'fidelity', 'cisco'];
 
 /* hand-written short versions, used for "shorter" and "in one sentence" */
 const SHORT = {
@@ -1145,7 +1143,7 @@ const FOLLOW = {
   skills: ['ai', 'certs', 'ml'], ml: ['skills', 'e:tableau'], health: ['ml', 'study'], crm: ['sales', 'certs', 'e:tenerife'], certs: ['skills', 'crm'], sales: ['exp', 'e:tenerife', 'job'],
   forage: ['exp', 'certs'], education: ['ml', 'langs', 'built'], languages: ['study', 'fun'], hobbies: ['run', 'foot', 'side'], running: ['e:atlas', 'foot', 'goals'],
   football: ['e:titleodds', 'e:fantasy', 'e:tenerife'], why: ['exp', 'see', 'reach'], limits: ['goals', 'skills', 'exp'], howwork: ['exp', 'like', 'ai'], personality: ['work', 'fun', 'hire'],
-  goals: ['job', 'run'], favorite: ['e:fidelity', 'exp'], results: ['see', 'exp'], liveall: ['e:tenerife', 'e:investcircles', 'exp'], funfact: ['fact2', 'joke', 'built'],
+  goals: ['job', 'run'], favorite: ['e:fidelity', 'exp'], results: ['see', 'exp'], liveall: ['e:tenerife', 'e:titleodds', 'exp'], funfact: ['fact2', 'joke', 'built'],
   joke: ['fact', 'who'], bot: ['e:dani', 'who', 'exp'], capabilities: ['exp', 'built', 'ai'], recruiter: ['exp', 'hire', 'see'], student: ['exp', 'e:fidelity', 'e:dani'],
   dev: ['e:fidelity', 'e:titleodds', 'e:dani'], thanks: ['fun', 'reach'], bye: ['who'], private: ['job', 'exp'], unknown: ['exp', 'built', 'job'], lost: ['who', 'exp', 'built'],
   intro: ['who', 'exp', 'built'], greet: ['who', 'exp', 'built'], howareyou: ['who', 'exp', 'built'], ack: ['exp', 'built', 'job'], nothanks: [], langset: ['who', 'exp', 'built'],
@@ -1188,7 +1186,7 @@ function chipsFor(follow, lang) {
 /* ================================================================== recent changes, from assets/projects.json
    The page loads that file and hands it over with DANI.setProjects(). Entities below map to their public repository;
    a repository on the list with no hand-written entry still gets a short answer from its own description. */
-const REPO = { titleodds: 'title-odds', tenerife: 'tenerife-next-academy-case-study', investcircles: 'investcircles-case-study',
+const REPO = { titleodds: 'title-odds', tenerife: 'tenerife-next-academy-case-study',
                imc: 'imc-prosperity-4-case-study', fidelity: 'prosperity-fidelity', cisco: 'cisco-campus-network-case-study' };
 const MON = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
               es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'] };

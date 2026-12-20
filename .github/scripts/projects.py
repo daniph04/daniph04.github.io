@@ -9,7 +9,6 @@ OWNER = "daniph04"
 REPOS = [  # public repositories DANI follows, in this order
     "title-odds",
     "tenerife-next-academy-case-study",
-    "investcircles-case-study",
     "imc-prosperity-4-case-study",
     "prosperity-fidelity",
     "cisco-campus-network-case-study",
@@ -17,7 +16,6 @@ REPOS = [  # public repositories DANI follows, in this order
 NAMES = {
     "title-odds": "Title Odds",
     "tenerife-next-academy-case-study": "Tenerife Next Academy",
-    "investcircles-case-study": "InvestCircles",
     "imc-prosperity-4-case-study": "IMC Prosperity 4",
     "prosperity-fidelity": "prosperity-fidelity",
     "cisco-campus-network-case-study": "Campus network",

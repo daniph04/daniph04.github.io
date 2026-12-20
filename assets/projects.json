@@ -49,29 +49,6 @@
    ]
   },
   {
-   "repo": "investcircles-case-study",
-   "name": "InvestCircles",
-   "url": "https://github.com/daniph04/investcircles-case-study",
-   "homepage": "https://investcircles.com",
-   "description": "An archived web and iOS app for discussing investments in private groups. Product decisions, synthetic demos and engineering notes.",
-   "summary": "A web and iOS product I developed for discussing investments in private groups while choosing which portfolio information each group can see.",
-   "archived": false,
-   "commits": [
-    {
-     "date": "2026-12-18",
-     "title": "Clarify the project overview, status and supporting documentation"
-    },
-    {
-     "date": "2026-12-18",
-     "title": "README banner and buttons in the style of the DANI site"
-    },
-    {
-     "date": "2026-08-11",
-     "title": "Replace the portfolio graph screenshot (#1)"
-    }
-   ]
-  },
-  {
    "repo": "imc-prosperity-4-case-study",
    "name": "IMC Prosperity 4",
    "url": "https://github.com/daniph04/imc-prosperity-4-case-study",
