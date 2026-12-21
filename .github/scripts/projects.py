@@ -49,7 +49,7 @@ def summary(readme):
     text = re.sub(r"```.*?```", "", text, flags=re.S)
     for para in re.split(r"\n\s*\n", text):
         lines = [l.strip() for l in para.strip().splitlines()]
-        if not lines or lines[0][:1] in "#<!|>-*`[" or re.match(r"\d+\.\s", lines[0]):
+        if not lines or (lines[0][:1] in "#<!|>-*`[" and not lines[0].startswith("**")) or re.match(r"\d+\.\s", lines[0]):
             continue
         s = " ".join(lines)
         s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)

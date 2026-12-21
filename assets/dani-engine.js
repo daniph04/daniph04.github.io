@@ -59,9 +59,9 @@ const R = {
           `Son proyectos personales: enseñan cómo le gusta construir, no resultados profesionales.`]] },
   work: {
     en: [[`He graduates in May 2027 and is looking for his first full-time role.`,
-          `He's interested in work where you understand the person using the technology, pin down the problem, prepare a solution and explain it: solutions, implementation, consulting, applied AI, product or operations, and technology sales. The best way to reach him is ${LI}.`]],
+          `He's interested in work where you understand the person using the technology, pin down the problem, prepare a solution and explain it: IT, business analysis, operations or sales. The best way to reach him is ${LI}.`]],
     es: [[`Se gradúa en mayo de 2027 y busca su primer puesto a tiempo completo.`,
-          `Le interesan trabajos en los que entiendes a la persona que usa la tecnología, concretas el problema, preparas una solución y la explicas: soluciones, implantación, consultoría, IA aplicada, producto u operaciones, y ventas tecnológicas. Lo mejor para contactarle es ${LI}.`]] },
+          `Le interesan trabajos en los que entiendes a la persona que usa la tecnología, concretas el problema, preparas una solución y la explicas: IT, análisis de negocio, operaciones o ventas. Lo mejor para contactarle es ${LI}.`]] },
   contact: {
     en: [[`${LI} is the best way to reach him. His code and case studies are on ${GH}, and there's a ${a(L.work, 'summary of his projects and experience')} on this site.`,
           `There's no public CV here yet. If you need one, ask him on LinkedIn for the current version.`]],
@@ -156,8 +156,8 @@ const R = {
     es: [[`Curioso por cómo trabaja la gente de verdad; por eso sus prácticas empezaron con entrevistas y no con herramientas. Cuidadoso con los detalles: comprueba los resultados antes de darlos por buenos y distingue lo que es propuesta, simulación o algo terminado.`,
           `Le gusta explicar las cosas con claridad, en inglés, español o alemán, y fuera del trabajo le van los deportes de resistencia.`]] },
   goals: {
-    en: [[`Graduate in May 2027 and start his first full-time role in solutions, implementation, consulting, applied AI, product or operations, or technology sales. Outside work, the spring 2027 marathon.`]],
-    es: [[`Graduarse en mayo de 2027 y empezar su primer puesto a tiempo completo en soluciones, implantación, consultoría, IA aplicada, producto u operaciones, o ventas tecnológicas. Fuera del trabajo, el maratón de la primavera de 2027.`]] },
+    en: [[`Graduate in May 2027 and start his first full-time role in IT, business analysis, operations or sales. Outside work, the spring 2027 marathon.`]],
+    es: [[`Graduarse en mayo de 2027 y empezar su primer puesto a tiempo completo en IT, análisis de negocio, operaciones o ventas. Fuera del trabajo, el maratón de la primavera de 2027.`]] },
   favorite: {
     en: [[`My pick is prosperity-fidelity: small, but it starts from a real question about his own results and ends in code anyone can check.`,
           `To understand how he works with people, though, start with his internship.`]],
@@ -199,10 +199,10 @@ const R = {
   recruiter: {
     en: [[`Nice to meet you{name}. The short version:`,
           `<ul><li>Double major in IT and AI at Carroll University, graduating May 2027.</li><li>IT & AI internship at damecode: automation work with ten business functions.</li><li>Develops and maintains the Tenerife Next Academy website; top 4% in IMC Prosperity 4.</li><li>English, Spanish and German.</li></ul>`,
-          `He's looking at solutions, implementation, consulting, applied AI, product/operations and tech sales roles. ${LI} is the next step, or ask me anything first.`]],
+          `He's looking at jobs in IT, business analysis, operations or sales. ${LI} is the next step, or ask me anything first.`]],
     es: [[`Encantado{name}. En corto:`,
           `<ul><li>Doble major en IT e IA en Carroll University, se gradúa en mayo de 2027.</li><li>Prácticas de IT e IA en damecode: automatización con diez funciones de negocio.</li><li>Desarrolla y mantiene la web de Tenerife Next Academy; top 4 % en IMC Prosperity 4.</li><li>Inglés, español y alemán.</li></ul>`,
-          `Le interesan puestos de soluciones, implantación, consultoría, IA aplicada, producto/operaciones y ventas tecnológicas. El siguiente paso es ${LI}, o pregúntame antes lo que quieras.`]] },
+          `Le interesan puestos de IT, análisis de negocio, operaciones o ventas. El siguiente paso es ${LI}, o pregúntame antes lo que quieras.`]] },
   student: {
     en: [[`Nice{name}! If you're curious how a student builds real things with AI tools, start with his internship or prosperity-fidelity, or ask me how this chat works.`]],
     es: [[`¡Qué bien{name}! Si te interesa cómo un estudiante construye cosas reales con IA, empieza por sus prácticas o por prosperity-fidelity, o pregúntame cómo funciona este chat.`]] },
@@ -685,8 +685,8 @@ const SHORT = {
                es: `Daniel Peña Hartwig estudia un doble major en IT e IA en Carroll University (mayo de 2027), hizo prácticas en damecode en automatización de procesos, mantiene la web de Tenerife Next Academy y quedó entre el 4 % mejor de IMC Prosperity 4.` },
   'g:experience': { en: `An IT & AI internship at damecode (June–July 2026) on automation for Grupo Herencia, the Tenerife Next Academy website since November 2024, and earlier a campus job with Carroll Athletics.`,
                     es: `Unas prácticas de IT e IA en damecode (junio–julio de 2026) en automatización para Grupo Herencia, la web de Tenerife Next Academy desde noviembre de 2024 y, antes, un trabajo en Carroll Athletics.` },
-  'g:work': { en: `He's looking for his first full-time role from May 2027, in solutions, implementation, consulting, applied AI, product/operations or tech sales.`,
-              es: `Busca su primer puesto a tiempo completo desde mayo de 2027, en soluciones, implantación, consultoría, IA aplicada, producto/operaciones o ventas tecnológicas.` },
+  'g:work': { en: `He's looking for his first full-time role from May 2027, in IT, business analysis, operations or sales.`,
+              es: `Busca su primer puesto a tiempo completo desde mayo de 2027, en IT, análisis de negocio, operaciones o ventas.` },
   'g:why': { en: `He starts from the people, builds things that are used and maintained, and is clear about what's proven and what isn't.`,
              es: `Empieza por las personas, construye cosas que se usan y se mantienen, y deja claro qué está demostrado y qué no.` },
   'g:ai': { en: `He builds with AI coding tools, mainly Claude Code and Codex: he sets the requirements, then reviews and tests what comes back.`,
