@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-21",
  "note": "Built every morning by .github/workflows/projects.yml from public repositories. Read by DANI, /work and /terminal.",
  "projects": [
   {
@@ -7,21 +7,21 @@
    "name": "Title Odds",
    "url": "https://github.com/daniph04/title-odds",
    "homepage": "https://daniph04.github.io/title-odds/",
-   "description": "A quant model for fantasy basketball. It prices players, simulates the season and finds trades with an edge.",
-   "summary": "A fantasy league is a small market. Most managers price a player by his season average. This model works out what he is really worth from here to the playoffs, plays the rest of the season thousands of times, and shows you the trades with an edge.",
+   "description": "Which trade really helps you win your fantasy basketball league? This page plays the rest of the season 4,000 times to find out.",
+   "summary": "Which trade really helps you win your fantasy basketball league?",
    "archived": false,
    "commits": [
     {
-     "date": "2026-12-19",
-     "title": "First game back from a long absence, and what a bad or a good week really means"
+     "date": "2026-12-21",
+     "title": "Earlier evening injury copy, and rest checked for players back from injury"
     },
     {
-     "date": "2026-12-18",
-     "title": "Backtest the model the page runs, and a simpler README"
+     "date": "2026-12-21",
+     "title": "Title Odds in plain words: the problem, what I did, what came out and what I learned"
     },
     {
-     "date": "2026-12-18",
-     "title": "Separate Pages build and deployment and isolate retry artifacts"
+     "date": "2026-12-20",
+     "title": "Save ESPN's injury list twice a day"
     }
    ]
   },
@@ -30,10 +30,14 @@
    "name": "Tenerife Next Academy",
    "url": "https://github.com/daniph04/tenerife-next-academy-case-study",
    "homepage": "https://www.tenerifenextacademy.com/",
-   "description": "The English and Spanish website I build and maintain for a football training-trip programme in Tenerife. Next.js and TypeScript.",
-   "summary": "I build and maintain the English and Spanish website for a football training-trip programme in Tenerife. It helps coaches, teams and families understand the facilities, accommodation and programme before sending an enquiry.",
+   "description": "The website of a soccer training program in Tenerife, in English and Spanish. I've been building and looking after it since 2024.",
+   "summary": "The website of a soccer training program in Tenerife, in English and Spanish. I've been building and looking after it since 2024.",
    "archived": false,
    "commits": [
+    {
+     "date": "2026-12-21",
+     "title": "Plain words: the problem, what I did, what came out and what I learned"
+    },
     {
      "date": "2026-12-18",
      "title": "Clarify the project overview, status and supporting documentation"
@@ -41,10 +45,6 @@
     {
      "date": "2026-12-18",
      "title": "README banner and buttons in the style of the DANI site"
-    },
-    {
-     "date": "2026-08-11",
-     "title": "Restore the official Tenerife website link"
     }
    ]
   },
@@ -53,10 +53,14 @@
    "name": "IMC Prosperity 4",
    "url": "https://github.com/daniph04/imc-prosperity-4-case-study",
    "homepage": "",
-   "description": "My solo IMC Prosperity 4 entry: 750th of 18,803. Python trading strategies, testing and lessons from five simulated-market rounds.",
-   "summary": "I entered IMC's five-round simulated trading competition solo as Tomato Cartel and finished 750th of 18,803 entries worldwide (top 4%). IMC labels each entry a team, including solo entries.",
+   "description": "I wrote code that trades in a simulated market, on my own, and finished 750th of 18,803 entries.",
+   "summary": "A global competition where you write code that trades in a simulated market. I finished 750th of 18,803 entries.",
    "archived": false,
    "commits": [
+    {
+     "date": "2026-12-21",
+     "title": "Plain words: the problem, what I did, what came out and what I learned"
+    },
     {
      "date": "2026-12-18",
      "title": "Clarify the project overview, status and supporting documentation"
@@ -64,10 +68,6 @@
     {
      "date": "2026-12-18",
      "title": "README banner and buttons in the style of the DANI site"
-    },
-    {
-     "date": "2026-12-11",
-     "title": "Describe the entry as solo; remove the outdated evidence brief"
     }
    ]
   },
@@ -76,10 +76,14 @@
    "name": "prosperity-fidelity",
    "url": "https://github.com/daniph04/prosperity-fidelity",
    "homepage": "",
-   "description": "Compare an official IMC Prosperity 4 run with a local backtest: fills, positions, profit and the first point they diverge.",
-   "summary": "I built this after my solo IMC Prosperity 4 entry. The case study explains the competition; this repository contains the reusable comparison tool. The upstream backtester remains a separate community project.",
+   "description": "Why didn't my trading results match the official ones? A small tool that shows where they start to differ (IMC Prosperity 4).",
+   "summary": "My trading results on my computer didn't always match the official ones. I made this small tool to find out why.",
    "archived": false,
    "commits": [
+    {
+     "date": "2026-12-21",
+     "title": "Plain words: the problem, what I did, what came out and what I learned"
+    },
     {
      "date": "2026-12-18",
      "title": "Clarify the project overview, status and supporting documentation"
@@ -87,10 +91,6 @@
     {
      "date": "2026-12-18",
      "title": "README banner and buttons in the style of the DANI site"
-    },
-    {
-     "date": "2026-12-11",
-     "title": "README: Tomato Cartel was a solo entry"
     }
    ]
   },
@@ -99,10 +99,14 @@
    "name": "Campus network",
    "url": "https://github.com/daniph04/cisco-campus-network-case-study",
    "homepage": "",
-   "description": "A four-building campus network designed and tested in Cisco Packet Tracer: nine VLANs, DHCP, routing and connectivity checks.",
-   "summary": "An individual university project completed in December 2025. I designed and tested a network for a hypothetical four-building campus, starting with room and device requirements and working through addressing, configuration and connectivity checks.",
+   "description": "Class project: the network for a made-up campus with four buildings, designed and tested in a simulator (Cisco Packet Tracer).",
+   "summary": "A class project: I designed the network for a made-up campus with four buildings and tested it in a simulator.",
    "archived": false,
    "commits": [
+    {
+     "date": "2026-12-21",
+     "title": "Plain words: the problem, what I did, what came out and what I learned"
+    },
     {
      "date": "2026-12-18",
      "title": "Clarify the project overview, status and supporting documentation"
@@ -110,10 +114,6 @@
     {
      "date": "2026-12-18",
      "title": "README banner and buttons in the style of the DANI site"
-    },
-    {
-     "date": "2026-08-20",
-     "title": "Add Cisco case study social preview"
     }
    ]
   }
