@@ -13,6 +13,7 @@ const L = {
   tn: 'https://www.tenerifenextacademy.com', tnCase: 'https://github.com/daniph04/tenerife-next-academy-case-study',
   cisco: 'https://github.com/daniph04/cisco-campus-network-case-study', imc: 'https://github.com/daniph04/imc-prosperity-4-case-study',
   to: 'https://daniph04.github.io/title-odds/', toCode: 'https://github.com/daniph04/title-odds',
+  jd: 'https://daniph04.github.io/job-desk/', jdCode: 'https://github.com/daniph04/job-desk',
   tab: 'https://public.tableau.com/app/profile/daniel.pena.hartwig/viz/H-1BSponsorshipExplorer-WisconsinandChicago-Jul-Sep2025/LocalvsU_S_',
   pf: 'https://github.com/daniph04/prosperity-fidelity', prs: 'https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04',
 };
@@ -46,10 +47,10 @@ const R = {
           `Desde noviembre de 2025 también lleva la web de Tenerife Next Academy, y en octubre de 2026 fue a Houston a presentar el programa a familias. Antes, de 2023 a 2025, trabajó en Carroll University Athletics en eventos, recepción y socorrismo mientras nadaba con Carroll en la NCAA Division III.`]] },
   projects: {
     en: [[`The main ones, with what each one is:`,
-          `<ul><li><b>Tenerife Next Academy</b> (live website): the website of a soccer training program in Tenerife, which he builds and looks after.</li><li><b>Title Odds</b> (live, open source): a page that shows which trades help you win your fantasy basketball league.</li><li><b>Business continuity &amp; recovery</b> (CSC 307, class project): he led a team of three; in a recorded outage test users had their files back in 7 minutes, against a 4-hour target.</li><li><b>H-1B Sponsorship Explorer</b> (Tableau, published): pay offers for IT and business jobs in Wisconsin and Chicago against the U.S.</li><li><b>IMC Prosperity 4</b> (simulation): trading algorithms in a worldwide competition, top 4%.</li><li><b>prosperity-fidelity</b> (open source): compares an official competition run with a local replay.</li><li><b>Campus network</b> (academic simulation): a nine-VLAN network in Cisco Packet Tracer.</li></ul>`,
+          `<ul><li><b>Tenerife Next Academy</b> (live website): the website of a soccer training program in Tenerife, which he builds and looks after.</li><li><b>Title Odds</b> (live, open source): a page that shows which trades help you win your fantasy basketball league.</li><li><b>Job Desk</b> (live demo): a small app that says which jobs could fit him and why, and remembers where he's applied.</li><li><b>Business continuity &amp; recovery</b> (CSC 307, class project): he led a team of three; in a recorded outage test users had their files back in 7 minutes, against a 4-hour target.</li><li><b>H-1B Sponsorship Explorer</b> (Tableau, published): pay offers for IT and business jobs in Wisconsin and Chicago against the U.S.</li><li><b>IMC Prosperity 4</b> (simulation): trading algorithms in a worldwide competition, top 4%.</li><li><b>prosperity-fidelity</b> (open source): compares an official competition run with a local replay.</li><li><b>Campus network</b> (academic simulation): a nine-VLAN network in Cisco Packet Tracer.</li></ul>`,
           `His internship work is a separate story, and there's more class work too: machine learning and an operations proposal. Which one should I open?`]],
     es: [[`Los principales, y qué es cada uno:`,
-          `<ul><li><b>Tenerife Next Academy</b> (web publicada): la web de un programa de entrenamiento de fútbol en Tenerife, que hace y mantiene.</li><li><b>Title Odds</b> (publicado, open source): una página que enseña qué traspasos te ayudan a ganar tu liga de fantasy de baloncesto.</li><li><b>Continuidad y recuperación</b> (CSC 307, proyecto de clase): dirigió un equipo de tres; en una prueba de caída grabada, los usuarios recuperaron sus archivos en 7 minutos, con un objetivo de 4 horas.</li><li><b>H-1B Sponsorship Explorer</b> (Tableau, publicado): ofertas salariales de empleos de IT y negocio en Wisconsin y Chicago frente a EE. UU.</li><li><b>IMC Prosperity 4</b> (simulación): algoritmos de trading en una competición mundial, entre el 4 % mejor.</li><li><b>prosperity-fidelity</b> (open source): compara una ejecución oficial de la competición con su reproducción local.</li><li><b>Red de campus</b> (simulación académica): una red con nueve VLAN en Cisco Packet Tracer.</li></ul>`,
+          `<ul><li><b>Tenerife Next Academy</b> (web publicada): la web de un programa de entrenamiento de fútbol en Tenerife, que hace y mantiene.</li><li><b>Title Odds</b> (publicado, open source): una página que enseña qué traspasos te ayudan a ganar tu liga de fantasy de baloncesto.</li><li><b>Job Desk</b> (demo publicada): una app pequeña que dice qué empleos le pueden encajar y por qué, y recuerda dónde ha enviado su solicitud.</li><li><b>Continuidad y recuperación</b> (CSC 307, proyecto de clase): dirigió un equipo de tres; en una prueba de caída grabada, los usuarios recuperaron sus archivos en 7 minutos, con un objetivo de 4 horas.</li><li><b>H-1B Sponsorship Explorer</b> (Tableau, publicado): ofertas salariales de empleos de IT y negocio en Wisconsin y Chicago frente a EE. UU.</li><li><b>IMC Prosperity 4</b> (simulación): algoritmos de trading en una competición mundial, entre el 4 % mejor.</li><li><b>prosperity-fidelity</b> (open source): compara una ejecución oficial de la competición con su reproducción local.</li><li><b>Red de campus</b> (simulación académica): una red con nueve VLAN en Cisco Packet Tracer.</li></ul>`,
           `Sus prácticas son otra historia, y hay más trabajo de clase: machine learning y una propuesta de operaciones. ¿Cuál te abro?`]] },
   side: {
     en: [[`Two small ones he built for himself: ATLAS, which plans his running training and sends workouts to his watch, and Fantasy Quant Lab, a model for his LaLiga Fantasy league. There's also a private monitoring service on Google Cloud, and this chat.`,
@@ -168,9 +169,9 @@ const R = {
     es: [[`Los comprobables: entre el 4 % mejor de 18.803 entradas en IMC Prosperity 4, la web de Tenerife Next Academy publicada y mantenida (con 99/100 en Lighthouse móvil en septiembre de 2026), las certificaciones de HubSpot y la Dean's List dos veces.`,
           `No hay cifras medidas de ingresos, usuarios, horas ahorradas o ROI de su trabajo, así que no daré ninguna.`]] },
   liveall: {
-    en: [[`Live: ${a(L.tn, 'tenerifenextacademy.com')} and ${a(L.to, 'Title Odds')}. Case studies: ${a(L.imc, 'IMC Prosperity 4')} and the ${a(L.cisco, 'campus network')}. Code: ${a(L.pf, 'prosperity-fidelity')}.`,
+    en: [[`Live: ${a(L.tn, 'tenerifenextacademy.com')} ${a(L.to, 'Title Odds')} and ${a(L.jd, 'Job Desk')}. Case studies: ${a(L.imc, 'IMC Prosperity 4')} and the ${a(L.cisco, 'campus network')}. Code: ${a(L.pf, 'prosperity-fidelity')}.`,
           `His internship work is internal, so there's nothing public to show. Everything is also on the ${a(L.work, 'projects and experience')} page.`]],
-    es: [[`Publicado: ${a(L.tn, 'tenerifenextacademy.com')} y ${a(L.to, 'Title Odds')}. Estudios de caso: ${a(L.imc, 'IMC Prosperity 4')} y la ${a(L.cisco, 'red de campus')}. Código: ${a(L.pf, 'prosperity-fidelity')}.`,
+    es: [[`Publicado: ${a(L.tn, 'tenerifenextacademy.com')} ${a(L.to, 'Title Odds')} y ${a(L.jd, 'Job Desk')}. Estudios de caso: ${a(L.imc, 'IMC Prosperity 4')} y la ${a(L.cisco, 'red de campus')}. Código: ${a(L.pf, 'prosperity-fidelity')}.`,
           `El trabajo de las prácticas es interno, así que no hay nada público. Todo está también en la página de ${a(L.work, 'proyectos y experiencia')}.`]] },
   nomoney: {
     en: [[`No. The projects here don't move real money. IMC Prosperity was a simulated market, and the finance files from his internship were always checked by a person.`]],
@@ -350,6 +351,31 @@ const E = {
       team: {
         en: [`He works with the academy team; he isn't its founder. The website is his part, along with outreach support and the HubSpot setup.`],
         es: [`Trabaja con el equipo de la academia; no es su fundador. La web es su parte, junto con el apoyo a la captación y la configuración de HubSpot.`] },
+    },
+  },
+  jobdesk: {
+    name: { en: 'Job Desk', es: 'Job Desk' }, label: { en: 'Live demo · open source', es: 'Demo publicada · open source' }, repo: 'job-desk',
+    order: ['overview', 'learn', 'stack', 'status'],
+    f: {
+      overview: {
+        en: [`${a(L.jd, 'Job Desk')} is a small app that reads job ads, tells him which ones could fit and why, and remembers where he's applied. He made it for himself in September 2026, because it was getting hard to keep track of everything and more than once he had applied to the same job twice.`,
+             `The public version is a demo with made-up companies. You can also type the name of a real company and see its open jobs checked with your own rules.`],
+        es: [`${a(L.jd, 'Job Desk')} es una app pequeña que lee ofertas de empleo, le dice cuáles le pueden encajar y por qué, y recuerda dónde ha enviado su solicitud. La hizo para él en septiembre de 2026, porque le costaba llevar la cuenta de todo y más de una vez había enviado dos veces la misma solicitud.`,
+             `La versión pública es una demo con empresas inventadas. También puedes escribir el nombre de una empresa real y ver sus ofertas revisadas con tus propias reglas.`] },
+      learn: {
+        en: [`The most useful part was looking at his own numbers: most of the jobs he'd applied to that fall started before he graduates. Now the start date is one of the first things it checks.`],
+        es: [`Lo más útil fue mirar sus propios números: la mayoría de los empleos a los que se había presentado ese otoño empezaban antes de que se gradúe. Ahora la fecha de inicio es una de las primeras cosas que mira.`] },
+      results: { alias: 'learn' },
+      problem: { alias: 'overview' },
+      stack: {
+        en: [`Plain JavaScript, with nothing to install, and tests for the rules. It reads the public job boards of companies that use Greenhouse, Ashby or Lever. It checks each ad with simple rules, not with AI, and always shows the reason.`],
+        es: [`JavaScript sin frameworks, sin nada que instalar, y con pruebas para las reglas. Lee las ofertas públicas de empresas que usan Greenhouse, Ashby o Lever. Revisa cada oferta con reglas simples, no con IA, y siempre enseña el motivo.`] },
+      role: {
+        en: [`His idea and his rules. He built it with AI coding tools and it's the one he uses for his own job search.`],
+        es: [`La idea y las reglas son suyas. La construyó con herramientas de IA y es la que usa para buscar trabajo.`] },
+      status: {
+        en: [`There's a demo at ${a(L.jd, 'daniph04.github.io/job-desk')}, and the code is on ${a(L.jdCode, 'GitHub')}. The version he uses stays on his computer, because it has his real applications.`],
+        es: [`Hay una demo en ${a(L.jd, 'daniph04.github.io/job-desk')}, y el código está en ${a(L.jdCode, 'GitHub')}. La versión que usa se queda en su ordenador, porque tiene sus solicitudes reales.`] },
     },
   },
   titleodds: {
@@ -633,8 +659,8 @@ const E = {
     },
   },
 };
-const ORDER = ['damecode', 'tenerife', 'titleodds', 'csc307', 'imc', 'fidelity', 'cisco', 'cloud', 'tableau', 'tracker', 'atlas', 'fantasy', 'dani'];
-const MAIN = ['damecode', 'tenerife', 'titleodds', 'csc307', 'imc', 'fidelity', 'cisco'];
+const ORDER = ['damecode', 'tenerife', 'titleodds', 'jobdesk', 'csc307', 'imc', 'fidelity', 'cisco', 'cloud', 'tableau', 'tracker', 'atlas', 'fantasy', 'dani'];
+const MAIN = ['damecode', 'tenerife', 'titleodds', 'jobdesk', 'csc307', 'imc', 'fidelity', 'cisco'];
 
 /* hand-written short versions, used for "shorter" and "in one sentence" */
 const SHORT = {
@@ -652,6 +678,8 @@ const SHORT = {
                            es: `En damecode (junio y julio de 2026) hizo archivos de Excel para finanzas, una herramienta que renombra documentos y los informes de soporte, y una persona revisa siempre el resultado.` },
   'e:tenerife:overview': { en: `Since November 2025 he has built and looked after the Tenerife Next Academy website, in English and Spanish, with AI coding tools.`,
                            es: `Desde noviembre de 2025 hace y mantiene la web de Tenerife Next Academy, en inglés y español, con herramientas de IA.` },
+  'e:jobdesk:overview': { en: `Job Desk is a small app that reads job ads, tells him which ones could fit and why, and remembers where he's applied.`,
+                          es: `Job Desk es una app pequeña que lee ofertas de empleo, le dice cuáles le pueden encajar y por qué, y recuerda dónde ha enviado su solicitud.` },
   'e:titleodds:overview': { en: `Title Odds is a free page that shows which trades help you win your fantasy basketball league, after playing the rest of the season 4,000 times.`,
                             es: `Title Odds es una página gratis que enseña qué traspasos te ayudan a ganar tu liga de fantasy de baloncesto, después de jugar el resto de la temporada 4.000 veces.` },
   'e:imc:overview': { en: `He entered IMC Prosperity 4 alone as Tomato Cartel and finished 750th of 18,803 entries (top 4%) in a simulated trading market.`,
@@ -690,6 +718,7 @@ const TOPICS = {
   damecode: ['damecode', 'dame code', 'grupo herencia', 'herencia', 'internship', 'internships', 'intern', 'interned', 'practicas', 'becario', 'aston herencia',
              'business functions', 'ten business functions', 'process owners', 'funciones de negocio', 'la empresa', 'in the company', 'at the company'],
   tenerife: ['tenerife', 'tenerifenextacademy.com', 'academy website', 'academy site', 'the academy', 'web de la academia', 'tenerife next academy', 'next academy', 'academy', 'football academy', 'soccer academy', 'academia', 'tna', 'tna website', 'web de tna'],
+  jobdesk: ['job desk', 'job-desk', 'jobdesk', 'job tracker', 'application tracker', 'applications app', 'job search app', 'app de empleo', 'app para buscar trabajo', 'app de solicitudes'],
   titleodds: ['title odds', 'title-odds', 'titleodds', 'fantasy basketball', 'fantasy basketball model', 'basketball model', 'nba model', 'quant model', 'title chances',
               'espn league', 'fantasy de baloncesto', 'modelo de baloncesto', 'modelo de la nba', 'modelo nba'],
   imc: ['imc', 'prosperity', 'prosperity 4', 'trading competition', 'competition', 'competicion', 'tomato cartel', 'algorithmic trading', 'trading algorithms', 'quant competition'],
@@ -1126,10 +1155,10 @@ const FCH = {
         latest: '¿Qué ha cambiado hace poco?' },
 };
 const ECH = {
-  en: { damecode: 'What did he do in his internship?', tenerife: 'Tell me about Tenerife Next Academy', titleodds: 'What is Title Odds?', imc: 'What was IMC Prosperity?',
+  en: { damecode: 'What did he do in his internship?', tenerife: 'Tell me about Tenerife Next Academy', titleodds: 'What is Title Odds?', jobdesk: 'What is Job Desk?', imc: 'What was IMC Prosperity?',
         fidelity: 'What is prosperity-fidelity?', cisco: 'Tell me about the campus network', cloud: 'What cloud work has he done?', tableau: 'Tell me about the Tableau dashboard', csc307: 'Tell me about the CSC 307 recovery project',
         tracker: 'What was the TNA Performance Tracker?', atlas: 'What is ATLAS?', fantasy: 'What is Fantasy Quant Lab?', dani: 'How does this chat work?' },
-  es: { damecode: '¿Qué hizo en sus prácticas?', tenerife: 'Háblame de Tenerife Next Academy', titleodds: '¿Qué es Title Odds?', imc: '¿Qué fue IMC Prosperity?',
+  es: { damecode: '¿Qué hizo en sus prácticas?', tenerife: 'Háblame de Tenerife Next Academy', titleodds: '¿Qué es Title Odds?', jobdesk: '¿Qué es Job Desk?', imc: '¿Qué fue IMC Prosperity?',
         fidelity: '¿Qué es prosperity-fidelity?', cisco: 'Háblame de la red del campus', cloud: '¿Qué ha hecho en cloud?', tableau: 'Háblame del dashboard de Tableau', csc307: 'Háblame del proyecto de recuperación de CSC 307',
         tracker: '¿Qué era el TNA Performance Tracker?', atlas: '¿Qué es ATLAS?', fantasy: '¿Qué es Fantasy Quant Lab?', dani: '¿Cómo funciona este chat?' },
 };
@@ -1182,7 +1211,7 @@ function chipsFor(follow, lang) {
 /* ================================================================== recent changes, from assets/projects.json
    The page loads that file and hands it over with DANI.setProjects(). Entities below map to their public repository;
    a repository on the list with no hand-written entry still gets a short answer from its own description. */
-const REPO = { titleodds: 'title-odds', tenerife: 'tenerife-next-academy-case-study',
+const REPO = { titleodds: 'title-odds', jobdesk: 'job-desk', tenerife: 'tenerife-next-academy-case-study',
                imc: 'imc-prosperity-4-case-study', fidelity: 'prosperity-fidelity', cisco: 'cisco-campus-network-case-study' };
 const MON = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
               es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'] };
@@ -1243,6 +1272,7 @@ function setProjects(data) {
 /* ================================================================== pictures
    A real screenshot under the first overview of a project in a chat. */
 const MEDIA = {
+  jobdesk: { src: 'assets/work/job-desk.jpg', href: L.jd, en: 'Job Desk with its made-up jobs. Open it', es: 'Job Desk con sus empleos inventados. Ábrelo' },
   titleodds: { src: 'assets/work/title-odds.jpg', href: L.to, en: 'Title Odds with its demo league. Open it', es: 'Title Odds con su liga de prueba. Ábrelo' },
   csc307: { src: 'assets/work/csc307-wide.jpg', href: L.work + '#projects', en: 'The end of the recorded test: recovery time 427 seconds', es: 'El final de la prueba grabada: 427 segundos para recuperar' },
   tableau: { src: 'assets/work/tableau.jpg', href: L.tab, en: 'The Local vs U.S. page. Open the dashboard', es: 'La página Local vs U.S. Abre el dashboard' },
