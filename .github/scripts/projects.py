@@ -8,6 +8,7 @@ import datetime, json, os, re, sys, urllib.request
 OWNER = "daniph04"
 REPOS = [  # public repositories DANI follows, in this order
     "title-odds",
+    "job-desk",
     "tenerife-next-academy-case-study",
     "imc-prosperity-4-case-study",
     "prosperity-fidelity",
@@ -15,6 +16,7 @@ REPOS = [  # public repositories DANI follows, in this order
 ]
 NAMES = {
     "title-odds": "Title Odds",
+    "job-desk": "Job Desk",
     "tenerife-next-academy-case-study": "Tenerife Next Academy",
     "imc-prosperity-4-case-study": "IMC Prosperity 4",
     "prosperity-fidelity": "prosperity-fidelity",

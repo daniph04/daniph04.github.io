@@ -26,6 +26,21 @@
    ]
   },
   {
+   "repo": "job-desk",
+   "name": "Job Desk",
+   "url": "https://github.com/daniph04/job-desk",
+   "homepage": "https://daniph04.github.io/job-desk/",
+   "description": "Reads job ads, tells you which ones could fit and why, and remembers where you've applied.",
+   "summary": "Which jobs could fit me, why, and who do I still have to answer?",
+   "archived": false,
+   "commits": [
+    {
+     "date": "2026-12-25",
+     "title": "Job Desk: which jobs could fit me, why, and who do I still have to answer"
+    }
+   ]
+  },
+  {
    "repo": "tenerife-next-academy-case-study",
    "name": "Tenerife Next Academy",
    "url": "https://github.com/daniph04/tenerife-next-academy-case-study",
