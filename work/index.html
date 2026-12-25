@@ -54,6 +54,7 @@
   dl{margin-top:12px;display:grid;gap:8px}
   dt{font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
   dd{color:var(--soft);font-size:14.5px}
+  .card p:not(.upd){margin-top:10px;color:var(--soft);font-size:14.5px}
   .card ul{margin:6px 0 0 18px;color:var(--soft);font-size:14.5px}
   .card li{margin:3px 0}
   .thumb{display:block;margin:-18px -18px 14px;aspect-ratio:16/9;overflow:hidden;border-radius:14px 14px 0 0;border:0;border-bottom:1px solid var(--line);background:#0f1116}
@@ -90,7 +91,7 @@
       <h1>Daniel Peña Hartwig</h1>
       <div class="sub">IT &amp; AI double major · Carroll University · May 2027</div>
       <p>I'm a senior at Carroll University in Wisconsin, double majoring in Information Technology and Artificial Intelligence. I graduate in May 2027.</p>
-      <p>Last summer I was an IT &amp; AI intern at damecode in Madrid. Outside of class, I look after the website of a soccer program in Tenerife, I built a model for my fantasy basketball league, and I made it to the finals of IMC Prosperity, a trading competition. I use AI coding tools, and I check and test what they make.</p>
+      <p>Last summer I was an IT &amp; AI intern at damecode in Madrid. Outside of class, I build and look after the website of Tenerife Next Academy, a soccer training program in Tenerife. I use AI coding tools in my projects, and I check and test what they make.</p>
       <p>I'm looking for a full-time job starting in summer 2027 in IT, business analysis, operations or sales, and I'm open to relocating.</p>
       <div class="cta">
         <a class="btn primary" href="https://www.linkedin.com/in/daniel-pena-hartwig/" target="_blank" rel="noopener">Contact on LinkedIn</a>
@@ -104,30 +105,25 @@
         <h3>IT &amp; AI Intern · damecode</h3>
         <div class="meta">June – July 2026 · projects for Grupo Herencia, a company in Spain</div>
         <span class="tag">Internship</span>
-        <dl>
-          <dt>Problem</dt><dd>People were spending a lot of time on repetitive tasks. Which ones were worth making easier?</dd>
-          <dt>What I did</dt><dd>I talked with people from ten areas of the company about their daily work, and then helped with some of those tasks.</dd>
-        </dl>
+        <p>A two-month summer internship, working on projects for Grupo Herencia, a company in Spain. A big part of it was talking with people and finding out what they were still doing by hand. Then I tried to fix some of it:</p>
         <ul>
-          <li>Two Excel files with macros that helped the finance team prepare their bank data.</li>
-          <li>Small Python programs to split long PDFs and to sort and rename documents.</li>
-          <li>Weekly and monthly reports made from support ticket data.</li>
-          <li>Instructions so the teams could keep using everything after I left.</li>
+          <li>Finance was splitting bank data into separate files. I made an Excel file where you paste the data, press a button and get the files. I made another one that gets the data ready for accounting, and someone always checks it.</li>
+          <li>Staff documents arrived in ZIP files with names that told you nothing, so they had to be opened and renamed one by one. I made a Python tool that suggests the names. A person approves them, and nothing is uploaded to the internet.</li>
+          <li>Support needed to see which tickets were late, so I made a weekly report and a monthly one.</li>
+          <li>The forms for public bids come at the end of very long PDFs. I set up a way to take out only those pages.</li>
+          <li>I also planned a library of programs and common questions for new salespeople. That one stayed as a proposal.</li>
         </ul>
-        <dl><dt>What came out</dt><dd>A person always had the last check. I didn't measure how much time it saved, and it's internal work, so I can't show it here.</dd></dl>
+        <p>Before leaving I wrote instructions so they could keep using everything. I didn't measure how much time it saved, and it's internal work, so I can't show it here.</p>
       </article>
 
       <article class="card">
         <a class="thumb" href="https://www.tenerifenextacademy.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="../assets/work/tenerife.jpg" alt="" loading="lazy" width="1200" height="674"></a>
         <h3>Website · Tenerife Next Academy</h3>
-        <div class="meta">Since November 2024 · soccer training program</div>
+        <div class="meta">Since November 2025 · soccer training program</div>
         <span class="tag live">Live website</span>
         <div class="stat"><b>99/100</b><span>mobile speed test (Lighthouse), September 2026</span></div>
-        <dl>
-          <dt>Problem</dt><dd>Coaches, players and families want to know different things before they write.</dd>
-          <dt>What I did</dt><dd>I work directly with the owner. We talk about what people ask, and I update the site. I also set up HubSpot to keep track of the people who contact them. I build it with AI coding tools.</dd>
-          <dt>What came out</dt><dd>The site is online in English and Spanish. I haven't measured how many customers it brings.</dd>
-        </dl>
+        <p>Tenerife Next Academy organizes soccer training trips to Tenerife, and I do their website. I talk with the owner about what coaches and families ask, and I add the answers to the site. I build it with AI coding tools and check it on my computer and on my phone.</p>
+        <p>I've also helped outside the website. I set up HubSpot so nobody who writes gets forgotten, and in October 2026 I went to Houston to present the program to families in person.</p>
         <p class="upd" data-repo="tenerife-next-academy-case-study"></p>
         <div class="links"><a href="https://www.tenerifenextacademy.com" target="_blank" rel="noopener">tenerifenextacademy.com</a><a href="https://github.com/daniph04/tenerife-next-academy-case-study" target="_blank" rel="noopener">Case study</a></div>
       </article>
@@ -136,9 +132,7 @@
         <h3>Events, reception &amp; lifeguarding · Carroll University Athletics</h3>
         <div class="meta">November 2023 – May 2025</div>
         <span class="tag">Campus job</span>
-        <dl>
-          <dt>What I did</dt><dd>I worked events, reception and lifeguard shifts while I was swimming for Carroll (NCAA Division III).</dd>
-        </dl>
+        <p>I started by helping to set up sports events and telling people where to go. Then I worked at the front desk and as a lifeguard, while I was swimming for Carroll (NCAA Division III). In May 2024 I did a 40-hour first aid course and a defibrillator (AED) course.</p>
       </article>
     </div>
 
@@ -150,12 +144,8 @@
         <div class="meta">Since December 2026 · Python and JavaScript · updated every morning</div>
         <span class="tag live">Live · open source</span>
         <div class="stat"><b>9.1% → 12.2%</b><span>titles won with its best trade, tested on 11 past NBA seasons</span></div>
-        <dl>
-          <dt>Problem</dt><dd>Most people judge a player by his average so far. But he might be hurt, or have a hard schedule ahead.</dd>
-          <dt>What I did</dt><dd>I made a free page that plays the rest of the season 4,000 times and shows which trades help you the most. The idea and the way to test it are mine, and I built it with AI coding tools.</dd>
-          <dt>What came out</dt><dd>On 11 past NBA seasons with made-up leagues, teams that made its favorite trade won the title about 12 times out of 100. Teams that didn't trade won about 9.</dd>
-          <dt>What I learned</dt><dd>If you try enough ideas, one will look good just by luck. So I used a check from investment funds. The real test is this season.</dd>
-        </dl>
+        <p>This started with my own fantasy basketball league. I wanted to know if a trade was good for me or just looked good, so I made a page that plays the rest of the season thousands of times and counts how often you win.</p>
+        <p>My first results looked too good. It turned out the test was giving away injured players as if they were healthy, so I had to fix it. With that fixed, on 11 past NBA seasons with made-up leagues, teams that took its favorite trade won 12.2% of the time, and teams that didn't trade won 9.1%. It's a small difference, and in 2 of those seasons it didn't help. I built it with AI coding tools.</p>
         <p class="upd" data-repo="title-odds"></p>
         <div class="links"><a href="https://daniph04.github.io/title-odds/" target="_blank" rel="noopener">Open it</a><a href="https://github.com/daniph04/title-odds" target="_blank" rel="noopener">Repository</a></div>
       </article>
@@ -166,11 +156,9 @@
         <div class="meta">Fall 2026 · Systems Administration · I led a team of three</div>
         <span class="tag">Class project · recorded test</span>
         <div class="stat"><b>7 min</b><span>until users had their files back. The target was 4 hours</span></div>
-        <dl>
-          <dt>Problem</dt><dd>A small company's file server stops working. How fast can people get their files back?</dd>
-          <dt>What I did</dt><dd>I led a team of three. We set up a Linux server for a made-up company, deleted its files on purpose and recorded how we got them back. We used AI tools for the scripts.</dd>
-          <dt>What came out</dt><dd>It took 7 minutes, and the goal was 4 hours. People without permission still couldn't open the files. It was a virtual machine, not a real company.</dd>
-        </dl>
+        <p>A small company's file server stops working. How fast can people get their files back?</p>
+        <p>I led a team of three. We set up a Linux server for a made-up company, deleted its files on purpose and recorded how we got them back. We used AI tools for the scripts.</p>
+        <p>It took 7 minutes, and the goal was 4 hours. People without permission still couldn't open the files. It was a virtual machine, not a real company.</p>
       </article>
 
       <article class="card">
@@ -179,11 +167,8 @@
         <div class="meta">Fall 2026 · Data Visualization (BUS 307) · published 10 December 2026</div>
         <span class="tag live">Live on Tableau Public</span>
         <div class="stat"><b>−$20,470</b><span>median pay offer in Wisconsin against the U.S., IT and business jobs</span></div>
-        <dl>
-          <dt>Problem</dt><dd>Do companies in Wisconsin and Chicago offer H-1B workers less than the rest of the country?</dd>
-          <dt>What I did</dt><dd>I used 65,620 public records from the U.S. Department of Labor, from July to September 2025, and made a dashboard anyone can explore.</dd>
-          <dt>What came out</dt><dd>The median offer was $111,530 in Wisconsin, $130,710 in Chicago and $132,000 in the whole country.</dd>
-        </dl>
+        <p>How much do companies offer H-1B workers in Wisconsin, compared with the rest of the country? I was curious, so I chose it for my Data Visualization final project and made a Tableau dashboard with 65,620 public records from July to September 2025.</p>
+        <p>The first number surprised me: the median offer in Wisconsin is $20,470 below the U.S. But that mixes very different jobs. If you only compare software developers, the difference drops to $13,000.</p>
         <div class="links"><a href="https://public.tableau.com/app/profile/daniel.pena.hartwig/viz/H-1BSponsorshipExplorer-WisconsinandChicago-Jul-Sep2025/LocalvsU_S_" target="_blank" rel="noopener">Open the dashboard</a></div>
       </article>
 
@@ -193,12 +178,8 @@
         <div class="meta">2026 · global trading competition</div>
         <span class="tag">Simulation · solo entry</span>
         <div class="stat"><b>Top 4%</b><span>750th of 18,803 entries, and qualified for the finals</span></div>
-        <dl>
-          <dt>Problem</dt><dd>You write a program that decides on its own when to buy and sell in a simulated market.</dd>
-          <dt>What I did</dt><dd>I entered on my own and wrote and tested my strategies in Python, with AI coding tools.</dd>
-          <dt>What came out</dt><dd>I made it to the finals and finished 750th of 18,803 entries. No real money was involved.</dd>
-          <dt>What I learned</dt><dd>Many ideas stop working once you count the cost of buying and selling. In the last round I left out six of ten product groups.</dd>
-        </dl>
+        <p>Five rounds of writing Python code that buys and sells in a simulated market. I entered on my own.</p>
+        <p>Before this I thought the only hard part was finding a pattern in the prices. Then, in the last round, I tested trading all 50 products and lost money, because buying and selling so much has a cost. I kept four of the ten groups and left the rest alone. I got to the finals and finished 750th of 18,803. I used AI coding tools.</p>
         <p class="upd" data-repo="imc-prosperity-4-case-study"></p>
         <div class="links"><a href="https://github.com/daniph04/imc-prosperity-4-case-study" target="_blank" rel="noopener">Case study</a></div>
       </article>
@@ -208,11 +189,7 @@
         <h3>Campus network</h3>
         <div class="meta">December 2025 · Network Protocols course</div>
         <span class="tag">Academic simulation</span>
-        <dl>
-          <dt>Problem</dt><dd>Connect a made-up campus with four buildings.</dd>
-          <dt>What I did</dt><dd>I planned about 520 connections, split them into nine separate networks and built it in Cisco Packet Tracer, a simulator.</dd>
-          <dt>What came out</dt><dd>The connection tests I saved all worked. It's not a real campus.</dd>
-        </dl>
+        <p>The network for a made-up campus with four buildings and about 520 connections. I built and tested it in Cisco Packet Tracer, a simulator, for a class.</p>
         <p class="upd" data-repo="cisco-campus-network-case-study"></p>
         <div class="links"><a href="https://github.com/daniph04/cisco-campus-network-case-study" target="_blank" rel="noopener">Case study</a></div>
       </article>
@@ -221,11 +198,9 @@
         <h3>prosperity-fidelity</h3>
         <div class="meta">2026 · Python · MIT</div>
         <span class="tag">Open source</span>
-        <dl>
-          <dt>Problem</dt><dd>My trading results on my computer didn't always match the official ones.</dd>
-          <dt>What I did</dt><dd>I made a small tool, with AI coding tools, that shows where the two stop matching.</dd>
-          <dt>What came out</dt><dd>In three of my four results the difference was under half a percent. In the other one it was 2.1%. I also sent three fixes to the program I was comparing with.</dd>
-        </dl>
+        <p>My trading program said one thing on my computer and sometimes another in the competition. I wanted to know why, so I made a tool that compares the two and shows the first moment they stop matching.</p>
+        <p>I tried it on my four official results. Three were within half a percent, and the other one was 2.1% off. I also found that if you count your own trades twice when you load the data, the profit looks up to 3.8 times bigger than it was. I sent three fixes to the home tester, which is someone else's project.</p>
+        <p>I built it with AI coding tools.</p>
         <p class="upd" data-repo="prosperity-fidelity"></p>
         <div class="links"><a href="https://github.com/daniph04/prosperity-fidelity" target="_blank" rel="noopener">Repository</a><a href="https://github.com/nabayansaha/imc-prosperity-4-backtester/pulls?q=author%3Adaniph04" target="_blank" rel="noopener">Pull requests</a></div>
       </article>
@@ -246,7 +221,8 @@
       <article class="card">
         <h3>Health informatics</h3>
         <span class="tag">Coursework</span>
-        <dl><dd>I planned how AI could sort the messages a doctor's office gets and write a first draft, with a nurse or doctor always checking it. I also cleaned and analyzed 5,019 time records in Excel.</dd></dl>
+        <p>Doctors' offices get a lot of messages from patients. For a Health Informatics class I planned how AI could sort them and write a first draft, and when a nurse or a doctor has to step in. It was only a plan, with no real patient data.</p>
+        <p>I got an Excel file with 5,019 records of staff hours, some of them with missing information. I cleaned it, wrote down every rule I used and made a dashboard to see where the time was going by task, department, person and month. Then I wrote what I would change. It was a class project.</p>
       </article>
     </div>
 
@@ -255,7 +231,7 @@
       <article class="card">
         <h3>Skills</h3>
         <ul>
-          <li>TypeScript, Next.js/React, Tailwind, Supabase, Playwright, Git, Vercel</li>
+          <li>TypeScript, Next.js/React, Tailwind, Git, Vercel</li>
           <li>Python with pandas; basic SQL</li>
           <li>Excel with VBA and pivot tables; PowerPoint</li>
           <li>Talking with people to understand how they work and what they need</li>
@@ -281,7 +257,7 @@
       <p>The best way to reach me is <a href="https://www.linkedin.com/in/daniel-pena-hartwig/" target="_blank" rel="noopener">LinkedIn</a>. There's no public CV on this site; ask me there for the current version. Code and case studies are on <a href="https://github.com/daniph04" target="_blank" rel="noopener">GitHub</a>.</p>
     </div>
 
-    <p class="foot">Facts reviewed on 21 December 2026. Internship work is internal and is described without company documents or names of people.</p>
+    <p class="foot">Facts reviewed on 25 December 2026. Internship work is internal and is described without company documents or names of people.</p>
   </main>
 </div>
 <script>
