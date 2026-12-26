@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "note": "Built every morning by .github/workflows/projects.yml from public repositories. Read by DANI, /work and /terminal.",
  "projects": [
   {
@@ -35,7 +35,7 @@
    "archived": false,
    "commits": [
     {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "title": "Job Desk: which jobs could fit me, why, and who do I still have to answer"
     }
    ]
