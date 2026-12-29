@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26",
+ "generated": "2026-12-29",
  "note": "Built every morning by .github/workflows/projects.yml from public repositories. Read by DANI, /work and /terminal.",
  "projects": [
   {
@@ -12,16 +12,16 @@
    "archived": false,
    "commits": [
     {
+     "date": "2026-12-29",
+     "title": "Model review: gradual rest rule, return dates that slip, substitutes and the injured place"
+    },
+    {
      "date": "2026-12-25",
      "title": "Shorter and simpler introduction"
     },
     {
      "date": "2026-12-21",
      "title": "Earlier evening injury copy, and rest checked for players back from injury"
-    },
-    {
-     "date": "2026-12-21",
-     "title": "Title Odds in plain words: the problem, what I did, what came out and what I learned"
     }
    ]
   },
